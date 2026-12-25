@@ -1,0 +1,27 @@
+# Km Cero: site de dashcams (España)
+
+Site statique HTML/CSS, sans JavaScript, prêt pour Cloudflare Pages.
+
+## Structure
+- `contenido/` : texte des pages rédigées (une par fichier, sections `@@heroe`, `@@cuerpo`, `@@faq`).
+- `herramientas/build.py` : liste de toutes les pages (titres SEO, descriptions, menu) et génération.
+- `css/site.css` : styles communs + un style par type de page.
+- Les dossiers `/<page>/index.html` sont générés : ne pas les modifier à la main.
+
+## Regénérer le site
+```
+python3 herramientas/build.py
+```
+
+## À changer avant la mise en ligne
+1. `SITIO` dans `build.py` : ton vrai domaine (URL canoniques et sitemap).
+2. `AMAZON_TAG` : ton identifiant Amazon Afiliados (provisoire : `kmcero-21`).
+3. `AUTOR` : ton nom, et les blocs auteur dans `contenido/`.
+4. Les pages légales (aviso legal, privacidad, cookies) sont encore vides.
+
+## Indexation
+Seules les pages complètes sont en `index` et dans `sitemap.xml`. Les pages en préparation sont en `noindex,follow`.
+Pour publier une page : écrire `contenido/<slug>.html`, passer son état à `"ok"` dans `PAGINAS`, relancer le build.
+
+## Cloudflare Pages
+Connecter ce dépôt, framework « None », commande de build vide, dossier de sortie `/`.

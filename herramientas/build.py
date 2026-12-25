@@ -1,0 +1,319 @@
+#!/usr/bin/env python3
+"""Genera el sitio estático Km Cero.
+
+Uso:  python3 herramientas/build.py
+Edita SITIO, AMAZON_TAG y las páginas de PAGINAS; el contenido completo vive en contenido/<slug>.html
+"""
+import html, json, os, re, pathlib, datetime
+
+RAIZ = pathlib.Path(__file__).resolve().parent.parent
+SITIO = "https://www.kmcero.es"          # cambia por tu dominio definitivo
+NOMBRE = "Km Cero"
+AMAZON_TAG = "kmcero-21"                 # ID provisional de Amazon Afiliados
+AUTOR = "[Tu nombre]"
+HOY = datetime.date.today().isoformat()
+
+CATEGORIAS = [
+    ("comparativas", "Comparativas"),
+    ("tipo", "Por tipo"),
+    ("uso", "Por uso"),
+    ("vehiculo", "Por vehículo"),
+    ("perfil", "Por perfil"),
+    ("coches", "Dashcam de serie"),
+    ("marcas", "Marcas"),
+    ("guias", "Guías"),
+]
+
+# slug, categoría, etiqueta de menú, title SEO, meta description, estado ("ok" = completa)
+PAGINAS = [
+    ("", "comparativas", "Mejor dashcam 2026", "Mejor dashcam para coche 2026: 5 modelos comparados | Km Cero",
+     "Qué dashcam comprar en 2026: comparamos 5 modelos por calidad de imagen, modo parking, calor y precio. Fichas técnicas verificadas y para quién es cada una.", "ok"),
+    ("dashcam-barata", "comparativas", "Dashcam barata", "Dashcam barata: qué exigir a una cámara de coche económica",
+     "Lo mínimo que debe tener una dashcam barata para servir de algo en un accidente, y los recortes que sí puedes aceptar.", "borrador"),
+    ("mejor-dashcam-calidad-precio", "comparativas", "Calidad-precio", "Mejor dashcam calidad-precio: dónde está el punto dulce",
+     "Las dashcams que más dan por su precio: sensor, canales y modo parking frente a lo que cuestan.", "borrador"),
+
+    ("dashcam-sin-cables", "tipo", "Dashcam sin cables", "Dashcam sin cables: qué existe de verdad y qué no te cuentan",
+     "Dashcam sin cables, con batería o inalámbrica: los tres significados, cuánto dura la batería real y qué modelos funcionan sin cableado.", "ok"),
+    ("dashcam-4g", "tipo", "Dashcam 4G", "Dashcam 4G con SIM: ver tu coche en remoto desde el móvil",
+     "Cómo funcionan las dashcams con 4G y tarjeta SIM, qué cuestan los datos y qué modelos lo ofrecen.", "borrador"),
+    ("dashcam-delantera-y-trasera", "tipo", "Delantera y trasera", "Dashcam delantera y trasera: las mejores de doble cámara",
+     "Dashcams de 2 canales para grabar delante y detrás: calidad de la cámara trasera, cableado y modelos.", "borrador"),
+    ("dashcam-360", "tipo", "Dashcam 360", "Dashcam 360 grados: ¿vale la pena grabar todo alrededor?",
+     "Qué graba de verdad una dashcam 360, sus límites de nitidez y cuándo compensa frente a una de 2 canales.", "borrador"),
+    ("dashcam-4-canales", "tipo", "4 canales", "Dashcam de 4 canales: delante, detrás y laterales",
+     "Sistemas de 4 cámaras para cubrir los laterales del coche: instalación, almacenamiento y modelos.", "borrador"),
+    ("dashcam-retrovisor", "tipo", "Dashcam retrovisor", "Dashcam espejo retrovisor: pros y contras",
+     "Dashcams integradas en el retrovisor: pantalla, cámara trasera y problemas de reflejos y montaje.", "borrador"),
+    ("dashcam-4k", "tipo", "Dashcam 4K", "Dashcam 4K: cuándo sirve de verdad la resolución",
+     "Qué aporta el 4K en una dashcam, qué sensor hace falta para que sea real y cuánto ocupa en la tarjeta.", "borrador"),
+    ("dashcam-gps", "tipo", "Dashcam GPS", "Dashcam con GPS: velocidad, posición y ruta en el vídeo",
+     "Para qué sirve el GPS en una dashcam, cómo se ve en el vídeo y si conviene activarlo.", "borrador"),
+    ("dashcam-wifi", "tipo", "Dashcam WiFi", "Dashcam WiFi: descargar vídeos al móvil sin sacar la tarjeta",
+     "Cómo funciona el WiFi de una dashcam, diferencia entre 2,4 y 5 GHz y velocidad real de descarga.", "borrador"),
+    ("dashcam-vision-nocturna", "tipo", "Visión nocturna", "Dashcam con visión nocturna: el sensor importa más que el 4K",
+     "Qué hace que una dashcam grabe bien de noche: sensor STARVIS 2, apertura y HDR, con ejemplos.", "borrador"),
+    ("camara-trasera-coche", "tipo", "Cámara trasera", "Cámara trasera para dashcam: dentro o fuera del coche",
+     "Cámaras traseras para dashcam: interior o exterior, resistencia al agua y diferencia con una cámara de marcha atrás.", "borrador"),
+
+    ("dashcam-modo-parking", "uso", "Modo parking", "Dashcam con modo parking: vigilar el coche aparcado",
+     "Cómo funciona el modo aparcamiento de una dashcam, tipos (con búfer, time-lapse) y cómo alimentarla sin vaciar la batería.", "borrador"),
+    ("dashcam-vandalismo", "uso", "Vandalismo", "Dashcam contra vandalismo: qué puede grabar y qué no",
+     "Qué esperar de una dashcam frente a golpes de aparcamiento y vandalismo, y cómo configurarla.", "borrador"),
+    ("dashcam-viajes", "uso", "Viajes", "Dashcam para viajes por carretera",
+     "Dashcam para viajes largos: autonomía de tarjeta, calor en el salpicadero y grabación de rutas.", "borrador"),
+
+    ("dashcam-moto", "vehiculo", "Dashcam moto", "Dashcam para moto 2026: modelos, montaje y legalidad",
+     "Las mejores dashcams para moto: estanqueidad IP67, estabilización, doble cámara y dónde montarlas sin problemas con el casco.", "ok"),
+    ("dashcam-camion", "vehiculo", "Dashcam camión", "Dashcam para camión: 24 V, autonomía y cámaras",
+     "Qué dashcam poner en un camión: alimentación de 24 V, cámaras extra y grabación de jornadas largas.", "borrador"),
+    ("dashcam-taxi-vtc", "vehiculo", "Taxi y VTC", "Dashcam para taxi, Uber y VTC: cámara interior incluida",
+     "Dashcams de 3 canales para taxistas y conductores VTC: cámara de habitáculo con infrarrojos y aviso a pasajeros.", "borrador"),
+    ("dashcam-furgoneta", "vehiculo", "Furgoneta", "Dashcam para furgoneta: cámara trasera y cableado largo",
+     "Cómo montar una dashcam en una furgoneta sin ventana trasera y qué cable necesitas.", "borrador"),
+    ("dashcam-autocaravana", "vehiculo", "Autocaravana", "Dashcam para autocaravana y camper",
+     "Dashcam para autocaravana: parabrisas grande, cámara trasera exterior y alimentación en estacionamiento.", "borrador"),
+
+    ("dashcam-profesional", "perfil", "Dashcam profesional", "Dashcam profesional: las de gama alta",
+     "Qué ofrece una dashcam de gama alta frente a una media: sensores, fiabilidad y nube.", "borrador"),
+    ("dashcam-autonomos", "perfil", "Autónomos", "Dashcam para autónomos que conducen a diario",
+     "Dashcam para quien trabaja con su coche: jornadas largas, varias cámaras y vídeos como prueba.", "borrador"),
+    ("dashcam-conductor-novel", "perfil", "Conductor novel", "Dashcam para conductor novel: tranquilidad los primeros años",
+     "Por qué una dashcam ayuda a un conductor novel y qué funciones bastan.", "borrador"),
+
+    ("coches/tesla", "coches", "Tesla", "Dashcam de Tesla: cómo funciona Sentry y la cámara de serie",
+     "Cómo usar la dashcam integrada de Tesla: memoria USB, modo centinela y dónde se guardan los vídeos.", "borrador"),
+    ("coches/byd", "coches", "BYD", "Dashcam de BYD: cómo ver y guardar los vídeos",
+     "La dashcam integrada de los BYD: modelos que la llevan, cómo grabar y cómo extraer los vídeos.", "borrador"),
+    ("coches/toyota", "coches", "Toyota", "Dashcam de Toyota: la cámara integrada y la oficial",
+     "Qué Toyota llevan dashcam de serie o como accesorio oficial y cómo funciona.", "borrador"),
+    ("coches/mg", "coches", "MG", "Dashcam de MG: modelos con cámara integrada",
+     "Los MG con dashcam integrada, cómo se activa y cómo descargar las grabaciones.", "borrador"),
+    ("coches/jaecoo-omoda", "coches", "Jaecoo y Omoda", "Dashcam de Jaecoo y Omoda: cómo funciona la de serie",
+     "La dashcam integrada de Jaecoo 7 y Omoda: tarjeta, app y extracción de vídeos.", "borrador"),
+    ("coches-con-dashcam-de-serie", "coches", "Coches con dashcam de serie", "Coches con dashcam de serie en España",
+     "Qué coches vendidos en España incluyen dashcam de fábrica y qué hay que saber antes de comprarlos.", "borrador"),
+
+    ("marcas/viofo", "marcas", "Viofo", "Viofo: opinión sobre la marca y sus dashcams",
+     "Qué tal es Viofo: gama, firmware, soporte y qué modelo elegir.", "borrador"),
+    ("marcas/viofo/a229-pro", "marcas", "Viofo A229 Pro", "Viofo A229 Pro: análisis y ficha técnica",
+     "Viofo A229 Pro al detalle: sensores STARVIS 2, versiones 1CH, 2CH y 3CH, modo parking y puntos débiles.", "borrador"),
+    ("marcas/70mai", "marcas", "70mai", "70mai: opinión sobre la marca y sus dashcams",
+     "La marca 70mai: gama A, app, kits de cableado y qué modelo merece la pena.", "borrador"),
+    ("marcas/garmin", "marcas", "Garmin", "Garmin Dash Cam: opinión y gama",
+     "Las dashcams de Garmin: control por voz, tamaño y cuándo compensa pagar la marca.", "borrador"),
+    ("marcas/nextbase", "marcas", "Nextbase", "Nextbase: opinión sobre la marca y sus dashcams",
+     "Las dashcams Nextbase: módulos traseros, funciones de emergencia y disponibilidad en España.", "borrador"),
+    ("marcas/xiaomi", "marcas", "Xiaomi", "Dashcam Xiaomi: qué modelos hay y quién las fabrica",
+     "Las dashcams de Xiaomi y su relación con 70mai: modelos, app y alternativas.", "borrador"),
+    ("marcas/vantrue", "marcas", "Vantrue", "Vantrue: opinión sobre la marca y sus dashcams",
+     "Vantrue y sus dashcams de 3 canales: gama N4, cámara interior y fiabilidad.", "borrador"),
+    ("marcas/osmo-dashcam", "marcas", "Osmo Dashcam", "Osmo Dashcam Pro: qué es y qué saber antes de comprarla",
+     "Osmo Dashcam Pro: quién la vende, qué especificaciones declara y qué comprobar antes de comprar.", "borrador"),
+
+    ("dashcam-legal-espana", "guias", "¿Es legal?", "¿Es legal la dashcam en España? DGT, AEPD y uso como prueba",
+     "Sí, llevar una dashcam es legal en España. Qué dicen la DGT y la AEPD, dónde colocarla, qué no puedes publicar y cuándo vale como prueba.", "ok"),
+    ("que-es-una-dashcam", "guias", "Qué es una dashcam", "Qué es una dashcam y para qué sirve: explicado fácil",
+     "Qué es una dashcam, cómo funciona la grabación en bucle, el sensor de impactos y el modo parking, y en qué se diferencia de una cámara deportiva.", "ok"),
+    ("instalar-dashcam", "guias", "Instalar una dashcam", "Cómo instalar una dashcam: mechero, USB o cableado fijo",
+     "Paso a paso para instalar una dashcam: dónde colocarla, cómo esconder el cable y cuándo usar un kit de cableado.", "borrador"),
+    ("app-dashcam", "guias", "Apps de dashcam", "Apps de dashcam: conectar la cámara al móvil",
+     "Cómo funcionan las apps de las dashcams, problemas de conexión típicos y qué permiten hacer.", "borrador"),
+    ("tarjeta-sd-dashcam", "guias", "Tarjeta SD", "Tarjeta SD para dashcam: cuál comprar y de qué tamaño",
+     "Qué microSD usar en una dashcam: resistencia (high endurance), capacidad y horas de grabación.", "borrador"),
+    ("dashcam-y-seguro-coche", "guias", "Dashcam y seguro", "Dashcam y seguro de coche: ¿te ayuda en un parte?",
+     "Cómo usar el vídeo de la dashcam con tu aseguradora y si alguna ofrece descuentos.", "borrador"),
+    ("dashcam-accidente", "guias", "Tras un accidente", "Qué hacer con el vídeo de la dashcam tras un accidente",
+     "Pasos para guardar y entregar el vídeo de la dashcam después de un accidente sin perder su valor.", "borrador"),
+    ("dashcam-grabar-audio", "guias", "Grabar audio", "¿Puede una dashcam grabar audio? Cuándo apagar el micrófono",
+     "El audio en las dashcams: qué graba, cuándo desactivarlo y cómo hacerlo.", "borrador"),
+
+    ("blog", "blog", "Blog", "Blog de dashcams | Km Cero", "Artículos sobre dashcams, conducción y casos reales.", "blog"),
+    ("sobre-nosotros", "legal", "Quiénes somos", "Quiénes somos y cómo elegimos las dashcams | Km Cero",
+     "Quién está detrás de Km Cero, cómo seleccionamos los modelos y cómo nos financiamos.", "borrador"),
+    ("aviso-legal", "legal", "Aviso legal", "Aviso legal | Km Cero", "Aviso legal de Km Cero.", "borrador"),
+    ("privacidad", "legal", "Privacidad", "Política de privacidad | Km Cero", "Política de privacidad de Km Cero.", "borrador"),
+    ("cookies", "legal", "Cookies", "Política de cookies | Km Cero", "Política de cookies de Km Cero.", "borrador"),
+    ("contacto", "legal", "Contacto", "Contacto | Km Cero", "Cómo contactar con Km Cero.", "borrador"),
+]
+
+P = {p[0]: dict(slug=p[0], cat=p[1], label=p[2], title=p[3], desc=p[4], estado=p[5]) for p in PAGINAS}
+IMPORTANTES = ["", "dashcam-moto", "dashcam-legal-espana", "dashcam-sin-cables", "que-es-una-dashcam"]
+
+
+def url(slug):
+    return "/" if slug == "" else f"/{slug}/"
+
+
+def esc(t):
+    return html.escape(t, quote=True)
+
+
+def amazon(q, texto="Ver en Amazon"):
+    from urllib.parse import quote_plus
+    return (f'<a class="boton" href="https://www.amazon.es/s?k={quote_plus(q)}&amp;tag={AMAZON_TAG}" '
+            f'rel="sponsored nofollow noopener" target="_blank">{texto}</a>')
+
+
+def menu():
+    out = ['<ul class="menu">']
+    for cid, nombre in CATEGORIAS:
+        hijos = [p for p in P.values() if p["cat"] == cid]
+        out.append(f'<li><span tabindex="0">{nombre}</span><ul class="sub">')
+        out += [f'<li><a href="{url(h["slug"])}">{esc(h["label"])}</a></li>' for h in hijos]
+        out.append('</ul></li>')
+    out.append(f'<li><a href="/blog/">Blog</a></li></ul>')
+    return "\n".join(out)
+
+
+def pie():
+    cols = []
+    for cid, nombre in CATEGORIAS:
+        hijos = [p for p in P.values() if p["cat"] == cid]
+        lis = "".join(f'<li><a href="{url(h["slug"])}">{esc(h["label"])}</a></li>' for h in hijos)
+        cols.append(f'<div><h2>{nombre}</h2><ul>{lis}</ul></div>')
+    leg = " · ".join(f'<a href="{url(s)}">{P[s]["label"]}</a>' for s in ["sobre-nosotros", "aviso-legal", "privacidad", "cookies", "contacto"])
+    return f'''<footer class="pie"><div class="envoltura"><div class="pie-rejilla">{"".join(cols)}</div>
+<div class="pie-legal"><p style="margin:0;max-width:640px">En calidad de Afiliado de Amazon, obtengo ingresos por las compras adscritas que cumplen los requisitos aplicables. Los precios y la disponibilidad pueden cambiar.</p>
+<p style="margin:0">{leg} · <a href="/blog/">Blog</a></p></div></div></footer>'''
+
+
+def migas(p):
+    items = [("Inicio", "/")]
+    if p["slug"]:
+        partes = p["slug"].split("/")
+        if len(partes) > 1 and "/".join(partes[:-1]) in P:
+            padre = "/".join(partes[:-1])
+            items.append((P[padre]["label"], url(padre)))
+        items.append((p["label"], url(p["slug"])))
+    lis = "".join(f'<li><a href="{u}">{esc(n)}</a></li>' if i < len(items) - 1 else f'<li aria-current="page">{esc(n)}</li>'
+                  for i, (n, u) in enumerate(items))
+    ld = {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
+        {"@type": "ListItem", "position": i + 1, "name": n, "item": SITIO + u} for i, (n, u) in enumerate(items)]}
+    return f'<nav class="migas envoltura" aria-label="Migas de pan"><ol>{lis}</ol></nav>', ld
+
+
+def relacionadas(p):
+    misma = [x for x in P.values() if x["cat"] == p["cat"] and x["slug"] != p["slug"]]
+    otras = []
+    for cid, _ in CATEGORIAS:          # al menos un enlace a cada categoría
+        if cid == p["cat"]:
+            continue
+        cand = [x for x in P.values() if x["cat"] == cid]
+        if cand:
+            prio = [x for x in cand if x["estado"] == "ok"] or cand
+            otras.append(prio[0])
+    imp = [P[s] for s in IMPORTANTES if s != p["slug"] and P[s] not in misma + otras]
+    lista = misma + otras + imp
+    lis = "".join(f'<li><a href="{url(x["slug"])}">{esc(x["label"])}</a></li>' for x in lista)
+    return f'<section class="relacionadas" aria-labelledby="rel"><div class="envoltura"><h2 id="rel">Sigue la ruta</h2><ul>{lis}</ul></div></section>'
+
+
+def parse_contenido(slug):
+    f = RAIZ / "contenido" / (("portada" if slug == "" else slug.replace("/", "__")) + ".html")
+    if not f.exists():
+        return None
+    txt = f.read_text(encoding="utf-8")
+    secc = dict(re.findall(r"@@(\w+)\n(.*?)(?=\n@@\w+\n|\Z)", txt, re.S))
+    faq = []
+    for bloque in re.split(r"\n(?=P: )", secc.get("faq", "").strip()):
+        if bloque.startswith("P: "):
+            q, a = bloque[3:].split("\nR: ", 1)
+            faq.append((q.strip(), a.strip()))
+    secc["faq_list"] = faq
+    return secc
+
+
+def faq_html(faq):
+    if not faq:
+        return "", None
+    items = "".join(f'<details><summary>{esc(q)}</summary><div><p>{a}</p></div></details>' for q, a in faq)
+    ld = {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [
+        {"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": re.sub("<[^>]+>", "", a)}} for q, a in faq]}
+    return f'<section class="faq" aria-labelledby="faq"><h2 id="faq">Preguntas frecuentes</h2>{items}</section>', ld
+
+
+def borrador(p):
+    misma = [x for x in P.values() if x["cat"] == p["cat"] and x["slug"] != p["slug"]][:6]
+    enlaces = "".join(f'<li><a href="{url(x["slug"])}">{esc(x["label"])}</a></li>' for x in misma)
+    h1 = p["title"].split(" | ")[0].split(":")[0]
+    return dict(clase="p-borrador", heroe=f'''<section class="heroe"><div class="envoltura">
+<span class="obras">Página en preparación</span><h1 style="margin-top:14px">{esc(h1)}</h1>
+<p class="entradilla">{esc(p["desc"])}</p></div></section>''',
+                cuerpo=f'''<div class="envoltura contenido"><p>Estamos preparando esta guía con datos verificados. Mientras tanto, te pueden servir:</p>
+<ul>{enlaces}<li><a href="/">Mejor dashcam para coche 2026</a></li></ul></div>''', faq_list=[])
+
+
+def pagina(p):
+    c = parse_contenido(p["slug"])
+    if p["estado"] == "ok" and not c:
+        raise SystemExit(f"Falta contenido/{p['slug']}")
+    if not c:
+        c = borrador(p)
+    noindex = p["estado"] != "ok"
+    nav, ld_migas = migas(p)
+    faqh, ld_faq = faq_html(c.get("faq_list", []))
+    lds = [ld_migas] + ([ld_faq] if ld_faq else [])
+    if c.get("ld"):
+        lds.append(json.loads(c["ld"]))
+    clase = c.get("clase", "").strip() or "p-normal"
+    cuerpo = c.get("cuerpo", "").replace("{AMAZON:", "\x00").split("\x00")
+    # {AMAZON:consulta|texto}
+    out = cuerpo[0]
+    for trozo in cuerpo[1:]:
+        dentro, resto = trozo.split("}", 1)
+        q, _, t = dentro.partition("|")
+        out += amazon(q, t or "Ver en Amazon") + resto
+    cuerpo = out.replace("{AUTOR}", AUTOR).replace("{HOY}", HOY)
+    heroe = c.get("heroe", "").replace("{AUTOR}", AUTOR).replace("{HOY}", HOY)
+    robots = '<meta name="robots" content="noindex,follow">' if noindex else '<meta name="robots" content="index,follow,max-image-preview:large">'
+    ld_txt = "\n".join(f'<script type="application/ld+json">{json.dumps(x, ensure_ascii=False)}</script>' for x in lds)
+    return f'''<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{esc(p["title"])}</title>
+<meta name="description" content="{esc(p["desc"])}">
+{robots}
+<link rel="canonical" href="{SITIO}{url(p["slug"])}">
+<meta property="og:type" content="website"><meta property="og:locale" content="es_ES">
+<meta property="og:title" content="{esc(p["title"])}"><meta property="og:description" content="{esc(p["desc"])}">
+<meta property="og:url" content="{SITIO}{url(p["slug"])}"><meta property="og:site_name" content="{NOMBRE}">
+<link rel="stylesheet" href="/css/site.css">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+{ld_txt}
+</head>
+<body class="{clase}">
+<a class="saltar" href="#principal">Saltar al contenido</a>
+<header class="cab"><div class="envoltura">
+<a class="logo" href="/"><span class="hito" aria-hidden="true"><b>KM</b><span>0</span></span>{NOMBRE}</a>
+<input type="checkbox" id="menu-movil"><label class="abrir-menu" for="menu-movil">Menú</label>
+<nav aria-label="Principal">{menu()}</nav>
+</div></header>
+{nav if p['slug'] else ''}
+<main id="principal">
+{heroe}
+{cuerpo}
+<div class="envoltura contenido">{faqh}</div>
+</main>
+{relacionadas(p)}
+{pie()}
+</body>
+</html>'''
+
+
+def main():
+    for p in P.values():
+        destino = RAIZ / (p["slug"] or "") / "index.html" if p["slug"] else RAIZ / "index.html"
+        destino.parent.mkdir(parents=True, exist_ok=True)
+        destino.write_text(pagina(p), encoding="utf-8")
+    ok = [p for p in P.values() if p["estado"] == "ok"]
+    (RAIZ / "sitemap.xml").write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +
+        "".join(f"<url><loc>{SITIO}{url(p['slug'])}</loc><lastmod>{HOY}</lastmod></url>\n" for p in ok) + "</urlset>\n", encoding="utf-8")
+    (RAIZ / "robots.txt").write_text(f"User-agent: *\nAllow: /\nDisallow: /herramientas/\nDisallow: /contenido/\nSitemap: {SITIO}/sitemap.xml\n", encoding="utf-8")
+    print(f"{len(P)} páginas generadas, {len(ok)} indexables")
+
+
+if __name__ == "__main__":
+    main()

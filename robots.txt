@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+Disallow: /herramientas/
+Disallow: /contenido/
+Sitemap: https://www.kmcero.es/sitemap.xml
