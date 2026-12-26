@@ -106,7 +106,7 @@ tbody tr:last-child td{border-bottom:0}
 
 /* ===== Portada ===== */
 .p-portada .heroe{background:var(--amarillo);border-bottom:4px solid var(--azul);overflow:hidden}
-.p-portada .heroe .envoltura{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:36px;align-items:center;padding-top:40px}
+.p-portada .heroe .envoltura{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:30px;align-items:end;padding-top:40px}
 .p-portada .heroe .texto{padding-bottom:44px}
 @media (max-width:820px){.p-portada .heroe .envoltura{grid-template-columns:1fr}}
 .podio{list-style:none;padding:0;margin:22px 0 0;display:grid;gap:8px}
@@ -135,7 +135,7 @@ tbody tr:last-child td{border-bottom:0}
 
 /* ===== Legal ===== */
 .p-legal .heroe{background:#eaf0fa;border-bottom:4px solid var(--azul-senal)}
-.p-legal .heroe .envoltura{padding:44px 22px;display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:36px;align-items:center}
+.p-legal .heroe .envoltura{padding:44px 22px;display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:30px;align-items:center}
 @media (max-width:820px){.p-legal .heroe .envoltura{grid-template-columns:1fr}}
 .p-legal .veredicto{background:#fff;border:3px solid var(--azul-senal);border-radius:14px;padding:18px}
 .p-legal .veredicto b{display:block;font-size:44px;font-weight:900;color:var(--azul-senal);line-height:1}
@@ -148,7 +148,7 @@ tbody tr:last-child td{border-bottom:0}
 
 /* ===== Sin cables ===== */
 .p-sincables .heroe{background:#fff;border-bottom:4px solid var(--azul)}
-.p-sincables .heroe .envoltura{padding:44px 22px;display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:36px;align-items:center}
+.p-sincables .heroe .envoltura{padding:44px 22px}
 .p-sincables .pila{display:flex;align-items:center;gap:4px;margin:18px 0 6px}
 .p-sincables .pila i{display:block;width:34px;height:56px;border:3px solid var(--azul);border-radius:6px;background:#2e9e5b}
 .p-sincables .pila i.media{background:linear-gradient(#fff 50%,#e0a100 50%)}
@@ -246,14 +246,8 @@ tbody tr:last-child td{border-bottom:0}
 @media (max-width:520px){.dashcam{padding:12px;border-radius:22px;box-shadow:0 0 0 3px #11152a,6px 8px 0 #ffd100;margin-top:60px}.dashcam::after{width:100px;margin-left:-50px}.resumen{padding:40px 14px 34px}.resumen::before{left:12px}.resumen::after{font-size:10px;right:12px}.resumen .pie-pantalla{left:14px;right:14px}.resumen .pie-pantalla span:last-child{display:none}.frontal .rejilla{display:none}.frontal .botones{gap:8px}.frontal .botones i{width:34px;height:34px}.frontal .btn-menu::after{left:9px;right:9px}.frontal .rec::after{inset:9px}.frontal .play::after{left:12px;top:9px}}
 .p-texto .heroe .cartel{display:inline-block;margin-top:18px}
 
-/* Foto real arriba de la página */
-.foto-heroe{margin:0}
-.foto-heroe>img{display:block;width:100%;border-radius:14px;border:4px solid var(--azul);box-shadow:8px 8px 0 var(--azul)}
-.p-portada .foto-heroe{padding-bottom:30px}.p-portada .foto-heroe .fotograma{box-shadow:8px 8px 0 var(--azul);transform:rotate(1.2deg)}
-.p-legal .foto-heroe>img{aspect-ratio:6/5;object-fit:cover;border-color:var(--azul-senal);box-shadow:8px 8px 0 var(--azul-senal)}
-.p-sincables .foto-heroe>img{aspect-ratio:5/4;object-fit:cover}
-.foto-heroe .pie-foto{margin-top:12px}
-.p-legal .veredicto{margin-top:22px;max-width:420px}
-@media (max-width:820px){.p-sincables .heroe .envoltura{grid-template-columns:1fr}.p-sincables .foto-heroe>img{aspect-ratio:16/10}.p-portada .foto-heroe .fotograma{transform:none}}
-@media (max-width:820px){.p-portada .heroe .envoltura{gap:0}.p-portada .heroe .texto{display:contents}.p-portada .heroe .podio{order:3;margin-bottom:36px}.p-portada .foto-heroe{order:2;padding-bottom:24px}.p-portada .foto-heroe .pie-foto{margin-top:6px}}
-@media (max-width:820px){.p-portada .heroe .cartel{justify-self:start}}
+/* Foto real justo después del resumen */
+.foto-real{margin:0 0 34px}
+.foto-real>img{display:block;width:100%;border-radius:14px;border:4px solid var(--azul)}
+.foto-real .fotograma{box-shadow:8px 8px 0 var(--azul)}
+.foto-real .pie-foto{margin-top:10px}
