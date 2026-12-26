@@ -144,6 +144,46 @@ PAGINAS = [
 from blog_posts import POSTS  # noqa: E402  artículos del blog (categoría «articulo», URL /blog/<slug>/)
 PAGINAS += [(f"blog/{x['slug']}", "articulo", x["label"], x["title"], x["desc"], "ok") for x in POSTS]
 FECHA_POST = {f"blog/{x['slug']}": x["fecha"] for x in POSTS}
+# Fecha de la última modificación real del artículo (solo si se ha cambiado su contenido después de publicarlo).
+ACT_POST = {f"blog/{x['slug']}": x["actualizado"] for x in POSTS if x.get("actualizado")}
+MESES = ["enero", "febrero", "marzo", "abril", "mayo", "junio", "julio", "agosto", "septiembre", "octubre", "noviembre", "diciembre"]
+
+
+def fecha_larga(iso):
+    a, m, d = datetime.date.fromisoformat(iso).isoformat().split("-")  # falla si la fecha no es válida
+    return f"{int(d)} de {MESES[int(m)-1]} de {a}"
+
+
+def fechas_html(slug):
+    """Línea visible de fechas de un artículo del blog: publicación y, si existe, actualización."""
+    pub = FECHA_POST[slug]
+    act = ACT_POST.get(slug)
+    pub_t = f'<time datetime="{pub}">{fecha_larga(pub)}</time>'
+    if act and act != pub:
+        return f'<p class="actualizado">Actualizado el <time datetime="{act}">{fecha_larga(act)}</time> · Publicado el {pub_t} · Por {AUTOR}</p>'
+    return f'<p class="actualizado">Publicado el {pub_t} · Por {AUTOR}</p>'
+
+
+def comprobar_articulo(slug, cuerpo):
+    """Reglas obligatorias de los artículos del blog: el build se para si falta algo."""
+    fallos = []
+    if "{FECHAS}" not in cuerpo:
+        fallos.append("falta {FECHAS} (línea de fecha de publicación / actualización)")
+    if 'class="dashcam en-resumen"' not in cuerpo or "<h2>En resumen</h2>" not in cuerpo:
+        fallos.append('falta el bloque <div class="dashcam en-resumen"> con <h2>En resumen</h2>')
+    else:
+        otros = [m.start() for m in re.finditer(r"<h2[^>]*>(?!En resumen)", cuerpo)]
+        if otros and otros[0] < cuerpo.find("en-resumen"):
+            fallos.append("«En resumen» debe ir antes de la primera sección")
+    if "<table" not in cuerpo and len(re.findall(r"<(?:ul|ol)\b", cuerpo)) < 2:
+        fallos.append("contenido poco troceado: hace falta una tabla o al menos una lista además del resumen")
+    act = ACT_POST.get(slug)
+    if act and act < FECHA_POST[slug]:
+        fallos.append("la fecha de actualización es anterior a la de publicación")
+    if fallos:
+        raise SystemExit(f"Artículo {slug}: " + "; ".join(fallos))
+
+
 P = {p[0]: dict(slug=p[0], cat=p[1], label=p[2], title=p[3], desc=p[4], estado=p[5]) for p in PAGINAS}
 IMPORTANTES = ["", "simulador-dashcam", "dashcam-moto", "dashcam-legal-espana", "dashcam-sin-cables", "que-es-una-dashcam"]
 
@@ -322,11 +362,12 @@ def faq_html(faq):
 def articulos_html():
     if not POSTS:
         return '<p>Los primeros artículos del blog llegarán pronto. Mientras tanto, si vas a comprar, empieza por la <a href="/">comparativa de la mejor dashcam para coche</a>.</p>'
-    meses = ["enero", "febrero", "marzo", "abril", "mayo", "junio", "julio", "agosto", "septiembre", "octubre", "noviembre", "diciembre"]
     lis = []
     for x in sorted(POSTS, key=lambda x: x["fecha"], reverse=True):
-        a, m, d = x["fecha"].split("-")
-        lis.append(f'<li><a href="/blog/{x["slug"]}/">{esc(x["label"])}</a> <span class="fecha">· {int(d)} de {meses[int(m)-1]} de {a}</span><br>{esc(x["desc"])}</li>')
+        f = f'publicado el {fecha_larga(x["fecha"])}'
+        if x.get("actualizado") and x["actualizado"] != x["fecha"]:
+            f = f'actualizado el {fecha_larga(x["actualizado"])}'
+        lis.append(f'<li><a href="/blog/{x["slug"]}/">{esc(x["label"])}</a> <span class="fecha">· {f}</span><br>{esc(x["desc"])}</li>')
     return '<ul class="lista-articulos">' + "".join(lis) + "</ul>"
 
 
@@ -371,11 +412,12 @@ def grafo(p, heroe, cuerpo, ld_migas):
     if p["estado"] == "ok" and p["slug"] not in LEGALES:
         h1 = re.search(r"<h1[^>]*>(.*?)</h1>", heroe, re.S)
         titular = texto_plano(h1.group(1)) if h1 else p["label"]
-        pagina["dateModified"] = HOY
+        modif = ACT_POST.get(p["slug"], FECHA_POST.get(p["slug"], HOY))
+        pagina["dateModified"] = modif
         nodos.append({"@type": "BlogPosting" if p["slug"] in FECHA_POST else "Article", "@id": u + "#articulo",
                       "headline": titular[:110], "description": p["desc"],
                       "image": [imagen], "author": {"@id": SITIO + "/#autor"}, "publisher": {"@id": SITIO + "/#organizacion"},
-                      "datePublished": FECHA_POST.get(p["slug"], PUBLICADO), "dateModified": HOY, "inLanguage": "es-ES",
+                      "datePublished": FECHA_POST.get(p["slug"], PUBLICADO), "dateModified": modif, "inLanguage": "es-ES",
                       "mainEntityOfPage": {"@id": u + "#pagina"}, "isPartOf": {"@id": u + "#pagina"}})
     return {"@context": "https://schema.org", "@graph": nodos}, imagen
 
@@ -438,6 +480,9 @@ def pagina(p):
             q, _, t = dentro.partition("|")
             out += amazon(q, t or "Ver en Amazon") + resto
         return out
+    if p["slug"] in FECHA_POST:
+        comprobar_articulo(p["slug"], c.get("cuerpo", ""))
+        c["cuerpo"] = c["cuerpo"].replace("{FECHAS}", fechas_html(p["slug"]))
     cuerpo = con_amazon(c.get("cuerpo", "")).replace("{AUTOR}", AUTOR).replace("{HOY}", HOY).replace("{EMAIL}", EMAIL).replace("{DIRECCION}", DIRECCION).replace("{NOMBRE}", NOMBRE).replace("{SITIO}", SITIO).replace("{ARTICULOS}", articulos_html())
     heroe = con_amazon(c.get("heroe", "")).replace("{AUTOR}", AUTOR).replace("{HOY}", HOY)
     g, imagen = grafo(p, heroe, cuerpo, ld_migas)
@@ -492,7 +537,7 @@ def main():
         destino.write_text(pagina(p), encoding="utf-8")
     ok = [p for p in P.values() if p["estado"] == "ok"]
     (RAIZ / "sitemap.xml").write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +
-        "".join(f"<url><loc>{SITIO}{url(p['slug'])}</loc><lastmod>{HOY}</lastmod></url>\n" for p in ok) + "</urlset>\n", encoding="utf-8")
+        "".join(f"<url><loc>{SITIO}{url(p['slug'])}</loc><lastmod>{ACT_POST.get(p['slug'], FECHA_POST.get(p['slug'], HOY))}</lastmod></url>\n" for p in ok) + "</urlset>\n", encoding="utf-8")
     mapa = f"Sitemap: {SITIO}/sitemap.xml\n" if INDEXAR else ""
     (RAIZ / "robots.txt").write_text(f"User-agent: *\nAllow: /\nDisallow: /herramientas/\nDisallow: /contenido/\n{mapa}", encoding="utf-8")
     # Página 404 (Cloudflare Pages sirve /404.html con estado 404)

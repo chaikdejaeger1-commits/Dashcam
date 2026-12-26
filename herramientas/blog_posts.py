@@ -3,11 +3,16 @@
 Cada artículo necesita:
   - una entrada en POSTS (más reciente al final),
   - su contenido en contenido/blog__<slug>.html (mismo formato que el resto de páginas: @@clase, @@heroe, @@cuerpo, @@faq).
+Campos: slug, label, title, desc, fecha (día de publicación, no se cambia nunca), keyword, volumen
+y, opcional, actualizado="AAAA-MM-JJ": OBLIGATORIO poner o subir esta fecha cada vez que se cambia el contenido
+de un artículo ya publicado (dato, precio, enlace, sección). La página muestra entonces «Actualizado el …».
+Todo artículo debe partir de herramientas/plantilla_articulo.html: {FECHAS} y el bloque «En resumen» son obligatorios
+(el build se para si faltan). Normas completas: herramientas/GUIA_BLOG.md y temas: herramientas/PLAN_BLOG.md.
 La URL será /blog/<slug>/. La portada del blog (/blog/) los lista sola, del más reciente al más antiguo.
 """
 
 POSTS = [
     # dict(slug="ejemplo-de-articulo", label="Texto corto para enlaces", title="Title SEO (máx. ~60 caracteres)",
-    #      desc="Meta description (máx. ~155 caracteres).", fecha="2027-01-02",
+    #      desc="Meta description (máx. ~155 caracteres).", fecha="2027-01-02",  # actualizado="2027-02-10",
     #      keyword="palabra clave principal", volumen=0),
 ]
