@@ -852,3 +852,25 @@ tr.no td:first-child{color:#c8102e;font-weight:800}
 .p-byd .tarjeta-byd span{font-size:12px;letter-spacing:.08em}
 @media (min-width:701px){.p-byd .heroe .envoltura{display:grid;grid-template-columns:1fr 240px;gap:40px;align-items:center}}
 @media (max-width:700px){.p-byd .tarjeta-byd{margin:18px 0 18px 10px}}
+
+/* Jaecoo y Omoda */
+.p-omoda .espejo-omoda{position:relative;width:250px;height:110px;margin:auto;background:#1c2340;border-radius:50px;box-shadow:6px 6px 0 #ffd100;display:flex;align-items:center;justify-content:center}
+.p-omoda .espejo-omoda .luna{position:absolute;inset:12px 18px;border-radius:40px;background:linear-gradient(120deg,#9fb3d6,#e8eef8 45%,#9fb3d6)}
+.p-omoda .espejo-omoda .usb{position:absolute;bottom:-18px;left:50%;transform:translateX(-50%);background:#ffd100;color:#1c2340;font:700 12px ui-monospace,Menlo,monospace;padding:4px 10px;border-radius:6px;border:2px solid #1c2340}
+.p-omoda .espejo-omoda b{position:relative;background:#c8102e;color:#fff;padding:4px 10px;border-radius:6px;font-size:13px;transform:rotate(-4deg)}
+@media (min-width:701px){.p-omoda .heroe .envoltura{display:grid;grid-template-columns:1fr 270px;gap:40px;align-items:center}}
+@media (max-width:700px){.p-omoda .espejo-omoda{margin:18px 0 30px}}
+
+/* Toyota */
+.p-toyota .bateria-toyota{position:relative;width:220px;height:130px;margin:auto;background:#1c2340;border-radius:12px;box-shadow:6px 6px 0 #c8102e;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#fff}
+.p-toyota .bateria-toyota .polo{position:absolute;top:-18px;width:34px;height:18px;background:#1c2340;border-radius:6px 6px 0 0;display:grid;place-items:center;font-weight:900;color:#ffd100}
+.p-toyota .bateria-toyota .polo:first-child{left:28px}.p-toyota .bateria-toyota .polo:nth-child(2){right:28px}
+.p-toyota .bateria-toyota b{font-size:38px}
+.p-toyota .bateria-toyota i{font-style:normal;font:700 13px ui-monospace,Menlo,monospace;background:#ffd100;color:#1c2340;padding:3px 8px;border-radius:4px;margin-top:6px;animation:parpadeo 2s infinite}
+/* MG */
+.p-mg .toma-mg{position:relative;width:240px;height:150px;margin:auto}
+.p-mg .toma-mg .parabrisas{position:absolute;inset:0;background:linear-gradient(160deg,#cfe0f3,#9fb3d6);clip-path:polygon(12% 0,88% 0,100% 100%,0 100%);border-radius:8px}
+.p-mg .toma-mg .puerto{position:absolute;top:10px;left:50%;transform:translateX(-50%);background:#1c2340;color:#ffd100;font:700 12px ui-monospace,Menlo,monospace;padding:6px 12px;border-radius:6px;box-shadow:0 0 0 4px #ffd100}
+.p-mg .toma-mg b{position:absolute;bottom:12px;left:50%;transform:translateX(-50%);background:#c8102e;color:#fff;padding:4px 14px;border-radius:30px;font-weight:900;letter-spacing:.1em}
+@media (min-width:701px){.p-toyota .heroe .envoltura,.p-mg .heroe .envoltura{display:grid;grid-template-columns:1fr 260px;gap:40px;align-items:center}}
+@media (max-width:700px){.p-toyota .bateria-toyota,.p-mg .toma-mg{margin:30px 0 18px}}
