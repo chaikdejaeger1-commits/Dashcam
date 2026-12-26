@@ -29,8 +29,8 @@ CATEGORIAS = [
 
 # slug, categoría, etiqueta de menú, title SEO, meta description, estado ("ok" = completa)
 PAGINAS = [
-    ("", "comparativas", "Mejor dashcam 2026", "Mejor dashcam para coche 2026: 5 modelos comparados",
-     "Qué dashcam comprar en 2026: comparamos 5 modelos por calidad de imagen, modo parking, calor y precio. Fichas técnicas verificadas y para quién es cada una.", "ok"),
+    ("", "comparativas", "Mejor dashcam 2027", "Mejor dashcam para coche 2027: 5 modelos comparados",
+     "Qué dashcam comprar en 2027: comparamos 5 modelos por calidad de imagen, modo parking, calor y precio. Fichas técnicas verificadas y para quién es cada una.", "ok"),
     ("dashcam-barata", "comparativas", "Dashcam barata", "Dashcam barata: qué exigir a una cámara de coche económica",
      "Lo mínimo que debe tener una dashcam barata para servir de algo en un accidente, y los recortes que sí puedes aceptar.", "borrador"),
     ("mejor-dashcam-calidad-precio", "comparativas", "Calidad-precio", "Mejor dashcam calidad-precio: dónde está el punto dulce",
@@ -66,7 +66,7 @@ PAGINAS = [
     ("dashcam-viajes", "uso", "Viajes", "Dashcam para viajes por carretera",
      "Dashcam para viajes largos: autonomía de tarjeta, calor en el salpicadero y grabación de rutas.", "borrador"),
 
-    ("dashcam-moto", "vehiculo", "Dashcam moto", "Dashcam para moto 2026: modelos, montaje y legalidad",
+    ("dashcam-moto", "vehiculo", "Dashcam moto", "Dashcam para moto 2027: modelos, montaje y legalidad",
      "Las mejores dashcams para moto: estanqueidad IP67, estabilización, doble cámara y dónde montarlas sin problemas con el casco.", "ok"),
     ("dashcam-camion", "vehiculo", "Dashcam camión", "Dashcam para camión: 24 V, autonomía y cámaras",
      "Qué dashcam poner en un camión: alimentación de 24 V, cámaras extra y grabación de jornadas largas.", "borrador"),
@@ -257,7 +257,7 @@ def borrador(p):
 <span class="obras">Página en preparación</span><h1 style="margin-top:14px">{esc(h1)}</h1>
 <p class="entradilla">{esc(p["desc"])}</p></div></section>''',
                 cuerpo=f'''<div class="envoltura contenido"><p>Estamos preparando esta guía con datos verificados. Mientras tanto, te pueden servir:</p>
-<ul>{enlaces}<li><a href="/">Mejor dashcam para coche 2026</a></li></ul></div>''', faq_list=[])
+<ul>{enlaces}<li><a href="/">Mejor dashcam para coche 2027</a></li></ul></div>''', faq_list=[])
 
 
 def pagina(p):
