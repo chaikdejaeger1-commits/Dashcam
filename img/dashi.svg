@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 230 170" role="img" aria-label="Dashi, la mascota de Mejor Dashcam">
+<style>
+.ojo{transform-box:fill-box;transform-origin:center;animation:p 4s infinite}
+.rec{animation:r 1.2s infinite}
+@keyframes p{0%,92%,100%{transform:scaleY(1)}95%{transform:scaleY(.1)}}
+@keyframes r{50%{opacity:.25}}
+@media (prefers-reduced-motion:reduce){.ojo,.rec{animation:none}}
+</style>
+<rect x="96" y="2" width="38" height="22" rx="4" fill="#1c2340"/>
+<rect x="14" y="20" width="202" height="128" rx="26" fill="#1c2340"/>
+<rect x="30" y="34" width="170" height="86" rx="14" fill="#0f1426"/>
+<g class="ojo"><ellipse cx="85" cy="76" rx="22" ry="24" fill="#fff"/><circle cx="91" cy="80" r="11" fill="#1c2340"/><circle cx="95" cy="75" r="4" fill="#fff"/></g>
+<g class="ojo"><ellipse cx="145" cy="76" rx="22" ry="24" fill="#fff"/><circle cx="151" cy="80" r="11" fill="#1c2340"/><circle cx="155" cy="75" r="4" fill="#fff"/></g>
+<circle class="rec" cx="44" cy="46" r="5" fill="#ff4a4a"/>
+<path d="M98 104 Q115 116 132 104" stroke="#ffd100" stroke-width="5" fill="none" stroke-linecap="round"/>
+<circle cx="200" cy="134" r="6" fill="#ffd100"/><circle cx="182" cy="134" r="6" fill="#c8102e"/>
+<rect x="104" y="148" width="22" height="14" fill="#1c2340"/>
+</svg>

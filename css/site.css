@@ -550,3 +550,17 @@ tbody tr:last-child td{border-bottom:0}
 .a-favor{background:#eaf6ee;border:3px solid #9fc7a8}.en-contra{background:#fdf0ed;border:3px solid #e9b4a9}
 .p-espejo .check-espejo{padding-left:22px}.p-espejo .check-espejo li{margin:8px 0}
 @media(max-width:800px){.p-espejo .heroe .envoltura,.pros-espejo{grid-template-columns:1fr}}
+/* Dashi, la mascota */
+.logo .dashi{width:46px;height:34px;flex:none}
+.autor .dashi{width:60px;height:44px;flex:none}
+.dashi-dice{display:flex;align-items:center;gap:18px;background:var(--amarillo,#ffd100);border:3px solid #1c2340;border-radius:20px;padding:16px 22px;margin:36px 0;box-shadow:6px 6px 0 #1c2340}
+.dashi-dice img{width:110px;height:auto;flex:none;transform:rotate(-6deg)}
+.dashi-dice p{position:relative;margin:0;background:#fff;border:3px solid #1c2340;border-radius:16px;padding:14px 16px;font-size:17px;line-height:1.5}
+.dashi-dice p::before{content:"";position:absolute;left:-14px;top:50%;margin-top:-10px;border:10px solid transparent;border-right:12px solid #1c2340;border-left:0}
+.pie-dashi{display:flex;align-items:center;gap:14px;margin-bottom:26px;font-weight:700}
+.pie-dashi img{width:90px;height:auto;background:#ffd100;border-radius:16px;padding:8px}
+.pie-dashi p{margin:0}
+.heroe-404{display:flex;flex-wrap:wrap;align-items:center;gap:30px}
+.heroe-404 img{width:220px;height:auto}
+.heroe-404>div{flex:1 1 320px}
+@media (max-width:620px){.dashi-dice{flex-direction:column;text-align:left}.dashi-dice p::before{display:none}.dashi-dice img{width:90px}}

@@ -4,7 +4,8 @@
 Uso:  python3 herramientas/build.py
 Edita SITIO, AMAZON_TAG y las páginas de PAGINAS; el contenido completo vive en contenido/<slug>.html
 """
-import html, json, os, re, pathlib, datetime
+import html, json, os, re, pathlib, datetime, sys
+sys.path.insert(0, str(pathlib.Path(__file__).parent))
 
 RAIZ = pathlib.Path(__file__).resolve().parent.parent
 SITIO = "https://mejor-dashcam.es"
@@ -187,7 +188,7 @@ def pie():
         lis = "".join(f'<li><a href="{url(h["slug"])}">{esc(h["label"])}</a></li>' for h in hijos)
         cols.append(f'<div><h2>{nombre}</h2><ul>{lis}</ul></div>')
     leg = " · ".join(f'<a href="{url(s)}">{P[s]["label"]}</a>' for s in ["sobre-nosotros", "aviso-legal", "privacidad", "cookies", "contacto"])
-    return f'''<footer class="pie"><div class="envoltura"><div class="pie-rejilla">{"".join(cols)}</div>
+    return f'''<footer class="pie"><div class="envoltura"><div class="pie-dashi"><img src="/img/dashi.svg" alt="" width="90" height="67" loading="lazy"><p>Dashi vigila la carretera por ti. Tú solo elige bien la cámara.</p></div><div class="pie-rejilla">{"".join(cols)}</div>
 <div class="pie-legal"><p style="margin:0;max-width:640px">En calidad de Afiliado de Amazon, obtengo ingresos por las compras adscritas que cumplen los requisitos aplicables. Los precios y la disponibilidad pueden cambiar.</p>
 <p style="margin:0">{leg} · <a href="/blog/">Guías y blog</a></p></div></div></footer>'''
 
@@ -330,6 +331,19 @@ def grafo(p, heroe, cuerpo, ld_migas):
     return {"@context": "https://schema.org", "@graph": nodos}, imagen
 
 
+CAM = '<span class="cam" aria-hidden="true"><i></i></span>'
+DASHI_IMG = '<img class="dashi" src="/img/dashi.svg" alt="" width="46" height="34">'
+
+
+def dashi_bocadillo(p):
+    from dashi import DASHI
+    t = DASHI.get(p["slug"])
+    if not t or p["estado"] != "ok":
+        return ""
+    return (f'<aside class="dashi-dice" aria-label="Consejo de Dashi"><img src="/img/dashi.svg" alt="Dashi, la mascota" width="120" height="89" loading="lazy">'
+            f'<p><strong>Dashi te lo dice:</strong> {esc(t)}</p></aside>')
+
+
 def pagina(p):
     c = parse_contenido(p["slug"])
     if p["estado"] in ("ok", "legal") and not c:
@@ -358,6 +372,7 @@ def pagina(p):
         lds.append(json.loads(c["ld"]))
     robots = '<meta name="robots" content="noindex,follow">' if noindex else '<meta name="robots" content="index,follow,max-image-preview:large">'
     ld_txt = "\n".join(f'<script type="application/ld+json">{json.dumps(x, ensure_ascii=False)}</script>' for x in lds)
+    cuerpo = cuerpo.replace(CAM, DASHI_IMG)
     return f'''<!doctype html>
 <html lang="es">
 <head>
@@ -378,7 +393,7 @@ def pagina(p):
 <body class="{clase}">
 <a class="saltar" href="#principal">Saltar al contenido</a>
 <header class="cab"><div class="envoltura">
-<a class="logo" href="/"><span class="cam" aria-hidden="true"><i></i></span>{NOMBRE}</a>
+<a class="logo" href="/">{DASHI_IMG}{NOMBRE}</a>
 <input type="checkbox" id="menu-movil"><label class="abrir-menu" for="menu-movil">Menú</label>
 <nav aria-label="Principal">{menu()}</nav>
 </div></header>
@@ -386,7 +401,7 @@ def pagina(p):
 <main id="principal">
 {heroe}
 {cuerpo}
-<div class="envoltura contenido">{faqh}</div>
+<div class="envoltura contenido">{dashi_bocadillo(p)}{faqh}</div>
 </main>
 {relacionadas(p)}
 {pie()}

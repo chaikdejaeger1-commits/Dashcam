@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 230 190" role="img" aria-label="Dashi, despistado">
+<style>.g{transform-origin:115px 95px;animation:t 3s ease-in-out infinite}@keyframes t{0%,100%{transform:rotate(-4deg)}50%{transform:rotate(4deg)}}@media (prefers-reduced-motion:reduce){.g{animation:none}}</style>
+<g class="g">
+<rect x="96" y="22" width="38" height="22" rx="4" fill="#1c2340"/>
+<rect x="14" y="40" width="202" height="128" rx="26" fill="#1c2340"/>
+<rect x="30" y="54" width="170" height="86" rx="14" fill="#0f1426"/>
+<path d="M70 96 a14 14 0 1 1 14 14 a8 8 0 1 1 -8 -8" stroke="#fff" stroke-width="6" fill="none" stroke-linecap="round"/>
+<path d="M130 96 a14 14 0 1 1 14 14 a8 8 0 1 1 -8 -8" stroke="#fff" stroke-width="6" fill="none" stroke-linecap="round"/>
+<path d="M100 128 q8 -6 15 0 t15 0" stroke="#ffd100" stroke-width="5" fill="none" stroke-linecap="round"/>
+<rect x="104" y="168" width="22" height="14" fill="#1c2340"/>
+</g>
+<text x="196" y="30" font-family="Rubik,Arial,sans-serif" font-weight="900" font-size="40" fill="#c8102e">?</text>
+</svg>

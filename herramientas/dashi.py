@@ -1,0 +1,23 @@
+# Consejo de Dashi, la mascota: una frase por página, solo sobre el tema de esa página.
+DASHI = {
+    "": "Antes de mirar el precio, decide si necesitas cámara trasera: añadirla después suele salir más caro que comprar el kit de dos canales desde el principio.",
+    "dashcam-barata": "En una dashcam barata, lo que no se negocia es el supercondensador: una batería de litio en el parabrisas de agosto es lo primero que se estropea.",
+    "dashcam-sin-cables": "Si la quieres sin cables por estética, mira primero el cable al fusible: queda escondido igual y graba siempre, cosa que una batería no hace.",
+    "dashcam-delantera-y-trasera": "Mide la distancia hasta la luneta antes de comprar: en un SUV o un monovolumen el cable trasero de serie a veces se queda corto.",
+    "dashcam-360": "Una lente giratoria mira hacia un lado cada vez; si quieres los cuatro lados a la vez, lo tuyo es una multicámara, no una giratoria.",
+    "dashcam-4k": "Comprueba el bitrate, no solo la palabra 4K: con menos de unos 40 Mbps, el 4K se nota poco en las matrículas.",
+    "dashcam-gps": "Sincroniza la hora por GPS y deja la velocidad en el vídeo solo si te conviene: puedes ocultarla antes de entregarlo.",
+    "dashcam-wifi": "Para bajar un vídeo largo, acerca el móvil a la cámara y usa 5 GHz si la tienes: la descarga va varias veces más rápida.",
+    "dashcam-vision-nocturna": "Limpia el parabrisas por dentro: la película grasa que deja el salpicadero arruina más vídeos nocturnos que cualquier sensor.",
+    "dashcam-moto": "Monta la cámara lo más baja y firme que puedas: en el casco vibra más y algunos fabricantes de cascos no lo recomiendan.",
+    "dashcam-legal-espana": "Graba lo que quieras para ti, pero piénsatelo antes de subir un vídeo con caras o matrículas a redes: ahí empieza el problema legal.",
+    "que-es-una-dashcam": "Si solo te quedas con una cosa: una dashcam graba en bucle y bloquea sola el clip de un golpe para que no se borre.",
+    "instalar-dashcam": "Ponla detrás del retrovisor y pasa el cable por el techo y el burlete, nunca por delante del airbag del pilar.",
+    "dashcam-y-seguro-coche": "Pregunta a tu aseguradora cómo quiere recibir el vídeo antes de necesitarlo: algunas lo piden por correo y otras en su app.",
+    "dashcam-accidente": "Después de un golpe, saca la tarjeta o copia el clip ese mismo día: el bucle no espera a que llames al seguro.",
+    "dashcam-modo-parking": "Ajusta el corte de tensión del kit a 12 V o más si haces pocos kilómetros: así el coche arranca siempre.",
+    "tarjeta-sd-dashcam": "Formatea la tarjeta desde la propia dashcam una vez al mes: alarga su vida y evita clips corruptos.",
+    "camara-trasera-coche": "Apunta el modelo exacto de tu dashcam antes de comprar la trasera: entre versiones de la misma marca el conector puede cambiar.",
+    "dashcam-4g": "Antes de comprar el kit 4G, mira la cobertura del operador donde aparcas: sin señal, la vigilancia remota no llega al móvil.",
+    "dashcam-retrovisor": "Prueba la pantalla con sol de frente antes de quedártela: algunos retrovisores con cámara se ven peor que un espejo normal a mediodía.",
+}
