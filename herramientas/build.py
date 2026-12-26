@@ -29,12 +29,10 @@ CATEGORIAS = [
 
 # slug, categoría, etiqueta de menú, title SEO, meta description, estado ("ok" = completa)
 PAGINAS = [
-    ("", "comparativas", "Mejor dashcam 2027", "Mejor dashcam para coche 2027: 5 modelos comparados",
-     "Qué dashcam comprar en 2027: comparamos 5 modelos por calidad de imagen, modo parking, calor y precio. Fichas técnicas verificadas y para quién es cada una.", "ok"),
+    ("", "comparativas", "Mejor dashcam 2027", "Mejor dashcam para coche 2027: comparativa y calidad-precio",
+     "Qué dashcam comprar en 2027: 5 modelos comparados por imagen, modo parking, calor y precio, con la mejor calidad-precio. Fichas técnicas verificadas.", "ok"),
     ("dashcam-barata", "comparativas", "Dashcam barata", "Dashcam barata: qué exigir a una cámara de coche económica",
      "Lo mínimo que debe tener una dashcam barata para servir de algo en un accidente, y los recortes que sí puedes aceptar.", "borrador"),
-    ("mejor-dashcam-calidad-precio", "comparativas", "Calidad-precio", "Mejor dashcam calidad-precio: dónde está el punto dulce",
-     "Las dashcams que más dan por su precio: sensor, canales y modo parking frente a lo que cuestan.", "borrador"),
 
     ("dashcam-sin-cables", "tipo", "Dashcam sin cables", "Dashcam sin cables: qué existe de verdad y qué no te cuentan",
      "Dashcam sin cables, con batería o inalámbrica: los tres significados, cuánto dura la batería real y qué modelos funcionan sin cableado.", "ok"),
