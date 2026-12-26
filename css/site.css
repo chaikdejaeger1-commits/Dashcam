@@ -746,3 +746,24 @@ body{padding-bottom:84px}
 .camper-dibujo .rueda-a{position:absolute;top:142px;width:46px;height:46px;border-radius:50%;background:#1c2340;border:8px solid #fff;box-shadow:0 0 0 4px #1c2340}
 .camper-dibujo .r1{left:40px}.camper-dibujo .r2{left:190px}
 .camper-dibujo b{position:absolute;left:130px;top:60px;color:#1d4f9e;font-weight:900;font-size:26px}
+/* Audio, app, viajes */
+.p-audio .heroe .envoltura,.p-app .heroe .envoltura,.p-viajes .heroe .envoltura{display:flex;flex-wrap:wrap;align-items:center;gap:30px}
+.p-audio .heroe .envoltura>div:first-child,.p-app .heroe .envoltura>div:first-child,.p-viajes .heroe .envoltura>div:first-child{flex:1 1 480px}
+.onda-audio{position:relative;flex:0 0 260px;height:180px;display:flex;align-items:center;justify-content:center;gap:8px}
+.onda-audio .mic{width:46px;height:80px;background:#1c2340;border-radius:23px;margin-right:16px;box-shadow:0 0 0 6px #ffd100}
+.onda-audio i{width:12px;background:#c8102e;border-radius:6px;height:40px}
+.onda-audio i:nth-child(3){height:90px}.onda-audio i:nth-child(4){height:60px}.onda-audio i:nth-child(5){height:120px}.onda-audio i:nth-child(6){height:70px}.onda-audio i:nth-child(7){height:100px}
+.onda-audio b{position:absolute;right:0;top:0;background:#1c2340;color:#ffd100;font-weight:900;padding:4px 10px;border-radius:8px}
+@media (prefers-reduced-motion:no-preference){.onda-audio i{animation:onda 1.1s ease-in-out infinite}.onda-audio i:nth-child(2n){animation-delay:.3s}}
+@keyframes onda{50%{transform:scaleY(.4)}}
+.movil-app{position:relative;flex:0 0 240px;height:230px}
+.movil-app .telefono{position:absolute;left:60px;top:0;width:120px;height:220px;background:#1c2340;border-radius:24px;padding:12px;box-sizing:border-box}
+.movil-app .vista{display:block;height:120px;border-radius:10px;background:linear-gradient(#9fd3f0 0 55%,#3a3f52 55%)}
+.movil-app .aviso{display:block;margin-top:14px;background:#ffd100;color:#1c2340;font-style:normal;font-weight:900;font-size:13px;text-align:center;border-radius:8px;padding:6px}
+.movil-app .ondas{position:absolute;right:0;top:20px;width:50px;height:50px;border:6px solid #c8102e;border-color:#c8102e #c8102e transparent transparent;border-radius:50%;transform:rotate(-45deg)}
+.mapa-ruta{position:relative;flex:0 0 280px;height:200px;background:#fff7d6;border:4px solid #1c2340;border-radius:18px}
+.mapa-ruta .ruta{position:absolute;left:30px;top:40px;width:210px;height:120px;border:5px dashed #1d4f9e;border-color:transparent #1d4f9e #1d4f9e transparent;border-radius:0 0 60px 0}
+.mapa-ruta i{position:absolute;width:20px;height:20px;border-radius:50% 50% 50% 0;background:#c8102e;transform:rotate(-45deg);border:3px solid #1c2340}
+.mapa-ruta .p1{left:20px;top:28px}.mapa-ruta .p2{left:228px;top:90px}.mapa-ruta .p3{left:130px;top:150px}
+.mapa-ruta b{position:absolute;right:12px;top:10px;background:#1c2340;color:#ffd100;font-weight:900;padding:3px 10px;border-radius:8px}
+tr.no td:first-child{color:#c8102e;font-weight:800}

@@ -26,4 +26,7 @@ DASHI = {
     "dashcam-camion": "Antes de enchufar nada, lee la etiqueta del cargador: si no pone 24 V, en un camión no sirve.",
     "dashcam-vandalismo": "Aparca con la cámara mirando a la zona de paso, no a la pared: lo que no está en el encuadre no se graba.",
     "dashcam-autocaravana": "Haz una prueba en casa: deja la autocaravana una noche en modo parking y mira a qué hora se apagó la cámara.",
+    "dashcam-grabar-audio": "Si llevas a alguien que no conoces, di la orden de voz para apagar el micrófono antes de arrancar: así no tienes que acordarte luego.",
+    "app-dashcam": "Si la app no conecta, mira primero si el móvil ha vuelto a los datos: es la causa de casi todos los cortes.",
+    "dashcam-viajes": "Apunta en el móvil el último área de servicio antes de la frontera portuguesa: es el sitio para desenchufar la cámara.",
 }

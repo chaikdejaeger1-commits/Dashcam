@@ -62,8 +62,8 @@ PAGINAS = [
      "Cómo funciona el modo aparcamiento de una dashcam, tipos (con búfer, time-lapse) y cómo alimentarla sin vaciar la batería.", "ok"),
     ("dashcam-vandalismo", "uso", "Vandalismo", "Dashcam y vandalismo: cómo grabar a quien te raya el coche",
      "Por qué una rayada no activa el sensor de impacto, cómo cubrir el lado de la acera y qué hace falta para que el vídeo sirva en la denuncia.", "ok"),
-    ("dashcam-viajes", "uso", "Viajes", "Dashcam para viajes por carretera",
-     "Dashcam para viajes largos: autonomía de tarjeta, calor en el salpicadero y grabación de rutas.", "borrador"),
+    ("dashcam-viajes", "uso", "Viajes", "Dashcam para viajes por carretera 2027: Europa, alquiler y calor",
+     "En qué países de Europa está prohibida la dashcam (Portugal, Austria, Luxemburgo), cómo usarla en un coche de alquiler y qué aguanta un viaje de verano.", "ok"),
 
     ("dashcam-moto", "vehiculo", "Dashcam moto", "Dashcam para moto 2027: modelos, montaje y legalidad",
      "Las mejores dashcams para moto: estanqueidad IP67, estabilización, doble cámara y dónde montarlas sin problemas con el casco.", "ok"),
@@ -121,16 +121,16 @@ PAGINAS = [
      "Qué es una dashcam, cómo funciona la grabación en bucle, el sensor de impactos y el modo parking, y en qué se diferencia de una cámara deportiva.", "ok"),
     ("instalar-dashcam", "guias", "Instalar una dashcam", "Cómo instalar una dashcam: mechero, USB o cableado fijo",
      "Paso a paso para instalar una dashcam: dónde colocarla, cómo esconder el cable y cuándo usar un kit de cableado.", "ok"),
-    ("app-dashcam", "guias", "Apps de dashcam", "Apps de dashcam: conectar la cámara al móvil",
-     "Cómo funcionan las apps de las dashcams, problemas de conexión típicos y qué permiten hacer.", "borrador"),
+    ("app-dashcam", "guias", "Apps de dashcam", "App de dashcam: cómo conectarla al móvil y arreglar fallos",
+     "Por qué el móvil dice sin internet, qué permisos necesita la app en iPhone y Android y cómo arreglar los cortes de las apps de Viofo, 70mai, Garmin y Vantrue.", "ok"),
     ("tarjeta-sd-dashcam", "guias", "Tarjeta SD", "Tarjeta SD para dashcam: cuál comprar y de qué tamaño",
      "Qué microSD usar en una dashcam: resistencia (high endurance), capacidad y horas de grabación.", "ok"),
     ("dashcam-y-seguro-coche", "guias", "Dashcam y seguro", "Dashcam y seguro de coche: qué aceptan las aseguradoras",
      "Cómo usar el vídeo de la dashcam con tu aseguradora y si alguna ofrece descuentos.", "ok"),
     ("dashcam-accidente", "guias", "Tras un accidente", "Accidente grabado: cómo guardar y entregar el vídeo",
      "Pasos para guardar y entregar el vídeo de la dashcam después de un accidente sin perder su valor.", "ok"),
-    ("dashcam-grabar-audio", "guias", "Grabar audio", "¿Puede una dashcam grabar audio? Cuándo apagar el micrófono",
-     "El audio en las dashcams: qué graba, cuándo desactivarlo y cómo hacerlo.", "borrador"),
+    ("dashcam-grabar-audio", "guias", "Grabar audio", "¿Puede una dashcam grabar audio? Cuándo es legal y cómo apagarlo",
+     "Cuándo es legal que la dashcam grabe sonido (STC 114/1984), cuándo conviene apagar el micrófono y cómo hacerlo en Garmin, Viofo, 70mai y Vantrue.", "ok"),
 
     ("blog", "blog", "Todas las guías y artículos", "Guías y blog de dashcams | Mejor Dashcam", "Todas las guías prácticas sobre dashcams y los artículos del blog: normativa, instalación, uso y casos reales.", "blog"),
     ("sobre-nosotros", "legal", "Quiénes somos", "Quiénes somos y cómo elegimos las dashcams | Mejor Dashcam",
@@ -344,7 +344,7 @@ SIN_TEST = LEGALES | {"simulador-dashcam", "404"}
 ELIGIENDO = {"", "dashcam-barata", "dashcam-sin-cables", "dashcam-delantera-y-trasera", "dashcam-360", "dashcam-4k",
              "dashcam-gps", "dashcam-wifi", "dashcam-vision-nocturna", "dashcam-moto", "dashcam-retrovisor", "dashcam-4g",
              "dashcam-taxi-vtc", "dashcam-furgoneta", "dashcam-4-canales",
-             "dashcam-camion", "dashcam-autocaravana", "dashcam-vandalismo"}
+             "dashcam-camion", "dashcam-autocaravana", "dashcam-vandalismo", "dashcam-viajes"}
 
 
 def banda_test(p):
