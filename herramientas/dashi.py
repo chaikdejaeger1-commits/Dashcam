@@ -23,4 +23,7 @@ DASHI = {
     "dashcam-taxi-vtc": "Bloquea el clip en cuanto un pasajero se ponga difícil: con tres cámaras, la tarjeta se sobrescribe en pocas horas.",
     "dashcam-furgoneta": "Antes de pegar la cámara trasera, abre y cierra las puertas varias veces con el cable puesto: si roza, lo hará siempre.",
     "dashcam-4-canales": "Graba un minuto, mira cuánto ocupa el archivo y multiplica: así sabes de verdad cuántas horas te caben en la tarjeta.",
+    "dashcam-camion": "Antes de enchufar nada, lee la etiqueta del cargador: si no pone 24 V, en un camión no sirve.",
+    "dashcam-vandalismo": "Aparca con la cámara mirando a la zona de paso, no a la pared: lo que no está en el encuadre no se graba.",
+    "dashcam-autocaravana": "Haz una prueba en casa: deja la autocaravana una noche en modo parking y mira a qué hora se apagó la cámara.",
 }

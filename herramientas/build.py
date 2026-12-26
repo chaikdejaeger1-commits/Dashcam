@@ -60,21 +60,21 @@ PAGINAS = [
 
     ("dashcam-modo-parking", "uso", "Modo parking", "Dashcam con modo parking: vigilar el coche aparcado",
      "Cómo funciona el modo aparcamiento de una dashcam, tipos (con búfer, time-lapse) y cómo alimentarla sin vaciar la batería.", "ok"),
-    ("dashcam-vandalismo", "uso", "Vandalismo", "Dashcam y vandalismo: qué graba si te rayan el coche",
-     "Qué esperar de una dashcam frente a golpes de aparcamiento y vandalismo, y cómo configurarla.", "borrador"),
+    ("dashcam-vandalismo", "uso", "Vandalismo", "Dashcam y vandalismo: cómo grabar a quien te raya el coche",
+     "Por qué una rayada no activa el sensor de impacto, cómo cubrir el lado de la acera y qué hace falta para que el vídeo sirva en la denuncia.", "ok"),
     ("dashcam-viajes", "uso", "Viajes", "Dashcam para viajes por carretera",
      "Dashcam para viajes largos: autonomía de tarjeta, calor en el salpicadero y grabación de rutas.", "borrador"),
 
     ("dashcam-moto", "vehiculo", "Dashcam moto", "Dashcam para moto 2027: modelos, montaje y legalidad",
      "Las mejores dashcams para moto: estanqueidad IP67, estabilización, doble cámara y dónde montarlas sin problemas con el casco.", "ok"),
-    ("dashcam-camion", "vehiculo", "Dashcam camión", "Dashcam para camión: 24 V, autonomía y cámaras",
-     "Qué dashcam poner en un camión: alimentación de 24 V, cámaras extra y grabación de jornadas largas.", "borrador"),
+    ("dashcam-camion", "vehiculo", "Dashcam camión", "Dashcam para camión 2027: 24 V, trasera exterior y cable de 15 m",
+     "Qué dashcam aguanta un camión: alimentación de 24 V, cortes de tensión del kit, cable trasero de 10 a 15 metros y remolque.", "ok"),
     ("dashcam-taxi-vtc", "vehiculo", "Taxi y VTC", "Dashcam para taxi y VTC 2027: con cámara de cabina infrarroja",
      "Las dashcams de 3 canales para taxi y VTC (Viofo A229 Pro 3CH, Vantrue N4 Pro), horas de grabación por tarjeta y qué exige la ley al grabar pasajeros.", "ok"),
     ("dashcam-furgoneta", "vehiculo", "Furgoneta", "Dashcam para furgoneta 2027: trasera exterior y cable largo",
      "Qué dashcam poner en una furgoneta sin luneta: trasera exterior estanca, cuánto cable necesita cada tamaño de furgoneta y cómo montarla.", "ok"),
-    ("dashcam-autocaravana", "vehiculo", "Autocaravana", "Dashcam para autocaravana y camper",
-     "Dashcam para autocaravana: parabrisas grande, cámara trasera exterior y alimentación en estacionamiento.", "borrador"),
+    ("dashcam-autocaravana", "vehiculo", "Autocaravana", "Dashcam para autocaravana y camper 2027: vigilar días aparcada",
+     "Cómo vigilar la autocaravana varios días en un área o camping, cuánto cable trasero necesita cada tipo y qué dashcam aguanta el calor.", "ok"),
 
     ("dashcam-profesional", "perfil", "Dashcam profesional", "Dashcam profesional: las de gama alta",
      "Qué ofrece una dashcam de gama alta frente a una media: sensores, fiabilidad y nube.", "borrador"),
@@ -215,7 +215,7 @@ def migas(p):
 ANCLA = {
     "4 canales": "Dashcam de 4 canales", "Delantera y trasera": "Dashcam delantera y trasera",
     "Visión nocturna": "Dashcam con visión nocturna", "Cámara trasera": "Cámara trasera para dashcam",
-    "Modo parking": "Dashcam con modo parking", "Vandalismo": "Dashcam y vandalismo", "Viajes": "Dashcam para viajes",
+    "Modo parking": "Dashcam con modo parking", "Vandalismo": "Dashcam contra el vandalismo", "Viajes": "Dashcam para viajes",
     "Dashcam moto": "Dashcam para moto", "Dashcam camión": "Dashcam para camión", "Taxi y VTC": "Dashcam para taxi y VTC",
     "Furgoneta": "Dashcam para furgoneta", "Autocaravana": "Dashcam para autocaravana", "Autónomos": "Dashcam para autónomos",
     "Conductor novel": "Dashcam para conductor novel", "Tesla": "Dashcam de Tesla", "BYD": "Dashcam de BYD",
@@ -343,7 +343,8 @@ SIN_TEST = LEGALES | {"simulador-dashcam", "404"}
 # En las demás (guías informativas) solo sale el botón dentro del consejo de Dashi.
 ELIGIENDO = {"", "dashcam-barata", "dashcam-sin-cables", "dashcam-delantera-y-trasera", "dashcam-360", "dashcam-4k",
              "dashcam-gps", "dashcam-wifi", "dashcam-vision-nocturna", "dashcam-moto", "dashcam-retrovisor", "dashcam-4g",
-             "dashcam-taxi-vtc", "dashcam-furgoneta", "dashcam-4-canales"}
+             "dashcam-taxi-vtc", "dashcam-furgoneta", "dashcam-4-canales",
+             "dashcam-camion", "dashcam-autocaravana", "dashcam-vandalismo"}
 
 
 def banda_test(p):
