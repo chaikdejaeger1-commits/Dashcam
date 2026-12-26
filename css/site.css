@@ -803,3 +803,14 @@ tr.no td:first-child{color:#c8102e;font-weight:800}
 .p-novel .hoja-novel li:last-child{border-left-color:#c8102e;background:#fdf1f2}
 @media (max-width:700px){.p-novel .placa-l{width:120px;height:155px;margin:16px 0}.p-novel .placa-l b{font-size:104px}}
 @media (min-width:701px){.p-novel .heroe .envoltura{display:grid;grid-template-columns:1fr 240px;gap:40px;align-items:center}}
+
+/* Gama alta */
+.p-pro .medidor-pro{position:relative;width:220px;height:130px;margin:auto;border-radius:220px 220px 0 0;background:conic-gradient(from 270deg at 50% 100%,#2a9d5c 0 60deg,#ffd100 60deg 120deg,#c8102e 120deg 180deg,transparent 180deg);border:5px solid #1c2340;border-bottom:0;box-shadow:6px 6px 0 #1c2340;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;padding-bottom:6px;overflow:hidden}
+.p-pro .medidor-pro::before{content:"";position:absolute;inset:26px 26px -100px;border-radius:50%;background:#fff}
+.p-pro .medidor-pro .aguja{position:absolute;left:50%;bottom:0;width:6px;height:96px;background:#1c2340;border-radius:3px;transform-origin:50% 100%;transform:translateX(-50%) rotate(-62deg);animation:aguja 3s ease-in-out infinite alternate}
+@keyframes aguja{to{transform:translateX(-50%) rotate(-74deg)}}
+.p-pro .medidor-pro b,.p-pro .medidor-pro i{position:relative;z-index:1;font-family:ui-monospace,Menlo,monospace}
+.p-pro .medidor-pro b{font-size:26px;color:#1c2340}
+.p-pro .medidor-pro i{font-style:normal;font-size:12px;text-transform:uppercase;letter-spacing:.08em}
+@media (min-width:701px){.p-pro .heroe .envoltura{display:grid;grid-template-columns:1fr 260px;gap:40px;align-items:center}}
+@media (max-width:700px){.p-pro .medidor-pro{margin:18px 0}}

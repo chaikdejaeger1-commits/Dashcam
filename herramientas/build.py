@@ -76,8 +76,8 @@ PAGINAS = [
     ("dashcam-autocaravana", "vehiculo", "Autocaravana", "Dashcam para autocaravana y camper 2027: vigilar días aparcada",
      "Cómo vigilar la autocaravana varios días en un área o camping, cuánto cable trasero necesita cada tipo y qué dashcam aguanta el calor.", "ok"),
 
-    ("dashcam-profesional", "perfil", "Dashcam profesional", "Dashcam profesional: las de gama alta",
-     "Qué ofrece una dashcam de gama alta frente a una media: sensores, fiabilidad y nube.", "borrador"),
+    ("dashcam-profesional", "perfil", "Dashcam profesional", "Dashcam profesional 2027: qué pagas en la gama alta y cuál elegir",
+     "BlackVue, Thinkware y Viofo de más de 400 €: modo parking de menos de 1 mA, radar, nube y cuándo no compensa pagar más.", "ok"),
     ("dashcam-autonomos", "perfil", "Autónomos", "Dashcam para autónomos que conducen a diario",
      "Dashcam para quien trabaja con su coche: jornadas largas, varias cámaras y vídeos como prueba.", "borrador"),
     ("dashcam-conductor-novel", "perfil", "Conductor novel", "Dashcam para conductor novel 2027: para qué sirve y cuál elegir",
@@ -176,6 +176,7 @@ ASIN = {
     "INNOVV K7": "B0D2HP881P", "VSYSTO D6WL dashcam moto": "B09V28FV7H",
     "SanDisk High Endurance 256GB microSD": "B07P4HBRMV",
     "Viofo modulo GPS A229 Pro": "B0CZRBZTK7",
+    "Blackvue Elite 10 2CH": "B0GCSH37Z5", "Thinkware U3000": "B0BTWKS836",
     "Vantrue E1 Pro": "B0DSKXJV3H", "Nextbase 622GW": "B08CVN4CVD", "Nextbase Piqo 2K": "B0F8W2WT3G",
     "Nextbase iQ 1K": "B0CT934DYB", "Nextbase cámara trasera Serie 2": "B07PV8NSF2",
 }
@@ -388,7 +389,7 @@ SIN_TEST = LEGALES | {"simulador-dashcam", "404"}
 ELIGIENDO = {"", "dashcam-barata", "dashcam-sin-cables", "dashcam-delantera-y-trasera", "dashcam-360", "dashcam-4k",
              "dashcam-gps", "dashcam-wifi", "dashcam-vision-nocturna", "dashcam-moto", "dashcam-retrovisor", "dashcam-4g",
              "dashcam-taxi-vtc", "dashcam-furgoneta", "dashcam-4-canales",
-             "dashcam-camion", "dashcam-autocaravana", "dashcam-vandalismo", "dashcam-viajes", "dashcam-conductor-novel"}
+             "dashcam-camion", "dashcam-autocaravana", "dashcam-vandalismo", "dashcam-viajes", "dashcam-conductor-novel", "dashcam-profesional"}
 
 
 def banda_test(p):
