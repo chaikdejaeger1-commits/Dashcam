@@ -129,7 +129,7 @@ PAGINAS = [
     ("dashcam-grabar-audio", "guias", "Grabar audio", "¿Puede una dashcam grabar audio? Cuándo apagar el micrófono",
      "El audio en las dashcams: qué graba, cuándo desactivarlo y cómo hacerlo.", "borrador"),
 
-    ("blog", "blog", "Blog", "Blog de dashcams | Mejor Dashcam", "Artículos sobre dashcams, conducción y casos reales.", "blog"),
+    ("blog", "blog", "Todas las guías y artículos", "Guías y blog de dashcams | Mejor Dashcam", "Todas las guías prácticas sobre dashcams y los artículos del blog: normativa, instalación, uso y casos reales.", "blog"),
     ("sobre-nosotros", "legal", "Quiénes somos", "Quiénes somos y cómo elegimos las dashcams | Mejor Dashcam",
      "Quién está detrás de Mejor Dashcam, cómo seleccionamos los modelos y cómo nos financiamos.", "legal"),
     ("aviso-legal", "legal", "Aviso legal", "Aviso legal | Mejor Dashcam", "Aviso legal de Mejor Dashcam.", "legal"),
@@ -156,12 +156,12 @@ def amazon(q, texto="Ver en Amazon"):
             f'rel="sponsored nofollow noopener" target="_blank">{texto}</a>')
 
 
-# Menú principal: 4 desplegables + Blog. El pie sigue listando todas las categorías.
+# Menú principal: 4 desplegables (guías y blog juntos). El pie sigue listando todas las categorías.
 MENU = [
     ("Comparativas", [("Las mejores", "comparativas"), ("Según quién conduce", "perfil"), ("Marcas", "marcas")]),
     ("Tipos y funciones", [("Tipos de cámara", "tipo"), ("Funciones", "uso")]),
     ("Vehículos", [("Por vehículo", "vehiculo"), ("Dashcam de serie", "coches")]),
-    ("Guías", [(None, "guias")]),
+    ("Guías y blog", [("Guías", "guias"), ("Blog", "blog")]),
 ]
 
 
@@ -176,7 +176,7 @@ def menu():
                 f'<li><a href="{url(h["slug"])}">{esc(h["label"])}</a></li>' for h in hijos) + "</ul>"
             out.append(f'<div class="sub-grupo">{bloque}</div>')
         out.append('</div></li>')
-    out.append('<li><a href="/blog/">Blog</a></li></ul>')
+    out.append('</ul>')
     return "\n".join(out)
 
 
@@ -189,7 +189,7 @@ def pie():
     leg = " · ".join(f'<a href="{url(s)}">{P[s]["label"]}</a>' for s in ["sobre-nosotros", "aviso-legal", "privacidad", "cookies", "contacto"])
     return f'''<footer class="pie"><div class="envoltura"><div class="pie-rejilla">{"".join(cols)}</div>
 <div class="pie-legal"><p style="margin:0;max-width:640px">En calidad de Afiliado de Amazon, obtengo ingresos por las compras adscritas que cumplen los requisitos aplicables. Los precios y la disponibilidad pueden cambiar.</p>
-<p style="margin:0">{leg} · <a href="/blog/">Blog</a></p></div></div></footer>'''
+<p style="margin:0">{leg} · <a href="/blog/">Guías y blog</a></p></div></div></footer>'''
 
 
 def migas(p):
