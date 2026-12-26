@@ -329,3 +329,71 @@ tbody tr:last-child td{border-bottom:0}
 .p-instalar .errores li{padding:10px 14px 10px 44px;position:relative;margin:8px 0;border:2px solid #f0c7c0;border-radius:10px;background:#fff6f4}
 .p-instalar .errores li:before{content:"✕";position:absolute;left:14px;top:9px;color:var(--rojo);font-weight:900}
 @media(max-width:800px){.tres-cables{grid-template-columns:1fr}.plano li{border-right:0}}
+
+/* 4K: lupa sobre una matrícula */
+.p-4k .heroe{background:#f4f1e8;border-bottom:4px solid var(--azul)}
+.p-4k .heroe .envoltura{display:grid;grid-template-columns:1.3fr 1fr;gap:30px;align-items:center;padding:44px 22px}
+.lupa{display:grid;gap:16px;justify-items:center}
+.placa-zoom{position:relative;width:260px;border:4px solid var(--azul);border-radius:10px;background:#fff;padding:10px 14px 10px 44px;box-shadow:5px 5px 0 var(--azul)}
+.placa-zoom:before{content:"E";position:absolute;left:0;top:0;bottom:0;width:32px;background:#003399;color:#fff;font-weight:900;display:flex;align-items:flex-end;justify-content:center;padding-bottom:6px;border-radius:6px 0 0 6px}
+.placa-zoom span{position:absolute;top:-14px;right:10px;background:var(--rojo);color:#fff;font-size:12px;font-weight:800;padding:2px 8px;border-radius:5px}
+.placa-zoom b{font-family:ui-monospace,monospace;font-size:34px;letter-spacing:.06em;color:#111;display:block}
+.placa-zoom i{font-style:normal}
+.placa-zoom.baja b{filter:blur(2.6px);opacity:.8}
+.placa-zoom.alta{transform:rotate(-2deg)}
+.p-4k td.si{color:#1f7a3f;font-weight:700}.p-4k td.no{color:var(--rojo);font-weight:700}
+.cuando{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:16px 0}
+.cuando>div{border:3px solid var(--azul);border-radius:12px;padding:6px 18px}
+.cuando .sirve{background:#eaf6ee}.cuando .nosirve{background:#fdf0ed}
+.lista-4k{counter-reset:k;list-style:none;padding:0}
+.lista-4k li{counter-increment:k;padding:10px 12px 10px 52px;position:relative;border-bottom:2px dotted var(--linea)}
+.lista-4k li:before{content:counter(k);position:absolute;left:8px;top:8px;width:30px;height:30px;background:var(--azul);color:var(--amarillo);font-weight:900;display:flex;align-items:center;justify-content:center;border-radius:4px}
+@media(max-width:800px){.p-4k .heroe .envoltura,.cuando{grid-template-columns:1fr}}
+
+/* Visión nocturna: carretera de noche */
+.p-noche .heroe{background:linear-gradient(180deg,#05070f,#1b2238);color:#fff;border-bottom:4px solid #f5c542}
+.p-noche .heroe .envoltura{padding:44px 22px 0}
+.p-noche .heroe .cartel{background:#f5c542;color:#05070f}
+.p-noche .heroe .entradilla{color:#c9cfe4;max-width:760px}
+.carretera-noche{position:relative;height:120px;margin-top:20px;overflow:hidden}
+.carretera-noche .luna{position:absolute;right:12%;top:6px;width:34px;height:34px;border-radius:50%;box-shadow:-9px 4px 0 0 #f0e6c0}
+.carretera-noche .farola{position:absolute;bottom:20px;width:4px;height:70px;background:#3b4566}
+.carretera-noche .farola:after{content:"";position:absolute;top:-6px;left:-14px;width:32px;height:32px;border-radius:50%;background:radial-gradient(#ffe9a8,rgba(255,233,168,0) 70%)}
+.carretera-noche .f1{left:20%}.carretera-noche .f2{left:58%}
+.carretera-noche .faro{position:absolute;bottom:26px;width:16px;height:16px;border-radius:50%;background:#fff;box-shadow:0 0 22px 10px rgba(255,255,255,.55)}
+.carretera-noche .fa{left:38%}.carretera-noche .fb{left:44%}
+.carretera-noche .linea-vial{position:absolute;bottom:0;left:0;right:0;height:20px;background:#22283d;border-top:2px solid #444c68;background-image:linear-gradient(90deg,#f5c542 0 40px,transparent 40px 90px);background-size:90px 4px;background-repeat:repeat-x;background-position:0 8px}
+.aperturas{display:flex;justify-content:center;gap:26px;flex-wrap:wrap;margin:10px 0 24px}
+.ap{text-align:center;width:190px}
+.ap .aro{display:block;width:var(--d);height:var(--d);margin:0 auto 8px;border-radius:50%;background:radial-gradient(#ffe9a8 0 30%,#f5c542 60%,#1b2238 61%);border:6px solid #1b2238}
+.ap b{display:block;font-size:22px}.ap small{color:var(--suave)}
+.p-noche .obstaculos{list-style:none;padding:0}
+.p-noche .obstaculos li{padding:10px 14px;margin:8px 0;background:#1b2238;color:#e8ebf5;border-radius:10px}
+.p-noche .obstaculos li strong{color:#f5c542}
+.p-noche .ajustes{counter-reset:a;list-style:none;padding:0}
+.p-noche .ajustes li{counter-increment:a;padding:8px 0 8px 46px;position:relative}
+.p-noche .ajustes li:before{content:counter(a);position:absolute;left:0;top:5px;width:32px;height:32px;border-radius:50%;background:#1b2238;color:#f5c542;font-weight:900;display:flex;align-items:center;justify-content:center}
+
+/* Tarjeta SD */
+.p-sd .heroe{background:#e9f0fb;border-bottom:4px solid var(--azul)}
+.p-sd .heroe .envoltura{display:grid;grid-template-columns:1.4fr 1fr;gap:30px;align-items:center;padding:44px 22px}
+.microsd{position:relative;width:200px;height:250px;margin:0 auto;background:#1c2340;color:#fff;border-radius:14px 14px 14px 14px;clip-path:polygon(0 0,62% 0,62% 8%,100% 22%,100% 100%,0 100%);padding:60px 18px 0;box-shadow:inset 0 0 0 4px #31406b}
+.microsd b{display:block;font-size:64px;line-height:1;font-weight:900;color:var(--amarillo)}
+.microsd b small{font-size:22px;margin-left:4px}
+.microsd .sellos{display:flex;gap:6px;margin:12px 0}
+.microsd .sellos i{font-style:normal;border:2px solid #fff;border-radius:6px;padding:1px 6px;font-weight:800;font-size:13px}
+.microsd em{font-style:normal;font-size:12px;letter-spacing:.12em;font-weight:800;color:#9fb3e0}
+.microsd .contactos{position:absolute;left:14px;right:14px;bottom:12px;height:26px;background:repeating-linear-gradient(90deg,#d9b44a 0 14px,transparent 14px 20px)}
+.horas{max-width:960px;margin:10px auto 24px;border:3px solid var(--azul);border-radius:12px;overflow:hidden}
+.horas .fila{display:grid;grid-template-columns:2.2fr repeat(4,1fr);border-bottom:2px solid var(--linea)}
+.horas .fila:last-child{border-bottom:0}
+.horas .fila>span{padding:10px 12px;font-size:15px}
+.horas .cab{background:var(--azul);color:#fff;font-weight:700}
+.horas .fila:not(.cab) [role=cell]{position:relative;font-weight:700;background:linear-gradient(90deg,rgba(255,209,0,.55) calc(var(--h)*2.2%),transparent 0)}
+.p-sd .siglas{display:grid;grid-template-columns:130px 1fr;gap:8px 16px}
+.p-sd .siglas dt{font-family:ui-monospace,monospace;font-weight:800;background:var(--azul);color:var(--amarillo);border-radius:6px;padding:4px 8px;align-self:start;text-align:center}
+.p-sd .siglas dd{margin:0}
+.p-sd .mantenimiento,.p-sd .sintomas{padding-left:22px}
+.p-sd .sintomas li::marker{color:var(--rojo);font-weight:900}
+.p-sd .nota-sd{background:#fff4c2;border-left:6px solid var(--amarillo);padding:12px 16px;border-radius:0 10px 10px 0}
+@media(max-width:800px){.p-sd .heroe .envoltura{grid-template-columns:1fr}.horas .fila{grid-template-columns:1.4fr repeat(4,1fr)}.horas .fila>span{font-size:13px;padding:8px 6px}.p-sd .siglas{grid-template-columns:1fr}}
