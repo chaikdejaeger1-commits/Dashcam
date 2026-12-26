@@ -397,3 +397,60 @@ tbody tr:last-child td{border-bottom:0}
 .p-sd .sintomas li::marker{color:var(--rojo);font-weight:900}
 .p-sd .nota-sd{background:#fff4c2;border-left:6px solid var(--amarillo);padding:12px 16px;border-radius:0 10px 10px 0}
 @media(max-width:800px){.p-sd .heroe .envoltura{grid-template-columns:1fr}.horas .fila{grid-template-columns:1.4fr repeat(4,1fr)}.horas .fila>span{font-size:13px;padding:8px 6px}.p-sd .siglas{grid-template-columns:1fr}}
+
+/* Botón grande de llamada a la acción en el heroe */
+.cta-heroe{margin:18px 0 0}
+.cta-heroe .boton{font-size:18px;padding:14px 26px;background:var(--rojo);color:#fff;box-shadow:4px 4px 0 var(--azul)}
+.cta-heroe .boton:hover{background:var(--azul);color:var(--amarillo)}
+
+/* Barata: etiqueta de precio */
+.p-barata .heroe{background:#fff7d6;border-bottom:4px solid var(--azul)}
+.p-barata .heroe .envoltura{display:grid;grid-template-columns:1.4fr 1fr;gap:30px;align-items:center;padding:44px 22px}
+.etiqueta-precio{position:relative;justify-self:center;width:230px;padding:44px 26px 30px 56px;background:var(--rojo);color:#fff;border-radius:10px 60px 60px 10px;transform:rotate(-6deg);box-shadow:6px 6px 0 var(--azul)}
+.etiqueta-precio .agujero{position:absolute;left:18px;top:50%;width:20px;height:20px;margin-top:-10px;border-radius:50%;background:#fff7d6;border:3px solid var(--azul)}
+.etiqueta-precio b{display:block;font-size:40px;font-weight:900;letter-spacing:.02em}
+.etiqueta-precio small{font-size:14px;font-weight:600}
+.duelo{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin:8px 0 24px}
+.carta{border:3px solid var(--azul);border-radius:16px;padding:20px 22px;background:#fff;box-shadow:6px 6px 0 var(--amarillo);position:relative}
+.carta h3{margin:.2em 0 .4em;font-size:24px}
+.carta ul{padding-left:20px}
+.carta .sello{display:inline-block;background:var(--rojo);color:#fff;font-weight:800;font-size:13px;padding:3px 10px;border-radius:999px}
+.carta .sello.azul{background:var(--azul-senal)}
+.carta .boton{background:var(--rojo);color:#fff;font-size:17px}
+.p-barata .minimos{padding-left:22px}.p-barata .minimos li{margin:8px 0}
+.p-barata td.ok{color:#1f7a3f;font-weight:700}.p-barata td.medio{color:#a26a00;font-weight:700}.p-barata td.no{color:var(--rojo);font-weight:700}
+.p-barata .alarmas{list-style:none;padding:0}
+.p-barata .alarmas li{padding:10px 14px 10px 44px;margin:8px 0;border-radius:10px;background:#fff1ee;position:relative}
+.p-barata .alarmas li:before{content:"!";position:absolute;left:12px;top:9px;width:22px;height:22px;border-radius:50%;background:var(--rojo);color:#fff;font-weight:900;display:flex;align-items:center;justify-content:center}
+@media(max-width:800px){.p-barata .heroe .envoltura,.duelo{grid-template-columns:1fr}}
+
+/* Seguro: póliza */
+.p-seguro .heroe{background:#eef4ef;border-bottom:4px solid var(--azul)}
+.p-seguro .heroe .envoltura{display:grid;grid-template-columns:1.4fr 1fr;gap:30px;align-items:center;padding:44px 22px}
+.poliza{position:relative;justify-self:center;width:240px;height:290px;background:#fff;border:3px solid var(--azul);border-radius:6px;padding:22px;box-shadow:6px 6px 0 #9fc7a8}
+.poliza b{display:block;font-family:ui-monospace,monospace;font-size:14px;margin-bottom:18px}
+.poliza .renglon{display:block;height:10px;background:var(--linea);border-radius:5px;margin:12px 0}
+.poliza .renglon.corto{width:60%}
+.sello-poliza{position:absolute;right:18px;bottom:26px;border:4px solid #1f7a3f;color:#1f7a3f;font-weight:900;font-size:18px;line-height:1.1;text-align:center;padding:10px 12px;border-radius:10px;transform:rotate(-12deg)}
+.dos-caminos{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:10px 0 22px}
+.camino{border-radius:14px;padding:8px 20px 14px}
+.camino.sin{background:#fdf0ed;border:3px solid #e9b4a9}.camino.con{background:#eaf6ee;border:3px solid #9fc7a8}
+.p-seguro .pasos-seguro{padding-left:22px}.p-seguro .pasos-seguro li{margin:8px 0}
+@media(max-width:800px){.p-seguro .heroe .envoltura,.dos-caminos{grid-template-columns:1fr}}
+
+/* Accidente: reloj de pasos */
+.p-accidente .heroe{background:#2a1313;color:#fff;border-bottom:4px solid #ff6b4a}
+.p-accidente .heroe .envoltura{padding:44px 22px}
+.p-accidente .heroe .cartel{background:#ff6b4a;color:#2a1313}
+.p-accidente .heroe .entradilla{color:#f1d9d4;max-width:760px}
+.reloj{list-style:none;display:flex;flex-wrap:wrap;gap:10px;padding:0;margin:22px 0 0}
+.reloj li{display:flex;flex-direction:column;align-items:center;min-width:92px;padding:10px 12px;border:2px solid #ff6b4a;border-radius:12px;font-weight:700;font-size:14px}
+.reloj b{font-family:ui-monospace,monospace;font-size:22px;color:#ffb199}
+.hacer-no{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:10px 0 22px}
+.hacer-no>div{border-radius:14px;padding:8px 20px 12px}
+.si-hacer{background:#eaf6ee;border:3px solid #9fc7a8}.no-hacer{background:#fdf0ed;border:3px solid #e9b4a9}
+.p-accidente .pasos-acc{counter-reset:x;list-style:none;padding:0}
+.p-accidente .pasos-acc li{counter-increment:x;position:relative;padding:8px 0 8px 48px}
+.p-accidente .pasos-acc li:before{content:counter(x);position:absolute;left:0;top:6px;width:32px;height:32px;border-radius:8px;background:#2a1313;color:#ffb199;font-weight:900;display:flex;align-items:center;justify-content:center}
+.p-accidente .nota-tecnica{background:#f4f1e8;border-left:6px solid var(--azul);padding:12px 16px;border-radius:0 10px 10px 0}
+@media(max-width:800px){.hacer-no{grid-template-columns:1fr}}

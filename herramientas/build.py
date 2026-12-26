@@ -32,7 +32,7 @@ PAGINAS = [
     ("", "comparativas", "Mejor dashcam 2027", "Mejor dashcam para coche 2027: comparativa y calidad-precio",
      "Qué dashcam comprar en 2027: 5 modelos comparados por imagen, modo parking, calor y precio, con la mejor calidad-precio. Fichas técnicas verificadas.", "ok"),
     ("dashcam-barata", "comparativas", "Dashcam barata", "Mejor dashcam barata 2027: las que sí cumplen por poco dinero",
-     "Las mejores dashcams baratas de 2027: lo mínimo que debe tener una cámara económica para servir de prueba y los recortes que sí puedes aceptar.", "borrador"),
+     "Las mejores dashcams baratas de 2027: lo mínimo que debe tener una cámara económica para servir de prueba y los recortes que sí puedes aceptar.", "ok"),
 
     ("dashcam-sin-cables", "tipo", "Dashcam sin cables", "Dashcam sin cables: qué existe de verdad y qué no te cuentan",
      "Dashcam sin cables, con batería o inalámbrica: los tres significados, cuánto dura la batería real y qué modelos funcionan sin cableado.", "ok"),
@@ -123,9 +123,9 @@ PAGINAS = [
     ("tarjeta-sd-dashcam", "guias", "Tarjeta SD", "Tarjeta SD para dashcam: cuál comprar y de qué tamaño",
      "Qué microSD usar en una dashcam: resistencia (high endurance), capacidad y horas de grabación.", "ok"),
     ("dashcam-y-seguro-coche", "guias", "Dashcam y seguro", "Dashcam y seguro de coche: qué aceptan las aseguradoras",
-     "Cómo usar el vídeo de la dashcam con tu aseguradora y si alguna ofrece descuentos.", "borrador"),
+     "Cómo usar el vídeo de la dashcam con tu aseguradora y si alguna ofrece descuentos.", "ok"),
     ("dashcam-accidente", "guias", "Tras un accidente", "Accidente grabado: cómo guardar y entregar el vídeo",
-     "Pasos para guardar y entregar el vídeo de la dashcam después de un accidente sin perder su valor.", "borrador"),
+     "Pasos para guardar y entregar el vídeo de la dashcam después de un accidente sin perder su valor.", "ok"),
     ("dashcam-grabar-audio", "guias", "Grabar audio", "¿Puede una dashcam grabar audio? Cuándo apagar el micrófono",
      "El audio en las dashcams: qué graba, cuándo desactivarlo y cómo hacerlo.", "borrador"),
 
@@ -341,15 +341,17 @@ def pagina(p):
     faqh, ld_faq = faq_html(c.get("faq_list", []))
     lds = []
     clase = c.get("clase", "").strip() or "p-normal"
-    cuerpo = c.get("cuerpo", "").replace("{AMAZON:", "\x00").split("\x00")
-    # {AMAZON:consulta|texto}
-    out = cuerpo[0]
-    for trozo in cuerpo[1:]:
-        dentro, resto = trozo.split("}", 1)
-        q, _, t = dentro.partition("|")
-        out += amazon(q, t or "Ver en Amazon") + resto
-    cuerpo = out.replace("{AUTOR}", AUTOR).replace("{HOY}", HOY).replace("{EMAIL}", EMAIL).replace("{DIRECCION}", DIRECCION).replace("{NOMBRE}", NOMBRE).replace("{SITIO}", SITIO)
-    heroe = c.get("heroe", "").replace("{AUTOR}", AUTOR).replace("{HOY}", HOY)
+    def con_amazon(txt):
+        # {AMAZON:consulta|texto}
+        trozos = txt.replace("{AMAZON:", "\x00").split("\x00")
+        out = trozos[0]
+        for trozo in trozos[1:]:
+            dentro, resto = trozo.split("}", 1)
+            q, _, t = dentro.partition("|")
+            out += amazon(q, t or "Ver en Amazon") + resto
+        return out
+    cuerpo = con_amazon(c.get("cuerpo", "")).replace("{AUTOR}", AUTOR).replace("{HOY}", HOY).replace("{EMAIL}", EMAIL).replace("{DIRECCION}", DIRECCION).replace("{NOMBRE}", NOMBRE).replace("{SITIO}", SITIO)
+    heroe = con_amazon(c.get("heroe", "")).replace("{AUTOR}", AUTOR).replace("{HOY}", HOY)
     g, imagen = grafo(p, heroe, cuerpo, ld_migas)
     lds = [g] + ([ld_faq] if ld_faq else [])
     if c.get("ld"):
