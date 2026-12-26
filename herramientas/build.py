@@ -157,14 +157,27 @@ def amazon(q, texto="Ver en Amazon"):
             f'rel="sponsored nofollow noopener" target="_blank">{texto}</a>')
 
 
+# Menú principal: 4 desplegables + Blog. El pie sigue listando todas las categorías.
+MENU = [
+    ("Comparativas", [("Las mejores", "comparativas"), ("Según quién conduce", "perfil"), ("Marcas", "marcas")]),
+    ("Tipos y funciones", [("Tipos de cámara", "tipo"), ("Funciones", "uso")]),
+    ("Vehículos", [("Por vehículo", "vehiculo"), ("Dashcam de serie", "coches")]),
+    ("Guías", [(None, "guias")]),
+]
+
+
 def menu():
     out = ['<ul class="menu">']
-    for cid, nombre in CATEGORIAS:
-        hijos = [p for p in P.values() if p["cat"] == cid]
-        out.append(f'<li><span tabindex="0">{nombre}</span><ul class="sub">')
-        out += [f'<li><a href="{url(h["slug"])}">{esc(h["label"])}</a></li>' for h in hijos]
-        out.append('</ul></li>')
-    out.append(f'<li><a href="/blog/">Blog</a></li></ul>')
+    for nombre, grupos in MENU:
+        total = sum(1 for _, cid in grupos for p in P.values() if p["cat"] == cid)
+        out.append(f'<li><span tabindex="0">{nombre}</span><div class="sub{" ancha" if total > 9 else ""}">')
+        for tit, cid in grupos:
+            hijos = [p for p in P.values() if p["cat"] == cid]
+            bloque = (f'<p class="sub-tit">{tit}</p>' if tit else "") + "<ul>" + "".join(
+                f'<li><a href="{url(h["slug"])}">{esc(h["label"])}</a></li>' for h in hijos) + "</ul>"
+            out.append(f'<div class="sub-grupo">{bloque}</div>')
+        out.append('</div></li>')
+    out.append('<li><a href="/blog/">Blog</a></li></ul>')
     return "\n".join(out)
 
 
