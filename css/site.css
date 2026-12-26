@@ -608,8 +608,6 @@ input:checked+label .sim-icono{border-color:#fff;background-color:#1d4f9e}
 .menu>li>a.menu-test{background:#c8102e;color:#fff}
 .menu>li:hover>a.menu-test{background:#1c2340;color:#fff}
 .dashi-dice .dashi-test{display:block;margin-top:8px;font-weight:700}
-.portada-test{display:inline-flex;align-items:center;gap:10px;margin-top:16px;font-weight:800}
-.portada-test img{width:52px;height:auto}
 
 /* Simulador (sin JavaScript, con :has) */
 @supports selector(:has(a)){
@@ -665,9 +663,6 @@ input:checked+label .sim-icono{border-color:#fff;background-color:#1d4f9e}
 .banda-test:hover .banda-boton{background:#fff}
 .dashi-dice .dashi-test{display:inline-block;margin-top:12px;background:#c8102e;color:#fff;font-size:17px;padding:12px 22px}
 .dashi-dice .dashi-test:hover{background:#1c2340;color:#ffd100}
-.portada-test{background:#c8102e;color:#fff!important;text-decoration:none;padding:12px 24px 12px 12px;border-radius:999px;border:3px solid #1c2340;box-shadow:5px 5px 0 #1c2340;font-size:18px}
-.portada-test img{background:#ffd100;border-radius:12px;padding:4px}
-.portada-test:hover{background:#1c2340}
 .barra-test{display:none}
 @media (max-width:760px){
 .barra-test{display:flex;align-items:center;justify-content:center;gap:10px;position:fixed;left:12px;right:12px;bottom:12px;z-index:50;background:#c8102e;color:#fff;font-weight:900;font-size:18px;text-decoration:none;padding:12px 18px;border-radius:999px;border:3px solid #1c2340;box-shadow:0 6px 0 #1c2340}
