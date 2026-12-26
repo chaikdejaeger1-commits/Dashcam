@@ -29,6 +29,7 @@ DASHI = {
     "dashcam-grabar-audio": "Si llevas a alguien que no conoces, di la orden de voz para apagar el micrófono antes de arrancar: así no tienes que acordarte luego.",
     "app-dashcam": "Si la app no conecta, mira primero si el móvil ha vuelto a los datos: es la causa de casi todos los cortes.",
     "dashcam-viajes": "Apunta en el móvil el último área de servicio antes de la frontera portuguesa: es el sitio para desenchufar la cámara.",
+    "dashcam-autonomos": "Antes de comprar la cámara, pon tu NIF en la cuenta de Amazon: sin él, la factura no te sirve para el IVA.",
     "dashcam-profesional": "Antes de pagar una cámara de 500 €, mira dónde duerme tu coche: si es en garaje, el modo parking caro no lo vas a usar.",
     "dashcam-conductor-novel": "Con la L, guarda el vídeo de cualquier susto aunque no pase nada: verte desde fuera enseña más que diez trayectos.",
     "marcas/viofo": "En Viofo, registra la cámara en su web nada más comprarla: pasas de 18 a 24 meses de garantía en un minuto.",

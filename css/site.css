@@ -814,3 +814,13 @@ tr.no td:first-child{color:#c8102e;font-weight:800}
 .p-pro .medidor-pro i{font-style:normal;font-size:12px;text-transform:uppercase;letter-spacing:.08em}
 @media (min-width:701px){.p-pro .heroe .envoltura{display:grid;grid-template-columns:1fr 260px;gap:40px;align-items:center}}
 @media (max-width:700px){.p-pro .medidor-pro{margin:18px 0}}
+
+/* Autónomos */
+.p-autonomo .ticket-autonomo{width:230px;margin:auto;background:#fff;border:3px solid #1c2340;box-shadow:6px 6px 0 #1c2340;padding:18px 16px 26px;font-family:ui-monospace,Menlo,monospace;font-size:13px;display:flex;flex-direction:column;gap:6px;transform:rotate(3deg);position:relative;-webkit-mask:radial-gradient(circle 7px at 50% 100%,#0000 98%,#000) 0 0/18px 100% repeat-x;mask:radial-gradient(circle 7px at 50% 100%,#0000 98%,#000) 0 0/18px 100% repeat-x}
+.p-autonomo .ticket-autonomo b{font-size:18px;letter-spacing:.2em;text-align:center;border-bottom:2px dashed #1c2340;padding-bottom:8px;margin-bottom:4px}
+.p-autonomo .ticket-autonomo em{font-style:normal;margin-top:8px;align-self:center;background:#ffd100;padding:4px 10px;border:2px solid #1c2340;border-radius:6px;font-weight:700;transform:rotate(-6deg)}
+.p-autonomo .hoja-autonomo{list-style:none;padding:0;display:grid;gap:10px;counter-reset:a}
+.p-autonomo .hoja-autonomo li{counter-increment:a;position:relative;padding:12px 16px 12px 54px;border:2px solid #1c2340;border-radius:10px;background:#fffbe6}
+.p-autonomo .hoja-autonomo li::before{content:"§" counter(a);position:absolute;left:12px;top:10px;font-weight:900;color:#c8102e;font-size:18px}
+@media (min-width:701px){.p-autonomo .heroe .envoltura{display:grid;grid-template-columns:1fr 260px;gap:40px;align-items:center}}
+@media (max-width:700px){.p-autonomo .ticket-autonomo{margin:18px 0}}

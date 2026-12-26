@@ -78,8 +78,8 @@ PAGINAS = [
 
     ("dashcam-profesional", "perfil", "Dashcam profesional", "Dashcam profesional 2027: qué pagas en la gama alta y cuál elegir",
      "BlackVue, Thinkware y Viofo de más de 400 €: modo parking de menos de 1 mA, radar, nube y cuándo no compensa pagar más.", "ok"),
-    ("dashcam-autonomos", "perfil", "Autónomos", "Dashcam para autónomos que conducen a diario",
-     "Dashcam para quien trabaja con su coche: jornadas largas, varias cámaras y vídeos como prueba.", "borrador"),
+    ("dashcam-autonomos", "perfil", "Autónomos", "Dashcam para autónomos 2027: desgravarla, empleados y cuál elegir",
+     "Si el autónomo puede deducir la dashcam en IVA e IRPF, cómo pedir la factura en Amazon, qué exige la ley si conduce un empleado y tres modelos.", "ok"),
     ("dashcam-conductor-novel", "perfil", "Conductor novel", "Dashcam para conductor novel 2027: para qué sirve y cuál elegir",
      "Qué aporta una dashcam con la L y 8 puntos, qué avisos ayudan a conducir mejor, tres modelos y dónde montar la trasera sin tapar la L.", "ok"),
 
@@ -389,7 +389,7 @@ SIN_TEST = LEGALES | {"simulador-dashcam", "404"}
 ELIGIENDO = {"", "dashcam-barata", "dashcam-sin-cables", "dashcam-delantera-y-trasera", "dashcam-360", "dashcam-4k",
              "dashcam-gps", "dashcam-wifi", "dashcam-vision-nocturna", "dashcam-moto", "dashcam-retrovisor", "dashcam-4g",
              "dashcam-taxi-vtc", "dashcam-furgoneta", "dashcam-4-canales",
-             "dashcam-camion", "dashcam-autocaravana", "dashcam-vandalismo", "dashcam-viajes", "dashcam-conductor-novel", "dashcam-profesional"}
+             "dashcam-camion", "dashcam-autocaravana", "dashcam-vandalismo", "dashcam-viajes", "dashcam-conductor-novel", "dashcam-profesional", "dashcam-autonomos"}
 
 
 def banda_test(p):
