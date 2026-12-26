@@ -153,9 +153,35 @@ def esc(t):
     return html.escape(t, quote=True)
 
 
+# Fichas de producto en Amazon.es (ASIN comprobados en amazon.es, diciembre de 2026).
+# Si una consulta no está aquí, el enlace va a una búsqueda de Amazon (ver SIN_FICHA en el informe).
+ASIN = {
+    "Viofo A229 Pro": "B0CL682MRR", "Viofo A229 Pro 2CH": "B0CL682MRR", "VIOFO A229 Pro 2CH": "B0CL682MRR",
+    "Viofo A229 Pro 1CH": "B0D1TK5XN9", "Viofo A229 Pro 3CH": "B0CLP2BD7M",
+    "Viofo A119 Mini 2": "B0C5J4FXXH", "Viofo A229 Ultra 2CH": "B0FQJBZP7J", "Viofo A329S": "B0FFSZK858",
+    "Viofo HK4 hardwire kit": "B09P15MCLK",
+    "70mai A410": "B0F8QTBN2M", "70mai A410 set camara trasera": "B0F8QTBN2M", "70mai A410 RC21 set": "B0F8QTBN2M",
+    "70mai A810": "B0C9TBZF8X", "70mai A810 cámara trasera RC12": "B0C9TBZF8X", "70mai A810 Lite": "B0GTLD65SS",
+    "70mai A900 Ultra": "B0HJC5LG6P", "70mai 4K Omni": "B0DSDV3CZ3",
+    "70mai UP03": "B0C36J71VG", "70mai UP04 4G hardwire kit": "B0C7CCHK4S",
+    "Garmin Dash Cam X310": "B0DDTCZT4L", "Garmin Dash Cam X210": "B0DDTCW6VG",
+    "Garmin Dash Cam X110": "B0DDT9N1TH", "Garmin Dash Cam Mini 3": "B0DDTCNLG7",
+    "Vantrue N4 Pro": "B0C6PGXG7L", "Vantrue N4 Pro S": "B0F8BQW4TR",
+    "Vantrue N5 4 canales": "B0C58R3335", "Vantrue N5S": "B0F8BWJHW4",
+    "Wolfbox G840S": "B0811Q28N6", "Wolfbox G850 Pro": "B0DD3NV7PX",
+    "Botslab G980H 4 canales": "B0F999VPVC", "Baseus PrimeTrip VD1 Pro": "B0FV8RRTC1",
+    "INNOVV K7": "B0D2HP881P", "VSYSTO D6WL dashcam moto": "B09V28FV7H",
+    "SanDisk High Endurance 256GB microSD": "B07P4HBRMV",
+}
+
+
 def amazon(q, texto="Ver en Amazon"):
     from urllib.parse import quote_plus
-    return (f'<a class="boton" href="https://www.amazon.es/s?k={quote_plus(q)}&amp;tag={AMAZON_TAG}" '
+    if q in ASIN:
+        url = f"https://www.amazon.es/dp/{ASIN[q]}/?tag={AMAZON_TAG}"
+    else:
+        url = f"https://www.amazon.es/s?k={quote_plus(q)}&amp;tag={AMAZON_TAG}"
+    return (f'<a class="boton" href="{url}" '
             f'rel="sponsored nofollow noopener" target="_blank">{texto}</a>')
 
 
