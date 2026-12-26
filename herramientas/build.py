@@ -10,10 +10,11 @@ RAIZ = pathlib.Path(__file__).resolve().parent.parent
 SITIO = "https://mejor-dashcam.es"
 NOMBRE = "Mejor Dashcam"
 AMAZON_TAG = "mejordashcam-21"                 # ID provisional de Amazon Afiliados
-AUTOR = "[Tu nombre]"
-EMAIL = "[tu-email]"
-DIRECCION = "[Tu dirección postal]"
+AUTOR = "Tanguy De Jaeger"
+EMAIL = os.environ.get("CONTACTO_EMAIL", "[tu-email]")   # e-mail de contacto: se lee de la variable CONTACTO_EMAIL
+DIRECCION = "Bélgica"
 HOY = datetime.date.today().isoformat()
+INDEXAR = False                          # False = todo el sitio en noindex (antes del lanzamiento). Pon True para abrirlo a Google.
 
 CATEGORIAS = [
     ("comparativas", "Comparativas"),
@@ -265,7 +266,7 @@ def pagina(p):
         raise SystemExit(f"Falta contenido/{p['slug']}")
     if not c:
         c = borrador(p)
-    noindex = p["estado"] != "ok"
+    noindex = p["estado"] != "ok" or not INDEXAR
     nav, ld_migas = migas(p)
     faqh, ld_faq = faq_html(c.get("faq_list", []))
     lds = [ld_migas] + ([ld_faq] if ld_faq else [])
@@ -326,8 +327,9 @@ def main():
     ok = [p for p in P.values() if p["estado"] == "ok"]
     (RAIZ / "sitemap.xml").write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +
         "".join(f"<url><loc>{SITIO}{url(p['slug'])}</loc><lastmod>{HOY}</lastmod></url>\n" for p in ok) + "</urlset>\n", encoding="utf-8")
-    (RAIZ / "robots.txt").write_text(f"User-agent: *\nAllow: /\nDisallow: /herramientas/\nDisallow: /contenido/\nSitemap: {SITIO}/sitemap.xml\n", encoding="utf-8")
-    print(f"{len(P)} páginas generadas, {len(ok)} indexables")
+    mapa = f"Sitemap: {SITIO}/sitemap.xml\n" if INDEXAR else ""
+    (RAIZ / "robots.txt").write_text(f"User-agent: *\nAllow: /\nDisallow: /herramientas/\nDisallow: /contenido/\n{mapa}", encoding="utf-8")
+    print(f"{len(P)} páginas generadas, {len(ok) if INDEXAR else 0} indexables" + ("" if INDEXAR else " (INDEXAR = False: todo en noindex)"))
 
 
 if __name__ == "__main__":

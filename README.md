@@ -25,3 +25,7 @@ Pour publier une page : écrire `contenido/<slug>.html`, passer son état à `"o
 
 ## Cloudflare Pages
 Connecter ce dépôt, framework « None », commande de build vide, dossier de sortie `/`.
+
+## Avant le lancement
+- `INDEXAR = False` dans `herramientas/build.py` : tout le site est en noindex et le robots.txt ne cite pas le sitemap. Le jour du lancement, passe-le à `True` et relance le build.
+- L'e-mail de contact se lit dans la variable d'environnement `CONTACTO_EMAIL` au moment du build.
