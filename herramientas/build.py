@@ -115,6 +115,8 @@ PAGINAS = [
 
     ("dashcam-legal-espana", "guias", "¿Es legal?", "¿Es legal la dashcam en España? DGT, AEPD y uso como prueba",
      "Sí, llevar una dashcam es legal en España. Qué dicen la DGT y la AEPD, dónde colocarla, qué no puedes publicar y cuándo vale como prueba.", "ok"),
+    ("simulador-dashcam", "guias", "Simulador", "Simulador de dashcam: encuentra la tuya en 3 preguntas",
+     "Test de 30 segundos: elige vehículo, uso y presupuesto y te decimos qué dashcam comprar, con enlace directo a Amazon.", "ok"),
     ("que-es-una-dashcam", "guias", "Qué es una dashcam", "Qué es una dashcam y para qué sirve: explicado fácil",
      "Qué es una dashcam, cómo funciona la grabación en bucle, el sensor de impactos y el modo parking, y en qué se diferencia de una cámara deportiva.", "ok"),
     ("instalar-dashcam", "guias", "Instalar una dashcam", "Cómo instalar una dashcam: mechero, USB o cableado fijo",
@@ -140,7 +142,7 @@ PAGINAS = [
 ]
 
 P = {p[0]: dict(slug=p[0], cat=p[1], label=p[2], title=p[3], desc=p[4], estado=p[5]) for p in PAGINAS}
-IMPORTANTES = ["", "dashcam-moto", "dashcam-legal-espana", "dashcam-sin-cables", "que-es-una-dashcam"]
+IMPORTANTES = ["", "simulador-dashcam", "dashcam-moto", "dashcam-legal-espana", "dashcam-sin-cables", "que-es-una-dashcam"]
 
 
 def url(slug):
@@ -177,6 +179,7 @@ def menu():
                 f'<li><a href="{url(h["slug"])}">{esc(h["label"])}</a></li>' for h in hijos) + "</ul>"
             out.append(f'<div class="sub-grupo">{bloque}</div>')
         out.append('</div></li>')
+    out.append('<li><a class="menu-test" href="/simulador-dashcam/">Haz el test</a></li>')
     out.append('</ul>')
     return "\n".join(out)
 
@@ -188,7 +191,7 @@ def pie():
         lis = "".join(f'<li><a href="{url(h["slug"])}">{esc(h["label"])}</a></li>' for h in hijos)
         cols.append(f'<div><h2>{nombre}</h2><ul>{lis}</ul></div>')
     leg = " · ".join(f'<a href="{url(s)}">{P[s]["label"]}</a>' for s in ["sobre-nosotros", "aviso-legal", "privacidad", "cookies", "contacto"])
-    return f'''<footer class="pie"><div class="envoltura"><div class="pie-dashi"><img src="/img/dashi.svg" alt="" width="90" height="67" loading="lazy"><p>Dashi vigila la carretera por ti. Tú solo elige bien la cámara.</p></div><div class="pie-rejilla">{"".join(cols)}</div>
+    return f'''<footer class="pie"><div class="envoltura"><div class="pie-dashi"><img src="/img/dashi.svg" alt="" width="90" height="67" loading="lazy"><p>Dashi vigila la carretera por ti. Tú solo elige bien la cámara: <a href="/simulador-dashcam/">haz el test en 30 segundos</a>.</p></div><div class="pie-rejilla">{"".join(cols)}</div>
 <div class="pie-legal"><p style="margin:0;max-width:640px">En calidad de Afiliado de Amazon, obtengo ingresos por las compras adscritas que cumplen los requisitos aplicables. Los precios y la disponibilidad pueden cambiar.</p>
 <p style="margin:0">{leg} · <a href="/blog/">Guías y blog</a></p></div></div></footer>'''
 
@@ -221,7 +224,7 @@ ANCLA = {
     "Xiaomi": "Dashcam Xiaomi", "Vantrue": "Dashcams Vantrue", "Osmo Dashcam": "Osmo Dashcam Pro",
     "Tarjeta SD": "Tarjeta SD para dashcam", "Tras un accidente": "Qué hacer tras un accidente grabado",
     "Grabar audio": "Dashcam y grabación de audio", "Dashcam y seguro": "Dashcam y seguro de coche",
-    "¿Es legal?": "¿Es legal la dashcam en España?", "Mejor dashcam 2027": "Mejor dashcam para coche 2027",
+    "¿Es legal?": "¿Es legal la dashcam en España?", "Simulador": "Simulador de dashcam", "Mejor dashcam 2027": "Mejor dashcam para coche 2027",
 }
 HUBS = {"coches": "coches-con-dashcam-de-serie"}   # página que agrupa su categoría
 
@@ -290,7 +293,7 @@ def borrador(p):
 <span class="obras">Página en preparación</span><h1 style="margin-top:14px">{esc(h1)}</h1>
 <p class="entradilla">{esc(p["desc"])}</p></div></section>''',
                 cuerpo=f'''<div class="envoltura contenido"><p>Estamos preparando esta guía con datos verificados. Mientras tanto, te pueden servir:</p>
-<ul>{enlaces}<li><a href="/">Mejor dashcam para coche 2027</a></li></ul></div>''', faq_list=[])
+<ul>{enlaces}<li><a href="/">Mejor dashcam para coche 2027</a></li><li><a href="/simulador-dashcam/">Test para elegir tu dashcam</a></li></ul></div>''', faq_list=[])
 
 
 PUBLICADO = "2026-12-26"   # fecha de primera publicación de las páginas completas
@@ -341,7 +344,8 @@ def dashi_bocadillo(p):
     if not t or p["estado"] != "ok":
         return ""
     return (f'<aside class="dashi-dice" aria-label="Consejo de Dashi"><img src="/img/dashi.svg" alt="Dashi, la mascota" width="120" height="89" loading="lazy">'
-            f'<p><strong>Dashi te lo dice:</strong> {esc(t)}</p></aside>')
+            f'<p><strong>Dashi te lo dice:</strong> {esc(t)}'
+            f'<a class="dashi-test" href="/simulador-dashcam/">¿Aún dudas? Haz el test de Dashi y encuentra tu dashcam</a></p></aside>')
 
 
 def pagina(p):

@@ -564,3 +564,94 @@ tbody tr:last-child td{border-bottom:0}
 .heroe-404 img{width:220px;height:auto}
 .heroe-404>div{flex:1 1 320px}
 @media (max-width:620px){.dashi-dice{flex-direction:column;text-align:left}.dashi-dice p::before{display:none}.dashi-dice img{width:90px}}
+/* Página del simulador */
+.heroe-sim{display:flex;flex-wrap:wrap;align-items:center;gap:30px}
+.heroe-sim>div:first-child{flex:1 1 480px}
+.sim-mascota{flex:0 0 260px;display:flex;flex-direction:column;align-items:center;gap:12px}
+.sim-mascota img{width:230px;height:auto}
+.sim-bocadillo{margin:0;background:#fff;border:3px solid #1c2340;border-radius:18px;padding:12px 16px;font-weight:700;box-shadow:4px 4px 0 #1c2340;text-align:center}
+.sim{display:flex;flex-direction:column;gap:26px;margin:24px 0 40px}
+.sim-paso{margin:0;background:#fff;border:3px solid #1c2340;border-radius:24px;padding:24px;box-shadow:8px 8px 0 var(--amarillo,#ffd100)}
+.sim-paso legend{float:left;width:100%;padding:0;margin-bottom:18px}
+.sim-paso legend b{display:block;font-size:26px;font-weight:900}
+.sim-paso legend span{color:#46506b}
+.sim-opciones{clear:both;display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:14px}
+.sim-opciones input{position:absolute;opacity:0;width:1px;height:1px}
+.sim-opciones label{display:flex;flex-direction:column;align-items:center;gap:6px;text-align:center;cursor:pointer;border:3px solid #1c2340;border-radius:16px;padding:16px 12px;background:#fff7d6;min-height:44px}
+.sim-opciones label small{color:#46506b;font-size:14px}
+.sim-opciones input:checked+label{background:#1c2340;color:#fff;box-shadow:4px 4px 0 var(--amarillo,#ffd100)}
+.sim-opciones input:checked+label small{color:#e7eaf3}
+.sim-opciones input:focus-visible+label{outline:3px solid #1d4f9e;outline-offset:3px}
+.sim-icono{width:76px;height:76px;border-radius:50%;border:7px solid #c8102e;background:#fff center/52% no-repeat}
+input:checked+label .sim-icono{border-color:#fff;background-color:#1d4f9e}
+.sim-i-coche{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 24'%3E%3Cpath d='M4 16 Q5 8 11 7 L29 7 Q35 8 36 16 Z' fill='%231c2340'/%3E%3Crect x='2' y='14' width='36' height='7' rx='3' fill='%231c2340'/%3E%3Ccircle cx='10' cy='21' r='3' fill='%23ffd100'/%3E%3Ccircle cx='30' cy='21' r='3' fill='%23ffd100'/%3E%3C/svg%3E")}
+.sim-i-moto{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 24'%3E%3Ccircle cx='8' cy='17' r='6' fill='none' stroke='%231c2340' stroke-width='3'/%3E%3Ccircle cx='32' cy='17' r='6' fill='none' stroke='%231c2340' stroke-width='3'/%3E%3Cpath d='M8 17 L17 9 L26 9 L32 17 M22 4 L26 9' stroke='%231c2340' stroke-width='3' fill='none' stroke-linecap='round'/%3E%3C/svg%3E")}
+.sim-i-furgo{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 24'%3E%3Cpath d='M2 4 H26 V19 H2 Z M26 9 H33 L38 14 V19 H26 Z' fill='%231c2340'/%3E%3Ccircle cx='9' cy='20' r='3' fill='%23ffd100'/%3E%3Ccircle cx='31' cy='20' r='3' fill='%23ffd100'/%3E%3C/svg%3E")}
+.sim-i-vtc{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 24'%3E%3Crect x='15' y='1' width='10' height='4' fill='%23ffd100' stroke='%231c2340'/%3E%3Cpath d='M4 16 Q5 8 11 7 L29 7 Q35 8 36 16 Z' fill='%231c2340'/%3E%3Crect x='2' y='14' width='36' height='7' rx='3' fill='%231c2340'/%3E%3Ccircle cx='10' cy='21' r='3' fill='%23ffd100'/%3E%3Ccircle cx='30' cy='21' r='3' fill='%23ffd100'/%3E%3C/svg%3E")}
+.sim-uso label::before{content:"";width:0;height:0;border-left:24px solid transparent;border-right:24px solid transparent;border-bottom:40px solid #c8102e}
+.sim-sim{font-size:32px;font-weight:900;letter-spacing:.04em}
+.sim-resultado{background:#1c2340;color:#fff;border-radius:28px;padding:28px}
+.sim-resultado a:not(.boton){color:var(--amarillo,#ffd100)}
+.sim-espera{align-items:center;gap:18px;font-size:19px;font-weight:700}
+.sim-espera img{width:110px;height:auto;background:var(--amarillo,#ffd100);border-radius:16px;padding:8px}
+.sim-espera p{margin:0}
+.sim-res{border-bottom:2px dashed rgba(255,255,255,.25);padding:6px 0 18px;margin-bottom:12px}
+.sim-tag{margin:0;color:var(--amarillo,#ffd100);font-weight:800;letter-spacing:.08em;font-size:14px;text-transform:uppercase}
+.sim-placa{display:inline-flex;margin:12px 0;background:#fff;border:4px solid #0f1426;border-radius:10px;overflow:hidden;transform:rotate(-1.5deg)}
+.sim-placa span{background:#003399;color:#fff;font-weight:900;padding:8px 10px;display:flex;align-items:flex-end}
+.sim-placa b{color:#111;font-size:28px;padding:6px 18px;font-family:ui-monospace,monospace}
+.sim-cta .boton{background:#c8102e;color:#fff;font-size:18px;box-shadow:4px 4px 0 var(--amarillo,#ffd100)}
+.sim-otra{margin:14px 0 0}
+.sim-otra .boton{background:transparent;color:#fff;border:2px solid #fff;font:inherit;font-weight:700;cursor:pointer}
+@supports selector(:has(a)){.sim-res{border-bottom:0;margin:0}}
+/* Enlaces al simulador */
+.menu>li>a.menu-test{background:#c8102e;color:#fff}
+.menu>li:hover>a.menu-test{background:#1c2340;color:#fff}
+.dashi-dice .dashi-test{display:block;margin-top:8px;font-weight:700}
+.portada-test{display:inline-flex;align-items:center;gap:10px;margin-top:16px;font-weight:800}
+.portada-test img{width:52px;height:auto}
+
+/* Simulador (sin JavaScript, con :has) */
+@supports selector(:has(a)){
+.sim-res,.sim-todas{display:none}
+.sim-espera{display:flex}
+.sim:has(input[name=v]:checked):has(input[name=u]:checked):has(input[name=p]:checked) .sim-espera{display:none}
+.sim:has(#v-coche:checked):has(#u-ciudad:checked):has(#p-bajo:checked) #r-a410{display:block}
+.sim:has(#v-coche:checked):has(#u-ciudad:checked):has(#p-medio:checked) #r-a810{display:block}
+.sim:has(#v-coche:checked):has(#u-ciudad:checked):has(#p-alto:checked) #r-a2292{display:block}
+.sim:has(#v-coche:checked):has(#u-carretera:checked):has(#p-bajo:checked) #r-mini2{display:block}
+.sim:has(#v-coche:checked):has(#u-carretera:checked):has(#p-medio:checked) #r-a810{display:block}
+.sim:has(#v-coche:checked):has(#u-carretera:checked):has(#p-alto:checked) #r-a229{display:block}
+.sim:has(#v-coche:checked):has(#u-aparcado:checked):has(#p-bajo:checked) #r-mini2{display:block}
+.sim:has(#v-coche:checked):has(#u-aparcado:checked):has(#p-medio:checked) #r-garmin{display:block}
+.sim:has(#v-coche:checked):has(#u-aparcado:checked):has(#p-alto:checked) #r-omni{display:block}
+.sim:has(#v-moto:checked):has(#u-ciudad:checked):has(#p-bajo:checked) #r-vsysto{display:block}
+.sim:has(#v-moto:checked):has(#u-ciudad:checked):has(#p-medio:checked) #r-vsysto{display:block}
+.sim:has(#v-moto:checked):has(#u-ciudad:checked):has(#p-alto:checked) #r-k7{display:block}
+.sim:has(#v-moto:checked):has(#u-carretera:checked):has(#p-bajo:checked) #r-vsysto{display:block}
+.sim:has(#v-moto:checked):has(#u-carretera:checked):has(#p-medio:checked) #r-vsysto{display:block}
+.sim:has(#v-moto:checked):has(#u-carretera:checked):has(#p-alto:checked) #r-k7{display:block}
+.sim:has(#v-moto:checked):has(#u-aparcado:checked):has(#p-bajo:checked) #r-vsysto{display:block}
+.sim:has(#v-moto:checked):has(#u-aparcado:checked):has(#p-medio:checked) #r-vsysto{display:block}
+.sim:has(#v-moto:checked):has(#u-aparcado:checked):has(#p-alto:checked) #r-k7{display:block}
+.sim:has(#v-furgo:checked):has(#u-ciudad:checked):has(#p-bajo:checked) #r-a410{display:block}
+.sim:has(#v-furgo:checked):has(#u-ciudad:checked):has(#p-medio:checked) #r-prow{display:block}
+.sim:has(#v-furgo:checked):has(#u-ciudad:checked):has(#p-alto:checked) #r-prow{display:block}
+.sim:has(#v-furgo:checked):has(#u-carretera:checked):has(#p-bajo:checked) #r-a410{display:block}
+.sim:has(#v-furgo:checked):has(#u-carretera:checked):has(#p-medio:checked) #r-prow{display:block}
+.sim:has(#v-furgo:checked):has(#u-carretera:checked):has(#p-alto:checked) #r-prow{display:block}
+.sim:has(#v-furgo:checked):has(#u-aparcado:checked):has(#p-bajo:checked) #r-a410{display:block}
+.sim:has(#v-furgo:checked):has(#u-aparcado:checked):has(#p-medio:checked) #r-prow{display:block}
+.sim:has(#v-furgo:checked):has(#u-aparcado:checked):has(#p-alto:checked) #r-prow{display:block}
+.sim:has(#v-vtc:checked):has(#u-ciudad:checked):has(#p-bajo:checked) #r-a410{display:block}
+.sim:has(#v-vtc:checked):has(#u-ciudad:checked):has(#p-medio:checked) #r-n4{display:block}
+.sim:has(#v-vtc:checked):has(#u-ciudad:checked):has(#p-alto:checked) #r-n4{display:block}
+.sim:has(#v-vtc:checked):has(#u-carretera:checked):has(#p-bajo:checked) #r-a410{display:block}
+.sim:has(#v-vtc:checked):has(#u-carretera:checked):has(#p-medio:checked) #r-n4{display:block}
+.sim:has(#v-vtc:checked):has(#u-carretera:checked):has(#p-alto:checked) #r-n4{display:block}
+.sim:has(#v-vtc:checked):has(#u-aparcado:checked):has(#p-bajo:checked) #r-a410{display:block}
+.sim:has(#v-vtc:checked):has(#u-aparcado:checked):has(#p-medio:checked) #r-n4{display:block}
+.sim:has(#v-vtc:checked):has(#u-aparcado:checked):has(#p-alto:checked) #r-n4{display:block}
+}
+@media (max-width:620px){.sim-placa b{font-size:20px;padding:6px 12px}}
+.sim-vehiculo .sim-opciones{grid-template-columns:repeat(auto-fit,minmax(140px,1fr))}
