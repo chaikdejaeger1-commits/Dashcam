@@ -454,3 +454,49 @@ tbody tr:last-child td{border-bottom:0}
 .p-accidente .pasos-acc li:before{content:counter(x);position:absolute;left:0;top:6px;width:32px;height:32px;border-radius:8px;background:#2a1313;color:#ffb199;font-weight:900;display:flex;align-items:center;justify-content:center}
 .p-accidente .nota-tecnica{background:#f4f1e8;border-left:6px solid var(--azul);padding:12px 16px;border-radius:0 10px 10px 0}
 @media(max-width:800px){.hacer-no{grid-template-columns:1fr}}
+
+/* WiFi */
+.p-wifi .heroe{background:#e9f3fb;border-bottom:4px solid var(--azul)}
+.p-wifi .heroe .envoltura{display:grid;grid-template-columns:1.4fr 1fr;gap:30px;align-items:center;padding:44px 22px}
+.ondas-wifi{position:relative;justify-self:center;width:240px;height:200px}
+.ondas-wifi .arco{position:absolute;left:50%;bottom:30px;border:10px solid var(--azul-senal);border-color:var(--azul-senal) transparent transparent transparent;border-radius:50%;transform:translateX(-50%);animation:pulso-wifi 2.4s infinite}
+.ondas-wifi .a1{width:80px;height:80px;bottom:-10px}.ondas-wifi .a2{width:150px;height:150px;bottom:-45px;animation-delay:.3s}.ondas-wifi .a3{width:220px;height:220px;bottom:-80px;animation-delay:.6s}
+.ondas-wifi .punto{position:absolute;left:50%;bottom:22px;width:22px;height:22px;margin-left:-11px;border-radius:50%;background:var(--rojo)}
+.ondas-wifi b{position:absolute;left:0;right:0;bottom:-14px;text-align:center;font-family:ui-monospace,monospace;font-size:18px}
+@keyframes pulso-wifi{0%,100%{opacity:1}50%{opacity:.35}}
+.barras-wifi{max-width:860px;margin:10px auto 24px;display:grid;gap:12px}
+.bw{display:grid;grid-template-columns:240px 1fr 140px;gap:12px;align-items:center}
+.bw i{display:block;height:26px;width:var(--w);background:#9fb3e0;border-radius:6px}
+.bw.rapido i{background:var(--rojo)}
+.bw b{font-family:ui-monospace,monospace}
+.p-wifi .mitos{list-style:none;padding:0}
+.p-wifi .mitos li{padding:10px 14px 10px 44px;margin:8px 0;background:var(--gris);border-radius:10px;position:relative}
+.p-wifi .mitos li:before{content:"✕";position:absolute;left:14px;top:9px;color:var(--rojo);font-weight:900}
+@media(max-width:800px){.p-wifi .heroe .envoltura{grid-template-columns:1fr}.bw{grid-template-columns:1fr}}
+
+/* GPS */
+.p-gps .heroe{background:#f3f0e6;border-bottom:4px solid var(--azul)}
+.p-gps .heroe .envoltura{display:grid;grid-template-columns:1.4fr 1fr;gap:30px;align-items:center;padding:44px 22px}
+.mapa-gps{justify-self:center;width:280px;padding:12px;background:#fff;border:3px solid var(--azul);border-radius:14px;box-shadow:6px 6px 0 var(--azul);background-image:linear-gradient(#e4e8ef 1px,transparent 1px),linear-gradient(90deg,#e4e8ef 1px,transparent 1px);background-size:28px 28px}
+.mapa-gps svg{width:100%;height:auto;display:block}
+.mapa-gps b{display:block;font-family:ui-monospace,monospace;font-size:12px;text-align:center;margin-top:6px}
+.datos-gps{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:10px 0 22px}
+.datos-gps>div{border:3px solid var(--azul);border-radius:12px;padding:12px 14px;background:#fff}
+.datos-gps b{display:inline-block;background:var(--azul);color:var(--amarillo);padding:2px 10px;border-radius:6px;font-family:ui-monospace,monospace}
+.datos-gps p{font-size:15px;margin:.5em 0 0}
+@media(max-width:800px){.p-gps .heroe .envoltura{grid-template-columns:1fr}.datos-gps{grid-template-columns:1fr 1fr}}
+
+/* Cámara trasera */
+.p-trasera .heroe{background:#202942;color:#fff;border-bottom:4px solid var(--amarillo)}
+.p-trasera .heroe .envoltura{display:grid;grid-template-columns:1.4fr 1fr;gap:30px;align-items:center;padding:44px 22px}
+.p-trasera .heroe .entradilla{color:#d5dbec}
+.conector{justify-self:center;display:grid;grid-template-columns:auto 80px auto;align-items:center;gap:0;position:relative;padding-bottom:40px}
+.conector span{font-family:ui-monospace,monospace;font-weight:800;font-size:13px}
+.conector .cam-a,.conector .cam-b{background:var(--amarillo);color:var(--azul);padding:16px 14px;border-radius:10px}
+.conector .cable-c{height:8px;background:repeating-linear-gradient(90deg,#fff 0 12px,transparent 12px 20px)}
+.conector b{position:absolute;left:0;right:0;bottom:0;text-align:center;color:var(--amarillo);font-size:20px;letter-spacing:.08em}
+.dos-tipos{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:10px 0 22px}
+.tipo-cam{border:3px solid var(--azul);border-radius:14px;padding:6px 20px 12px;background:#f4f6fb}
+.tipo-cam.ext{background:#eaf3f9;border-color:var(--azul-senal)}
+.p-trasera td.si{color:#1f7a3f;font-weight:700}.p-trasera td.no{color:var(--rojo);font-weight:700}
+@media(max-width:800px){.p-trasera .heroe .envoltura,.dos-tipos{grid-template-columns:1fr}}
