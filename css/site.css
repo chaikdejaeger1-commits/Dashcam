@@ -260,3 +260,72 @@ tbody tr:last-child td{border-bottom:0}
 .duo .foto-real>img{aspect-ratio:4/5;object-fit:cover;max-height:420px}
 .duo .fotograma .hud{font-size:12px}
 @media (max-width:900px){.duo{grid-template-columns:1fr;gap:0}.duo .foto-real{margin:28px 0 0;max-width:520px}.duo .foto-real .fotograma img,.duo .foto-real>img{aspect-ratio:16/9;max-height:none}}
+
+/* Modo parking: plaza de noche vista desde arriba */
+.p-parking .heroe{background:#141a30;color:#fff;border-bottom:4px solid var(--amarillo)}
+.p-parking .heroe .envoltura{display:grid;grid-template-columns:1.3fr 1fr;gap:30px;align-items:center;padding:44px 22px}
+.p-parking .heroe .cartel{background:var(--amarillo);color:var(--azul)}
+.p-parking .heroe .entradilla{color:#d9def0}
+.plaza{position:relative;border:3px dashed #f2f2f2;border-top:0;border-radius:0 0 10px 10px;height:230px;max-width:300px;margin:0 auto;width:100%}
+.senal-p{position:absolute;top:-6px;right:-14px;width:46px;height:46px;border-radius:8px;background:var(--azul-senal);border:3px solid #fff;color:#fff;font-weight:900;font-size:28px;display:flex;align-items:center;justify-content:center}
+.hueco{position:absolute;inset:26px 40px 20px}
+.coche-cenital{position:absolute;inset:0;border-radius:40px 40px 22px 22px;background:#c9d0dc;border:3px solid #fff}
+.coche-cenital:before{content:"";position:absolute;left:14%;right:14%;top:16%;height:22%;border-radius:12px 12px 4px 4px;background:#2b3557}
+.cam-punto{position:absolute;left:50%;top:17%;width:10px;height:10px;margin-left:-5px;border-radius:50%;background:#e8402c;animation:latido 1.6s infinite}
+.onda{position:absolute;left:50%;top:19%;width:40px;height:40px;margin:-20px 0 0 -20px;border:2px solid #e8402c;border-radius:50%;opacity:0;animation:onda 2.4s infinite}
+.onda.o2{animation-delay:1.2s}
+@keyframes onda{0%{transform:scale(.3);opacity:.9}100%{transform:scale(4.2);opacity:0}}
+@keyframes latido{50%{opacity:.25}}
+.voltaje{position:absolute;bottom:-34px;left:0;right:0;text-align:center;font-family:ui-monospace,monospace;font-size:13px;color:var(--amarillo);letter-spacing:.06em}
+.p-parking .escenarios{list-style:none;padding:0;counter-reset:e}
+.p-parking .escenarios li{counter-increment:e;position:relative;padding:12px 14px 12px 60px;margin:10px 0;background:var(--gris);border-left:6px solid var(--azul-senal);border-radius:0 10px 10px 0}
+.p-parking .escenarios li:before{content:"P" counter(e);position:absolute;left:12px;top:12px;width:36px;height:30px;border-radius:6px;background:var(--azul-senal);color:#fff;font-weight:900;font-size:15px;display:flex;align-items:center;justify-content:center}
+.escala-voltaje{max-width:760px;margin:10px auto 26px;border:3px solid var(--azul);border-radius:12px;overflow:hidden}
+.escala-voltaje .nivel{display:grid;grid-template-columns:96px 1fr;align-items:center;gap:12px;padding:10px 16px;border-bottom:2px solid var(--azul)}
+.escala-voltaje .nivel:last-child{border-bottom:0}
+.escala-voltaje b{font-family:ui-monospace,monospace;font-size:18px}
+.n126{background:#2e9e5b;color:#fff}.n124{background:#7cc36b}.n122{background:#ffd100}.n120{background:#f39a2b}.n118{background:#d6452f;color:#fff}
+@media(max-width:800px){.p-parking .heroe .envoltura{grid-template-columns:1fr}.plaza{height:190px;margin-bottom:30px}}
+
+/* Delantera y trasera: dos pantallas */
+.p-doble .heroe{background:linear-gradient(90deg,var(--amarillo) 0 50%,#fff 50%);border-bottom:4px solid var(--azul)}
+.p-doble .heroe .envoltura{display:grid;grid-template-columns:1.25fr 1fr;gap:30px;align-items:center;padding:44px 22px}
+.p-doble .heroe .envoltura>div:first-child{background:#fff;border:3px solid var(--azul);border-radius:14px;padding:22px 24px;box-shadow:6px 6px 0 var(--azul)}
+.dos-vistas{display:grid;gap:12px}
+.dos-vistas .vista{border:4px solid var(--azul);border-radius:10px;height:104px;position:relative;font-family:ui-monospace,monospace;color:#fff;padding:10px 14px;display:flex;flex-direction:column;justify-content:space-between}
+.dos-vistas .del{background:linear-gradient(180deg,#7fb2e5 0 48%,#5b6578 48% 100%)}
+.dos-vistas .tra{background:linear-gradient(180deg,#2b3557 0 48%,#3e4656 48% 100%);transform:translateX(26px)}
+.dos-vistas .tra:after{content:"";position:absolute;left:44%;top:46%;width:56px;height:20px;border-radius:4px;background:#f2f2f2;box-shadow:-30px 4px 0 -4px #ffd100,96px 4px 0 -4px #ffd100}
+.dos-vistas span{font-size:12px;letter-spacing:.08em;background:rgba(0,0,0,.45);align-self:flex-start;padding:2px 6px;border-radius:4px}
+.dos-vistas b{font-size:13px;align-self:flex-end;background:rgba(0,0,0,.45);padding:2px 6px;border-radius:4px}
+.esquema-cable{margin:18px 0;padding:14px;border:2px dashed var(--azul);border-radius:12px;background:var(--gris);color:var(--azul)}
+.esquema-cable svg{width:100%;height:auto;display:block}
+.esquema-cable text{font-family:Rubik,system-ui,sans-serif;font-weight:700}
+@media(max-width:800px){.p-doble .heroe{background:var(--amarillo)}.p-doble .heroe .envoltura{grid-template-columns:1fr}.dos-vistas .tra{transform:none}}
+
+/* Instalar: plano de montaje */
+.p-instalar .heroe{background:#1d4f9e;color:#fff;background-image:linear-gradient(rgba(255,255,255,.08) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.08) 1px,transparent 1px);background-size:24px 24px;border-bottom:4px solid var(--amarillo)}
+.p-instalar .heroe .envoltura{padding:44px 22px}
+.p-instalar .heroe .cartel{background:#fff;color:var(--azul)}
+.p-instalar .heroe .entradilla{color:#e3ebfa;max-width:760px}
+.plano{list-style:none;display:flex;flex-wrap:wrap;gap:0;padding:0;margin:22px 0 0}
+.plano li{display:flex;align-items:center;gap:8px;font-weight:700;font-size:15px;padding:6px 18px 6px 0;margin-right:10px;border-right:2px dashed rgba(255,255,255,.5)}
+.plano li:last-child{border-right:0}
+.plano b{width:30px;height:30px;border-radius:50%;border:2px solid #fff;display:flex;align-items:center;justify-content:center;font-size:14px}
+.p-instalar .check{list-style:none;padding:0}
+.p-instalar .check li{padding:8px 0 8px 36px;position:relative;border-bottom:1px solid var(--linea)}
+.p-instalar .check li:before{content:"✓";position:absolute;left:4px;top:7px;width:22px;height:22px;border-radius:5px;background:var(--azul-senal);color:#fff;font-size:14px;font-weight:900;display:flex;align-items:center;justify-content:center}
+.p-instalar .pasos,.p-parking .pasos{counter-reset:p;list-style:none;padding:0}
+.p-instalar .pasos li,.p-parking .pasos li{counter-increment:p;position:relative;padding:6px 0 14px 50px;border-left:3px solid var(--linea);margin-left:16px}
+.p-instalar .pasos li:before,.p-parking .pasos li:before{content:counter(p);position:absolute;left:-17px;top:2px;width:30px;height:30px;border-radius:50%;background:var(--amarillo);border:2px solid var(--azul);font-weight:900;display:flex;align-items:center;justify-content:center}
+.p-instalar .nota{background:#fff4c2;border-left:6px solid var(--amarillo);padding:12px 16px;border-radius:0 10px 10px 0}
+.tres-cables{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:8px 0 22px}
+.hilo{border:3px solid var(--azul);border-radius:12px;padding:14px 16px 6px;border-top-width:14px}
+.hilo b{font-family:ui-monospace,monospace;font-size:18px;display:block}
+.hilo span{font-weight:700;color:var(--suave);font-size:15px}
+.hilo p{font-size:15px}
+.hilo.amarillo{border-top-color:#e0a100}.hilo.rojo{border-top-color:var(--rojo)}.hilo.negro{border-top-color:#111}
+.p-instalar .errores{list-style:none;padding:0}
+.p-instalar .errores li{padding:10px 14px 10px 44px;position:relative;margin:8px 0;border:2px solid #f0c7c0;border-radius:10px;background:#fff6f4}
+.p-instalar .errores li:before{content:"✕";position:absolute;left:14px;top:9px;color:var(--rojo);font-weight:900}
+@media(max-width:800px){.tres-cables{grid-template-columns:1fr}.plano li{border-right:0}}
