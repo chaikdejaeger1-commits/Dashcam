@@ -338,6 +338,24 @@ CAM = '<span class="cam" aria-hidden="true"><i></i></span>'
 DASHI_IMG = '<img class="dashi" src="/img/dashi.svg" alt="" width="46" height="34">'
 
 
+SIN_TEST = LEGALES | {"simulador-dashcam", "404"}
+
+
+def banda_test(p):
+    if p["estado"] != "ok" or p["slug"] in SIN_TEST:
+        return ""
+    return ('<div class="envoltura"><a class="banda-test" href="/simulador-dashcam/">'
+            '<img src="/img/dashi.svg" alt="" width="110" height="81">'
+            '<span class="banda-txt"><b>¿No sabes cuál comprar?</b>Responde 3 preguntas y Dashi te dice tu dashcam ideal en 30 segundos.</span>'
+            '<span class="banda-boton">Hacer el test gratis</span></a></div>')
+
+
+def barra_movil(p):
+    if p["slug"] in SIN_TEST:
+        return ""
+    return '<a class="barra-test" href="/simulador-dashcam/"><img src="/img/dashi.svg" alt="" width="40" height="30">¿Cuál me compro? Haz el test</a>'
+
+
 def dashi_bocadillo(p):
     from dashi import DASHI
     t = DASHI.get(p["slug"])
@@ -345,7 +363,7 @@ def dashi_bocadillo(p):
         return ""
     return (f'<aside class="dashi-dice" aria-label="Consejo de Dashi"><img src="/img/dashi.svg" alt="Dashi, la mascota" width="120" height="89" loading="lazy">'
             f'<p><strong>Dashi te lo dice:</strong> {esc(t)}'
-            f'<a class="dashi-test" href="/simulador-dashcam/">¿Aún dudas? Haz el test de Dashi y encuentra tu dashcam</a></p></aside>')
+            f'<a class="dashi-test boton" href="/simulador-dashcam/">¿Aún dudas? Haz el test de Dashi</a></p></aside>')
 
 
 def pagina(p):
@@ -404,11 +422,13 @@ def pagina(p):
 {nav if p['slug'] else ''}
 <main id="principal">
 {heroe}
+{banda_test(p)}
 {cuerpo}
 <div class="envoltura contenido">{dashi_bocadillo(p)}{faqh}</div>
 </main>
 {relacionadas(p)}
 {pie()}
+{barra_movil(p)}
 </body>
 </html>'''
 
