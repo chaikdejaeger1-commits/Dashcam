@@ -617,13 +617,13 @@ input:checked+label .sim-icono{border-color:#fff;background-color:#1d4f9e}
 .sim-espera{display:flex}
 .sim:has(input[name=v]:checked):has(input[name=u]:checked):has(input[name=p]:checked) .sim-espera{display:none}
 .sim:has(#v-coche:checked):has(#u-ciudad:checked):has(#p-bajo:checked) #r-a410{display:block}
-.sim:has(#v-coche:checked):has(#u-ciudad:checked):has(#p-medio:checked) #r-a810{display:block}
+.sim:has(#v-coche:checked):has(#u-ciudad:checked):has(#p-medio:checked) #r-a410set{display:block}
 .sim:has(#v-coche:checked):has(#u-ciudad:checked):has(#p-alto:checked) #r-a2292{display:block}
-.sim:has(#v-coche:checked):has(#u-carretera:checked):has(#p-bajo:checked) #r-mini2{display:block}
+.sim:has(#v-coche:checked):has(#u-carretera:checked):has(#p-bajo:checked) #r-a410{display:block}
 .sim:has(#v-coche:checked):has(#u-carretera:checked):has(#p-medio:checked) #r-a810{display:block}
 .sim:has(#v-coche:checked):has(#u-carretera:checked):has(#p-alto:checked) #r-a229{display:block}
-.sim:has(#v-coche:checked):has(#u-aparcado:checked):has(#p-bajo:checked) #r-mini2{display:block}
-.sim:has(#v-coche:checked):has(#u-aparcado:checked):has(#p-medio:checked) #r-garmin{display:block}
+.sim:has(#v-coche:checked):has(#u-aparcado:checked):has(#p-bajo:checked) #r-a410park{display:block}
+.sim:has(#v-coche:checked):has(#u-aparcado:checked):has(#p-medio:checked) #r-mini2park{display:block}
 .sim:has(#v-coche:checked):has(#u-aparcado:checked):has(#p-alto:checked) #r-omni{display:block}
 .sim:has(#v-moto:checked):has(#u-ciudad:checked):has(#p-bajo:checked) #r-vsysto{display:block}
 .sim:has(#v-moto:checked):has(#u-ciudad:checked):has(#p-medio:checked) #r-vsysto{display:block}
@@ -635,22 +635,22 @@ input:checked+label .sim-icono{border-color:#fff;background-color:#1d4f9e}
 .sim:has(#v-moto:checked):has(#u-aparcado:checked):has(#p-medio:checked) #r-vsysto{display:block}
 .sim:has(#v-moto:checked):has(#u-aparcado:checked):has(#p-alto:checked) #r-k7{display:block}
 .sim:has(#v-furgo:checked):has(#u-ciudad:checked):has(#p-bajo:checked) #r-a410{display:block}
-.sim:has(#v-furgo:checked):has(#u-ciudad:checked):has(#p-medio:checked) #r-prow{display:block}
+.sim:has(#v-furgo:checked):has(#u-ciudad:checked):has(#p-medio:checked) #r-a810f{display:block}
 .sim:has(#v-furgo:checked):has(#u-ciudad:checked):has(#p-alto:checked) #r-prow{display:block}
 .sim:has(#v-furgo:checked):has(#u-carretera:checked):has(#p-bajo:checked) #r-a410{display:block}
-.sim:has(#v-furgo:checked):has(#u-carretera:checked):has(#p-medio:checked) #r-prow{display:block}
+.sim:has(#v-furgo:checked):has(#u-carretera:checked):has(#p-medio:checked) #r-a810f{display:block}
 .sim:has(#v-furgo:checked):has(#u-carretera:checked):has(#p-alto:checked) #r-prow{display:block}
 .sim:has(#v-furgo:checked):has(#u-aparcado:checked):has(#p-bajo:checked) #r-a410{display:block}
-.sim:has(#v-furgo:checked):has(#u-aparcado:checked):has(#p-medio:checked) #r-prow{display:block}
+.sim:has(#v-furgo:checked):has(#u-aparcado:checked):has(#p-medio:checked) #r-a810f{display:block}
 .sim:has(#v-furgo:checked):has(#u-aparcado:checked):has(#p-alto:checked) #r-prow{display:block}
 .sim:has(#v-vtc:checked):has(#u-ciudad:checked):has(#p-bajo:checked) #r-a410{display:block}
-.sim:has(#v-vtc:checked):has(#u-ciudad:checked):has(#p-medio:checked) #r-n4{display:block}
+.sim:has(#v-vtc:checked):has(#u-ciudad:checked):has(#p-medio:checked) #r-a410set{display:block}
 .sim:has(#v-vtc:checked):has(#u-ciudad:checked):has(#p-alto:checked) #r-n4{display:block}
 .sim:has(#v-vtc:checked):has(#u-carretera:checked):has(#p-bajo:checked) #r-a410{display:block}
-.sim:has(#v-vtc:checked):has(#u-carretera:checked):has(#p-medio:checked) #r-n4{display:block}
+.sim:has(#v-vtc:checked):has(#u-carretera:checked):has(#p-medio:checked) #r-a410set{display:block}
 .sim:has(#v-vtc:checked):has(#u-carretera:checked):has(#p-alto:checked) #r-n4{display:block}
 .sim:has(#v-vtc:checked):has(#u-aparcado:checked):has(#p-bajo:checked) #r-a410{display:block}
-.sim:has(#v-vtc:checked):has(#u-aparcado:checked):has(#p-medio:checked) #r-n4{display:block}
+.sim:has(#v-vtc:checked):has(#u-aparcado:checked):has(#p-medio:checked) #r-a410set{display:block}
 .sim:has(#v-vtc:checked):has(#u-aparcado:checked):has(#p-alto:checked) #r-n4{display:block}
 }
 @media (max-width:620px){.sim-placa b{font-size:20px;padding:6px 12px}}
@@ -684,3 +684,4 @@ body{padding-bottom:84px}
 @media (prefers-reduced-motion:no-preference){.sim-cta .boton{animation:llamar 2.4s ease-in-out infinite}}
 @keyframes llamar{0%,100%{transform:scale(1)}50%{transform:scale(1.03)}}
 .sim-res .sim-placa b{font-size:30px}
+.sim-precio-ref{margin:14px 0 0;background:rgba(255,209,0,.14);border-left:0;border-radius:10px;padding:10px 14px;color:#fff}
