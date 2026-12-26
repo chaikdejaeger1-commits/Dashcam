@@ -251,3 +251,12 @@ tbody tr:last-child td{border-bottom:0}
 .foto-real>img{display:block;width:100%;border-radius:14px;border:4px solid var(--azul)}
 .foto-real .fotograma{box-shadow:8px 8px 0 var(--azul)}
 .foto-real .pie-foto{margin-top:10px}
+
+/* Resumen + foto lado a lado */
+.duo{max-width:none!important;display:grid;grid-template-columns:minmax(0,1.65fr) minmax(0,1fr);gap:34px;align-items:center;margin:0 0 30px}
+.duo .dashcam{margin-bottom:0}
+.duo .foto-real{margin:40px 0 0}
+.duo .foto-real .fotograma img{aspect-ratio:4/3}
+.duo .foto-real>img{aspect-ratio:4/5;object-fit:cover;max-height:420px}
+.duo .fotograma .hud{font-size:12px}
+@media (max-width:900px){.duo{grid-template-columns:1fr;gap:0}.duo .foto-real{margin:28px 0 0;max-width:520px}.duo .foto-real .fotograma img,.duo .foto-real>img{aspect-ratio:16/9;max-height:none}}
