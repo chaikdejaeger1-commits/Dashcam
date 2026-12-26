@@ -201,5 +201,5 @@ tbody tr:last-child td{border-bottom:0}
 .p-moto .pie-foto{color:#bdbdbd}
 .foto-lateral{border-radius:14px;overflow:hidden;border:3px solid var(--azul)}
 .foto-lateral img{width:100%;height:100%;object-fit:cover}
-.p-quees .dos-col{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:26px;align-items:start}.p-quees .dos-col .foto-lateral{height:300px}
+.p-quees .dos-col{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:26px;align-items:start}.p-quees .dos-col .foto-lateral{height:380px}
 @media (max-width:760px){.p-quees .dos-col{grid-template-columns:1fr}}
