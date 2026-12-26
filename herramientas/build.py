@@ -98,8 +98,8 @@ PAGINAS = [
 
     ("marcas/viofo", "marcas", "Viofo", "Viofo opinión 2027: la marca, su gama A229 y cuál elegir",
      "Qué tal es Viofo: de dónde sale, cómo leer los nombres Plus, Pro y Ultra, garantía de 18 a 24 meses y qué modelo elegir.", "ok"),
-    ("marcas/viofo/a229-pro", "marcas", "Viofo A229 Pro", "Viofo A229 Pro: análisis y ficha técnica",
-     "Viofo A229 Pro al detalle: sensores STARVIS 2, versiones 1CH, 2CH y 3CH, modo parking y puntos débiles.", "borrador"),
+    ("marcas/viofo/a229-pro", "marcas", "Viofo A229 Pro", "Viofo A229 Pro: análisis 2027, opiniones y ficha técnica",
+     "Viofo A229 Pro a fondo: ficha real, qué versión comprar, consumo en modo parking, ajustes para España y lo que no cuenta la caja.", "ok"),
     ("marcas/70mai", "marcas", "70mai", "70mai opinión 2027: ¿es Xiaomi?, sensores y qué modelo comprar",
      "Quién está detrás de 70mai, qué sensor lleva cada 4K (A810, A810 Lite, A900 Ultra) y cuál merece la pena.", "ok"),
     ("marcas/garmin", "marcas", "Garmin", "Garmin Dash Cam opinión 2027: X110, X210, X310, Mini 3 y Vault",
@@ -175,6 +175,7 @@ ASIN = {
     "Botslab G980H 4 canales": "B0F999VPVC", "Baseus PrimeTrip VD1 Pro": "B0FV8RRTC1",
     "INNOVV K7": "B0D2HP881P", "VSYSTO D6WL dashcam moto": "B09V28FV7H",
     "SanDisk High Endurance 256GB microSD": "B07P4HBRMV",
+    "Viofo modulo GPS A229 Pro": "B0CZRBZTK7",
     "Vantrue E1 Pro": "B0DSKXJV3H", "Nextbase 622GW": "B08CVN4CVD", "Nextbase Piqo 2K": "B0F8W2WT3G",
     "Nextbase iQ 1K": "B0CT934DYB", "Nextbase cámara trasera Serie 2": "B07PV8NSF2",
 }

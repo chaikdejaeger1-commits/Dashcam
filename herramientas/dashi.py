@@ -30,6 +30,7 @@ DASHI = {
     "app-dashcam": "Si la app no conecta, mira primero si el móvil ha vuelto a los datos: es la causa de casi todos los cortes.",
     "dashcam-viajes": "Apunta en el móvil el último área de servicio antes de la frontera portuguesa: es el sitio para desenchufar la cámara.",
     "marcas/viofo": "En Viofo, registra la cámara en su web nada más comprarla: pasas de 18 a 24 meses de garantía en un minuto.",
+    "marcas/viofo/a229-pro": "Con la A229 Pro, cambia la zona horaria a mano en marzo y en octubre: su horario de verano solo conoce el de Estados Unidos.",
     "marcas/70mai": "Antes de comprar una 70mai «4K», busca el sensor en la ficha: si pone IMX678 es la buena para grabar de noche.",
     "marcas/garmin": "Con Garmin, apunta el precio de Vault antes de pagar la cámara: la vigilancia a distancia es de pago y necesita WiFi.",
     "marcas/vantrue": "Con una Vantrue de tres o cuatro cámaras, compra la tarjeta grande: cada cámara más gasta su parte de memoria.",
