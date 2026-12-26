@@ -43,8 +43,8 @@ PAGINAS = [
      "Dashcams de 2 canales para grabar delante y detrás: calidad de la cámara trasera, cableado y modelos.", "ok"),
     ("dashcam-360", "tipo", "Dashcam 360", "Dashcam 360 grados 2027: giratoria o multicámara, cuál elegir",
      "Las dos clases de dashcam 360 comparadas: la giratoria 70mai 4K Omni y la multicámara Botslab G980H, qué graba cada una y cuál te conviene.", "ok"),
-    ("dashcam-4-canales", "tipo", "4 canales", "Dashcam de 4 canales: delante, detrás y laterales",
-     "Sistemas de 4 cámaras para cubrir los laterales del coche: instalación, almacenamiento y modelos.", "borrador"),
+    ("dashcam-4-canales", "tipo", "4 canales", "Dashcam de 4 canales 2027: cabina doble o laterales, cuál elegir",
+     "Las dos formas de tener 4 cámaras (cabina doble o laterales), Vantrue N5 frente a N5S, horas de tarjeta y modo parking con cuatro canales.", "ok"),
     ("dashcam-retrovisor", "tipo", "Dashcam retrovisor", "Mejor dashcam retrovisor 2027: espejo con cámara trasera",
      "Las mejores dashcams de retrovisor de 2027 (Wolfbox G840S, G850 Pro, G840H): pantalla de 12\", trasera en directo y qué comprobar antes de comprar.", "ok"),
     ("dashcam-4k", "tipo", "Dashcam 4K", "Mejor dashcam 4K 2027: las que graban 4K real",
@@ -69,10 +69,10 @@ PAGINAS = [
      "Las mejores dashcams para moto: estanqueidad IP67, estabilización, doble cámara y dónde montarlas sin problemas con el casco.", "ok"),
     ("dashcam-camion", "vehiculo", "Dashcam camión", "Dashcam para camión: 24 V, autonomía y cámaras",
      "Qué dashcam poner en un camión: alimentación de 24 V, cámaras extra y grabación de jornadas largas.", "borrador"),
-    ("dashcam-taxi-vtc", "vehiculo", "Taxi y VTC", "Dashcam para taxi, Uber y VTC: cámara interior incluida",
-     "Dashcams de 3 canales para taxistas y conductores VTC: cámara de habitáculo con infrarrojos y aviso a pasajeros.", "borrador"),
-    ("dashcam-furgoneta", "vehiculo", "Furgoneta", "Dashcam para furgoneta: cámara trasera y cableado largo",
-     "Cómo montar una dashcam en una furgoneta sin ventana trasera y qué cable necesitas.", "borrador"),
+    ("dashcam-taxi-vtc", "vehiculo", "Taxi y VTC", "Dashcam para taxi y VTC 2027: con cámara de cabina infrarroja",
+     "Las dashcams de 3 canales para taxi y VTC (Viofo A229 Pro 3CH, Vantrue N4 Pro), horas de grabación por tarjeta y qué exige la ley al grabar pasajeros.", "ok"),
+    ("dashcam-furgoneta", "vehiculo", "Furgoneta", "Dashcam para furgoneta 2027: trasera exterior y cable largo",
+     "Qué dashcam poner en una furgoneta sin luneta: trasera exterior estanca, cuánto cable necesita cada tamaño de furgoneta y cómo montarla.", "ok"),
     ("dashcam-autocaravana", "vehiculo", "Autocaravana", "Dashcam para autocaravana y camper",
      "Dashcam para autocaravana: parabrisas grande, cámara trasera exterior y alimentación en estacionamiento.", "borrador"),
 
@@ -339,10 +339,15 @@ DASHI_IMG = '<img class="dashi" src="/img/dashi.svg" alt="" width="46" height="3
 
 
 SIN_TEST = LEGALES | {"simulador-dashcam", "404"}
+# Páginas donde el lector aún está eligiendo modelo: banda grande y barra fija en móvil.
+# En las demás (guías informativas) solo sale el botón dentro del consejo de Dashi.
+ELIGIENDO = {"", "dashcam-barata", "dashcam-sin-cables", "dashcam-delantera-y-trasera", "dashcam-360", "dashcam-4k",
+             "dashcam-gps", "dashcam-wifi", "dashcam-vision-nocturna", "dashcam-moto", "dashcam-retrovisor", "dashcam-4g",
+             "dashcam-taxi-vtc", "dashcam-furgoneta", "dashcam-4-canales"}
 
 
 def banda_test(p):
-    if p["estado"] != "ok" or p["slug"] in SIN_TEST:
+    if p["estado"] != "ok" or p["slug"] not in ELIGIENDO:
         return ""
     return ('<div class="envoltura"><a class="banda-test" href="/simulador-dashcam/">'
             '<img src="/img/dashi.svg" alt="" width="110" height="81">'
@@ -351,7 +356,7 @@ def banda_test(p):
 
 
 def barra_movil(p):
-    if p["slug"] in SIN_TEST:
+    if p["estado"] != "ok" or p["slug"] not in ELIGIENDO:
         return ""
     return '<a class="barra-test" href="/simulador-dashcam/"><img src="/img/dashi.svg" alt="" width="40" height="30">¿Cuál me compro? Haz el test</a>'
 
@@ -361,9 +366,9 @@ def dashi_bocadillo(p):
     t = DASHI.get(p["slug"])
     if not t or p["estado"] != "ok":
         return ""
+    boton = "" if p["slug"] in ELIGIENDO else '<a class="dashi-test boton" href="/simulador-dashcam/">¿Aún dudas? Haz el test de Dashi</a>'
     return (f'<aside class="dashi-dice" aria-label="Consejo de Dashi"><img src="/img/dashi.svg" alt="Dashi, la mascota" width="120" height="89" loading="lazy">'
-            f'<p><strong>Dashi te lo dice:</strong> {esc(t)}'
-            f'<a class="dashi-test boton" href="/simulador-dashcam/">¿Aún dudas? Haz el test de Dashi</a></p></aside>')
+            f'<p><strong>Dashi te lo dice:</strong> {esc(t)}{boton}</p></aside>')
 
 
 def pagina(p):

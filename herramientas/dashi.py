@@ -20,4 +20,7 @@ DASHI = {
     "camara-trasera-coche": "Apunta el modelo exacto de tu dashcam antes de comprar la trasera: entre versiones de la misma marca el conector puede cambiar.",
     "dashcam-4g": "Antes de comprar el kit 4G, mira la cobertura del operador donde aparcas: sin señal, la vigilancia remota no llega al móvil.",
     "dashcam-retrovisor": "Prueba la pantalla con sol de frente antes de quedártela: algunos retrovisores con cámara se ven peor que un espejo normal a mediodía.",
+    "dashcam-taxi-vtc": "Bloquea el clip en cuanto un pasajero se ponga difícil: con tres cámaras, la tarjeta se sobrescribe en pocas horas.",
+    "dashcam-furgoneta": "Antes de pegar la cámara trasera, abre y cierra las puertas varias veces con el cable puesto: si roza, lo hará siempre.",
+    "dashcam-4-canales": "Graba un minuto, mira cuánto ocupa el archivo y multiplica: así sabes de verdad cuántas horas te caben en la tarjeta.",
 }
