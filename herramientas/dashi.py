@@ -29,6 +29,7 @@ DASHI = {
     "dashcam-grabar-audio": "Si llevas a alguien que no conoces, di la orden de voz para apagar el micrófono antes de arrancar: así no tienes que acordarte luego.",
     "app-dashcam": "Si la app no conecta, mira primero si el móvil ha vuelto a los datos: es la causa de casi todos los cortes.",
     "dashcam-viajes": "Apunta en el móvil el último área de servicio antes de la frontera portuguesa: es el sitio para desenchufar la cámara.",
+    "dashcam-conductor-novel": "Con la L, guarda el vídeo de cualquier susto aunque no pase nada: verte desde fuera enseña más que diez trayectos.",
     "marcas/viofo": "En Viofo, registra la cámara en su web nada más comprarla: pasas de 18 a 24 meses de garantía en un minuto.",
     "marcas/viofo/a229-pro": "Con la A229 Pro, cambia la zona horaria a mano en marzo y en octubre: su horario de verano solo conoce el de Estados Unidos.",
     "marcas/70mai": "Antes de comprar una 70mai «4K», busca el sensor en la ficha: si pone IMX678 es la buena para grabar de noche.",

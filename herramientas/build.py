@@ -80,8 +80,8 @@ PAGINAS = [
      "Qué ofrece una dashcam de gama alta frente a una media: sensores, fiabilidad y nube.", "borrador"),
     ("dashcam-autonomos", "perfil", "Autónomos", "Dashcam para autónomos que conducen a diario",
      "Dashcam para quien trabaja con su coche: jornadas largas, varias cámaras y vídeos como prueba.", "borrador"),
-    ("dashcam-conductor-novel", "perfil", "Conductor novel", "Dashcam para conductor novel: tranquilidad los primeros años",
-     "Por qué una dashcam ayuda a un conductor novel y qué funciones bastan.", "borrador"),
+    ("dashcam-conductor-novel", "perfil", "Conductor novel", "Dashcam para conductor novel 2027: para qué sirve y cuál elegir",
+     "Qué aporta una dashcam con la L y 8 puntos, qué avisos ayudan a conducir mejor, tres modelos y dónde montar la trasera sin tapar la L.", "ok"),
 
     ("coches/tesla", "coches", "Tesla", "Dashcam de Tesla: cómo funciona Sentry y la cámara de serie",
      "Cómo usar la dashcam integrada de Tesla: memoria USB, modo centinela y dónde se guardan los vídeos.", "borrador"),
@@ -388,7 +388,7 @@ SIN_TEST = LEGALES | {"simulador-dashcam", "404"}
 ELIGIENDO = {"", "dashcam-barata", "dashcam-sin-cables", "dashcam-delantera-y-trasera", "dashcam-360", "dashcam-4k",
              "dashcam-gps", "dashcam-wifi", "dashcam-vision-nocturna", "dashcam-moto", "dashcam-retrovisor", "dashcam-4g",
              "dashcam-taxi-vtc", "dashcam-furgoneta", "dashcam-4-canales",
-             "dashcam-camion", "dashcam-autocaravana", "dashcam-vandalismo", "dashcam-viajes"}
+             "dashcam-camion", "dashcam-autocaravana", "dashcam-vandalismo", "dashcam-viajes", "dashcam-conductor-novel"}
 
 
 def banda_test(p):
