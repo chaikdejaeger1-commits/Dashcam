@@ -824,3 +824,13 @@ tr.no td:first-child{color:#c8102e;font-weight:800}
 .p-autonomo .hoja-autonomo li::before{content:"§" counter(a);position:absolute;left:12px;top:10px;font-weight:900;color:#c8102e;font-size:18px}
 @media (min-width:701px){.p-autonomo .heroe .envoltura{display:grid;grid-template-columns:1fr 260px;gap:40px;align-items:center}}
 @media (max-width:700px){.p-autonomo .ticket-autonomo{margin:18px 0}}
+
+/* Coches de serie */
+.p-serie .ficha-equipo{width:240px;margin:auto;background:#1c2340;color:#fff;border-radius:14px;padding:18px 20px;box-shadow:6px 6px 0 #ffd100;display:flex;flex-direction:column;gap:10px;font-weight:700}
+.p-serie .ficha-equipo b{letter-spacing:.18em;font-size:13px;color:#ffd100;border-bottom:2px solid #3a4570;padding-bottom:8px}
+.p-serie .ficha-equipo span{display:flex;align-items:center;gap:10px}
+.p-serie .ficha-equipo i{width:22px;height:22px;border-radius:6px;display:grid;place-items:center;font-style:normal;font-size:14px}
+.p-serie .ficha-equipo i.si{background:#2a9d5c}.p-serie .ficha-equipo i.si::after{content:"✓"}
+.p-serie .ficha-equipo i.q{background:#ffd100;color:#1c2340;animation:parpadeo 1.6s infinite}.p-serie .ficha-equipo i.q::after{content:"?"}
+@media (min-width:701px){.p-serie .heroe .envoltura{display:grid;grid-template-columns:1fr 260px;gap:40px;align-items:center}}
+@media (max-width:700px){.p-serie .ficha-equipo{margin:18px 0}}
