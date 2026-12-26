@@ -3,6 +3,7 @@
 Uso:
     python3 herramientas/verificar.py maillage   -> informe de enlazado interno (sobre el HTML generado)
     python3 herramientas/verificar.py amazon     -> lista de ASIN, búsquedas y precios orientativos a verificar
+    python3 herramientas/verificar.py temas      -> temas ya cubiertos (para no canibalizar con un artículo nuevo)
 
 Ejecuta antes `python3 herramientas/build.py` para que el HTML esté al día.
 """
@@ -118,6 +119,21 @@ def maillage():
     print("\n".join(f"- /{s}/ ({pr[s]*100:.2f} %)" for s in alto) or "- Ninguno")
 
 
+def temas():
+    """Mots-clés et sujets déjà couverts, pour éviter la cannibalisation des nouveaux articles."""
+    print("# Sujets déjà couverts\n")
+    print("| URL | État | Title | H1 |\n|---|---|---|---|")
+    for s, p in P.items():
+        h = html_de(s)
+        h1 = re.search(r"<h1[^>]*>(.*?)</h1>", h, re.S)
+        h1 = re.sub(r"<[^>]+>", "", h1.group(1)).strip() if h1 else ""
+        print(f"| /{s}{'/' if s else ''} | {p['estado']} | {p['title']} | {h1} |")
+    import blog_posts
+    print("\n## Mots-clés principaux des articles de blog")
+    for x in blog_posts.POSTS:
+        print(f"- {x.get('keyword', '?')} -> /blog/{x['slug']}/ ({x['fecha']})")
+
+
 def amazon():
     usos = defaultdict(set)
     busquedas = defaultdict(set)
@@ -154,4 +170,4 @@ def amazon():
 
 
 if __name__ == "__main__":
-    {"maillage": maillage, "amazon": amazon}.get(sys.argv[1] if len(sys.argv) > 1 else "", lambda: print(__doc__))()
+    {"maillage": maillage, "amazon": amazon, "temas": temas}.get(sys.argv[1] if len(sys.argv) > 1 else "", lambda: print(__doc__))()

@@ -141,6 +141,9 @@ PAGINAS = [
     ("contacto", "legal", "Contacto", "Contacto | Mejor Dashcam", "Cómo contactar con Mejor Dashcam.", "legal"),
 ]
 
+from blog_posts import POSTS  # noqa: E402  artículos del blog (categoría «articulo», URL /blog/<slug>/)
+PAGINAS += [(f"blog/{x['slug']}", "articulo", x["label"], x["title"], x["desc"], "ok") for x in POSTS]
+FECHA_POST = {f"blog/{x['slug']}": x["fecha"] for x in POSTS}
 P = {p[0]: dict(slug=p[0], cat=p[1], label=p[2], title=p[3], desc=p[4], estado=p[5]) for p in PAGINAS}
 IMPORTANTES = ["", "simulador-dashcam", "dashcam-moto", "dashcam-legal-espana", "dashcam-sin-cables", "que-es-una-dashcam"]
 
@@ -313,6 +316,17 @@ def faq_html(faq):
     return f'<section class="faq" aria-labelledby="faq"><h2 id="faq">Preguntas frecuentes</h2>{items}</section>', ld
 
 
+def articulos_html():
+    if not POSTS:
+        return '<p>Los primeros artículos del blog llegarán pronto. Mientras tanto, si vas a comprar, empieza por la <a href="/">comparativa de la mejor dashcam para coche</a>.</p>'
+    meses = ["enero", "febrero", "marzo", "abril", "mayo", "junio", "julio", "agosto", "septiembre", "octubre", "noviembre", "diciembre"]
+    lis = []
+    for x in sorted(POSTS, key=lambda x: x["fecha"], reverse=True):
+        a, m, d = x["fecha"].split("-")
+        lis.append(f'<li><a href="/blog/{x["slug"]}/">{esc(x["label"])}</a> <span class="fecha">· {int(d)} de {meses[int(m)-1]} de {a}</span><br>{esc(x["desc"])}</li>')
+    return '<ul class="lista-articulos">' + "".join(lis) + "</ul>"
+
+
 def borrador(p):
     misma = vecinos([x for x in P.values() if x["cat"] == p["cat"]], p, 6)
     enlaces = "".join(f'<li><a href="{url(x["slug"])}">{esc(ancla(x))}</a></li>' for x in misma)
@@ -355,9 +369,10 @@ def grafo(p, heroe, cuerpo, ld_migas):
         h1 = re.search(r"<h1[^>]*>(.*?)</h1>", heroe, re.S)
         titular = texto_plano(h1.group(1)) if h1 else p["label"]
         pagina["dateModified"] = HOY
-        nodos.append({"@type": "Article", "@id": u + "#articulo", "headline": titular[:110], "description": p["desc"],
+        nodos.append({"@type": "BlogPosting" if p["slug"] in FECHA_POST else "Article", "@id": u + "#articulo",
+                      "headline": titular[:110], "description": p["desc"],
                       "image": [imagen], "author": {"@id": SITIO + "/#autor"}, "publisher": {"@id": SITIO + "/#organizacion"},
-                      "datePublished": PUBLICADO, "dateModified": HOY, "inLanguage": "es-ES",
+                      "datePublished": FECHA_POST.get(p["slug"], PUBLICADO), "dateModified": HOY, "inLanguage": "es-ES",
                       "mainEntityOfPage": {"@id": u + "#pagina"}, "isPartOf": {"@id": u + "#pagina"}})
     return {"@context": "https://schema.org", "@graph": nodos}, imagen
 
@@ -420,7 +435,7 @@ def pagina(p):
             q, _, t = dentro.partition("|")
             out += amazon(q, t or "Ver en Amazon") + resto
         return out
-    cuerpo = con_amazon(c.get("cuerpo", "")).replace("{AUTOR}", AUTOR).replace("{HOY}", HOY).replace("{EMAIL}", EMAIL).replace("{DIRECCION}", DIRECCION).replace("{NOMBRE}", NOMBRE).replace("{SITIO}", SITIO)
+    cuerpo = con_amazon(c.get("cuerpo", "")).replace("{AUTOR}", AUTOR).replace("{HOY}", HOY).replace("{EMAIL}", EMAIL).replace("{DIRECCION}", DIRECCION).replace("{NOMBRE}", NOMBRE).replace("{SITIO}", SITIO).replace("{ARTICULOS}", articulos_html())
     heroe = con_amazon(c.get("heroe", "")).replace("{AUTOR}", AUTOR).replace("{HOY}", HOY)
     g, imagen = grafo(p, heroe, cuerpo, ld_migas)
     lds = [g] + ([ld_faq] if ld_faq else [])

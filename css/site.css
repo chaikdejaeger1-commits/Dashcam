@@ -785,3 +785,5 @@ tr.no td:first-child{color:#c8102e;font-weight:800}
 .sello-marca.naranja{border-color:#ff7a00;transform:rotate(5deg)}
 .sello-marca.gris{border-color:#8a8f98;background:#2a2d33;transform:rotate(-6deg)}
 .sello-marca.gris b{font-size:2rem}
+.lista-articulos{list-style:none;padding:0}.lista-articulos li{padding:14px 0;border-bottom:1px solid #e3e6ee}
+.lista-articulos a{font-weight:700;font-size:1.1rem}.lista-articulos .fecha{color:#5b6478;font-size:.9rem}
