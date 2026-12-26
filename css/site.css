@@ -834,3 +834,21 @@ tr.no td:first-child{color:#c8102e;font-weight:800}
 .p-serie .ficha-equipo i.q{background:#ffd100;color:#1c2340;animation:parpadeo 1.6s infinite}.p-serie .ficha-equipo i.q::after{content:"?"}
 @media (min-width:701px){.p-serie .heroe .envoltura{display:grid;grid-template-columns:1fr 260px;gap:40px;align-items:center}}
 @media (max-width:700px){.p-serie .ficha-equipo{margin:18px 0}}
+
+/* Tesla */
+.p-tesla .tesla-usb{width:230px;margin:auto;background:#111;color:#e8e8e8;border-radius:12px;padding:16px;font-family:ui-monospace,Menlo,monospace;font-size:13px;display:flex;flex-direction:column;gap:6px;box-shadow:6px 6px 0 #c8102e;border:3px solid #1c2340}
+.p-tesla .tesla-usb span{padding-left:18px;position:relative}
+.p-tesla .tesla-usb span::before{content:"└";position:absolute;left:2px;color:#777}
+.p-tesla .tesla-usb .carpeta{padding-left:0;font-weight:700;color:#ffd100}
+.p-tesla .tesla-usb .carpeta::before{content:""}
+.p-tesla .tesla-usb b{align-self:flex-end;background:#c8102e;color:#fff;padding:2px 8px;border-radius:4px;margin-top:6px}
+@media (min-width:701px){.p-tesla .heroe .envoltura{display:grid;grid-template-columns:1fr 260px;gap:40px;align-items:center}}
+@media (max-width:700px){.p-tesla .tesla-usb{margin:18px 0}}
+
+/* BYD */
+.p-byd .tarjeta-byd{position:relative;width:150px;height:200px;margin:auto;background:#1c2340;border-radius:12px 40px 12px 12px;color:#fff;display:flex;flex-direction:column;justify-content:flex-end;padding:16px;gap:4px;box-shadow:6px 6px 0 #ffd100;font-family:ui-monospace,Menlo,monospace;font-weight:700;transform:rotate(-5deg)}
+.p-byd .tarjeta-byd::before{content:"";position:absolute;top:14px;left:16px;right:46px;height:34px;background:repeating-linear-gradient(90deg,#ffd100 0 10px,transparent 10px 16px)}
+.p-byd .tarjeta-byd b{font-size:34px;color:#ffd100}
+.p-byd .tarjeta-byd span{font-size:12px;letter-spacing:.08em}
+@media (min-width:701px){.p-byd .heroe .envoltura{display:grid;grid-template-columns:1fr 240px;gap:40px;align-items:center}}
+@media (max-width:700px){.p-byd .tarjeta-byd{margin:18px 0 18px 10px}}

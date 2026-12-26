@@ -29,6 +29,8 @@ DASHI = {
     "dashcam-grabar-audio": "Si llevas a alguien que no conoces, di la orden de voz para apagar el micrófono antes de arrancar: así no tienes que acordarte luego.",
     "app-dashcam": "Si la app no conecta, mira primero si el móvil ha vuelto a los datos: es la causa de casi todos los cortes.",
     "dashcam-viajes": "Apunta en el móvil el último área de servicio antes de la frontera portuguesa: es el sitio para desenchufar la cámara.",
+    "coches/byd": "En tu BYD, no pases de 128 GB: con una tarjeta más grande, la dashcam puede no reconocerla.",
+    "coches/tesla": "En tu Tesla, guarda el clip en cuanto pase algo: lo que no guardas, el bucle lo borra en menos de una hora.",
     "coches-con-dashcam-de-serie": "Si tu coche trae dashcam, mira en el manual qué tarjeta o memoria admite: con una más grande de la cuenta, a veces ni graba.",
     "dashcam-autonomos": "Antes de comprar la cámara, pon tu NIF en la cuenta de Amazon: sin él, la factura no te sirve para el IVA.",
     "dashcam-profesional": "Antes de pagar una cámara de 500 €, mira dónde duerme tu coche: si es en garaje, el modo parking caro no lo vas a usar.",
