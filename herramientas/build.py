@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Genera el sitio estático Km Cero.
+"""Genera el sitio estático Mejor Dashcam.
 
 Uso:  python3 herramientas/build.py
 Edita SITIO, AMAZON_TAG y las páginas de PAGINAS; el contenido completo vive en contenido/<slug>.html
@@ -7,10 +7,12 @@ Edita SITIO, AMAZON_TAG y las páginas de PAGINAS; el contenido completo vive en
 import html, json, os, re, pathlib, datetime
 
 RAIZ = pathlib.Path(__file__).resolve().parent.parent
-SITIO = "https://www.kmcero.es"          # cambia por tu dominio definitivo
-NOMBRE = "Km Cero"
-AMAZON_TAG = "kmcero-21"                 # ID provisional de Amazon Afiliados
+SITIO = "https://mejor-dashcam.es"
+NOMBRE = "Mejor Dashcam"
+AMAZON_TAG = "mejordashcam-21"                 # ID provisional de Amazon Afiliados
 AUTOR = "[Tu nombre]"
+EMAIL = "[tu-email]"
+DIRECCION = "[Tu dirección postal]"
 HOY = datetime.date.today().isoformat()
 
 CATEGORIAS = [
@@ -26,7 +28,7 @@ CATEGORIAS = [
 
 # slug, categoría, etiqueta de menú, title SEO, meta description, estado ("ok" = completa)
 PAGINAS = [
-    ("", "comparativas", "Mejor dashcam 2026", "Mejor dashcam para coche 2026: 5 modelos comparados | Km Cero",
+    ("", "comparativas", "Mejor dashcam 2026", "Mejor dashcam para coche 2026: 5 modelos comparados",
      "Qué dashcam comprar en 2026: comparamos 5 modelos por calidad de imagen, modo parking, calor y precio. Fichas técnicas verificadas y para quién es cada una.", "ok"),
     ("dashcam-barata", "comparativas", "Dashcam barata", "Dashcam barata: qué exigir a una cámara de coche económica",
      "Lo mínimo que debe tener una dashcam barata para servir de algo en un accidente, y los recortes que sí puedes aceptar.", "borrador"),
@@ -128,13 +130,13 @@ PAGINAS = [
     ("dashcam-grabar-audio", "guias", "Grabar audio", "¿Puede una dashcam grabar audio? Cuándo apagar el micrófono",
      "El audio en las dashcams: qué graba, cuándo desactivarlo y cómo hacerlo.", "borrador"),
 
-    ("blog", "blog", "Blog", "Blog de dashcams | Km Cero", "Artículos sobre dashcams, conducción y casos reales.", "blog"),
-    ("sobre-nosotros", "legal", "Quiénes somos", "Quiénes somos y cómo elegimos las dashcams | Km Cero",
-     "Quién está detrás de Km Cero, cómo seleccionamos los modelos y cómo nos financiamos.", "borrador"),
-    ("aviso-legal", "legal", "Aviso legal", "Aviso legal | Km Cero", "Aviso legal de Km Cero.", "borrador"),
-    ("privacidad", "legal", "Privacidad", "Política de privacidad | Km Cero", "Política de privacidad de Km Cero.", "borrador"),
-    ("cookies", "legal", "Cookies", "Política de cookies | Km Cero", "Política de cookies de Km Cero.", "borrador"),
-    ("contacto", "legal", "Contacto", "Contacto | Km Cero", "Cómo contactar con Km Cero.", "borrador"),
+    ("blog", "blog", "Blog", "Blog de dashcams | Mejor Dashcam", "Artículos sobre dashcams, conducción y casos reales.", "blog"),
+    ("sobre-nosotros", "legal", "Quiénes somos", "Quiénes somos y cómo elegimos las dashcams | Mejor Dashcam",
+     "Quién está detrás de Mejor Dashcam, cómo seleccionamos los modelos y cómo nos financiamos.", "legal"),
+    ("aviso-legal", "legal", "Aviso legal", "Aviso legal | Mejor Dashcam", "Aviso legal de Mejor Dashcam.", "legal"),
+    ("privacidad", "legal", "Privacidad", "Política de privacidad | Mejor Dashcam", "Política de privacidad de Mejor Dashcam.", "legal"),
+    ("cookies", "legal", "Cookies", "Política de cookies | Mejor Dashcam", "Política de cookies de Mejor Dashcam.", "legal"),
+    ("contacto", "legal", "Contacto", "Contacto | Mejor Dashcam", "Cómo contactar con Mejor Dashcam.", "legal"),
 ]
 
 P = {p[0]: dict(slug=p[0], cat=p[1], label=p[2], title=p[3], desc=p[4], estado=p[5]) for p in PAGINAS}
@@ -246,7 +248,7 @@ def borrador(p):
 
 def pagina(p):
     c = parse_contenido(p["slug"])
-    if p["estado"] == "ok" and not c:
+    if p["estado"] in ("ok", "legal") and not c:
         raise SystemExit(f"Falta contenido/{p['slug']}")
     if not c:
         c = borrador(p)
@@ -264,7 +266,7 @@ def pagina(p):
         dentro, resto = trozo.split("}", 1)
         q, _, t = dentro.partition("|")
         out += amazon(q, t or "Ver en Amazon") + resto
-    cuerpo = out.replace("{AUTOR}", AUTOR).replace("{HOY}", HOY)
+    cuerpo = out.replace("{AUTOR}", AUTOR).replace("{HOY}", HOY).replace("{EMAIL}", EMAIL).replace("{DIRECCION}", DIRECCION).replace("{NOMBRE}", NOMBRE).replace("{SITIO}", SITIO)
     heroe = c.get("heroe", "").replace("{AUTOR}", AUTOR).replace("{HOY}", HOY)
     robots = '<meta name="robots" content="noindex,follow">' if noindex else '<meta name="robots" content="index,follow,max-image-preview:large">'
     ld_txt = "\n".join(f'<script type="application/ld+json">{json.dumps(x, ensure_ascii=False)}</script>' for x in lds)
@@ -287,7 +289,7 @@ def pagina(p):
 <body class="{clase}">
 <a class="saltar" href="#principal">Saltar al contenido</a>
 <header class="cab"><div class="envoltura">
-<a class="logo" href="/"><span class="hito" aria-hidden="true"><b>KM</b><span>0</span></span>{NOMBRE}</a>
+<a class="logo" href="/"><span class="cam" aria-hidden="true"><i></i></span>{NOMBRE}</a>
 <input type="checkbox" id="menu-movil"><label class="abrir-menu" for="menu-movil">Menú</label>
 <nav aria-label="Principal">{menu()}</nav>
 </div></header>

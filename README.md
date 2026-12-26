@@ -1,4 +1,4 @@
-# Km Cero: site de dashcams (España)
+# Mejor Dashcam : site de dashcams (España), mejor-dashcam.es
 
 Site statique HTML/CSS, sans JavaScript, prêt pour Cloudflare Pages.
 
@@ -15,7 +15,7 @@ python3 herramientas/build.py
 
 ## À changer avant la mise en ligne
 1. `SITIO` dans `build.py` : ton vrai domaine (URL canoniques et sitemap).
-2. `AMAZON_TAG` : ton identifiant Amazon Afiliados (provisoire : `kmcero-21`).
+2. `AMAZON_TAG` : ton identifiant Amazon Afiliados (provisoire : `mejordashcam-21`).
 3. `AUTOR` : ton nom, et les blocs auteur dans `contenido/`.
 4. Les pages légales (aviso legal, privacidad, cookies) sont encore vides.
 
