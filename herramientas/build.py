@@ -104,14 +104,14 @@ PAGINAS = [
      "Quién está detrás de 70mai, qué sensor lleva cada 4K (A810, A810 Lite, A900 Ultra) y cuál merece la pena.", "ok"),
     ("marcas/garmin", "marcas", "Garmin", "Garmin Dash Cam opinión 2027: X110, X210, X310, Mini 3 y Vault",
      "La gama Garmin con precios oficiales, qué es gratis y qué exige la suscripción Vault, y cuándo compensa pagar la marca.", "ok"),
-    ("marcas/nextbase", "marcas", "Nextbase", "Nextbase: opinión sobre la marca y sus dashcams",
-     "Las dashcams Nextbase: módulos traseros, funciones de emergencia y disponibilidad en España.", "borrador"),
-    ("marcas/xiaomi", "marcas", "Xiaomi", "Dashcam Xiaomi: qué modelos hay y quién las fabrica",
-     "Las dashcams de Xiaomi y su relación con 70mai: modelos, app y alternativas.", "borrador"),
-    ("marcas/vantrue", "marcas", "Vantrue", "Vantrue: opinión sobre la marca y sus dashcams",
-     "Vantrue y sus dashcams de 3 canales: gama N4, cámara interior y fiabilidad.", "borrador"),
+    ("marcas/nextbase", "marcas", "Nextbase", "Nextbase opinión 2027: 622GW, Piqo, iQ y la suscripción Protect",
+     "La marca británica Nextbase: sus tres familias, la trasera enchufable de la Serie 2, qué funciones son de pago y cuál comprar en España.", "ok"),
+    ("marcas/xiaomi", "marcas", "Xiaomi", "Dashcam Xiaomi 2027: qué modelos hay y quién las fabrica",
+     "Por qué casi todas las «dashcam Xiaomi» son 70mai, qué modelos antiguos evitar y cuál comprar hoy en Amazon España.", "ok"),
+    ("marcas/vantrue", "marcas", "Vantrue", "Vantrue opinión 2027: N4 Pro S, N5S, E1 Pro y cuál elegir",
+     "Vantrue y sus dashcams de 3 y 4 cámaras: cómo leer la gama, qué cambia entre Pro y Pro S, garantía de 12 a 18 meses y cuál comprar.", "ok"),
     ("marcas/osmo-dashcam", "marcas", "Osmo Dashcam", "Osmo Dashcam Pro: qué es y qué saber antes de comprarla",
-     "Osmo Dashcam Pro: quién la vende, qué especificaciones declara y qué comprobar antes de comprar.", "borrador"),
+     "Quién vende la Osmo Dashcam Pro, qué cuentan sus compradores y cómo comprobar una dashcam de anuncio antes de pagar.", "ok"),
 
     ("dashcam-legal-espana", "guias", "¿Es legal?", "¿Es legal la dashcam en España? DGT, AEPD y uso como prueba",
      "Sí, llevar una dashcam es legal en España. Qué dicen la DGT y la AEPD, dónde colocarla, qué no puedes publicar y cuándo vale como prueba.", "ok"),
@@ -172,6 +172,8 @@ ASIN = {
     "Botslab G980H 4 canales": "B0F999VPVC", "Baseus PrimeTrip VD1 Pro": "B0FV8RRTC1",
     "INNOVV K7": "B0D2HP881P", "VSYSTO D6WL dashcam moto": "B09V28FV7H",
     "SanDisk High Endurance 256GB microSD": "B07P4HBRMV",
+    "Vantrue E1 Pro": "B0DSKXJV3H", "Nextbase 622GW": "B08CVN4CVD", "Nextbase Piqo 2K": "B0F8W2WT3G",
+    "Nextbase iQ 1K": "B0CT934DYB", "Nextbase cámara trasera Serie 2": "B07PV8NSF2",
 }
 
 

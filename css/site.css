@@ -782,3 +782,6 @@ tr.no td:first-child{color:#c8102e;font-weight:800}
 .p-marca td.si{color:#1f7a3f;font-weight:700}.p-marca td.no{color:var(--rojo);font-weight:700}
 @media (prefers-reduced-motion:no-preference){.sello-marca{animation:sello 6s ease-in-out infinite}}
 @keyframes sello{50%{transform:rotate(0deg) scale(1.03)}}
+.sello-marca.naranja{border-color:#ff7a00;transform:rotate(5deg)}
+.sello-marca.gris{border-color:#8a8f98;background:#2a2d33;transform:rotate(-6deg)}
+.sello-marca.gris b{font-size:2rem}
