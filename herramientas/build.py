@@ -206,6 +206,35 @@ def migas(p):
         {"@type": "ListItem", "position": i + 1, "name": n, "item": SITIO + u} for i, (n, u) in enumerate(items)]}
     return f'<nav class="migas envoltura" aria-label="Migas de pan"><ol>{lis}</ol></nav>', ld
 
+# Texto de enlace descriptivo (palabra clave de la página destino) para los enlaces contextuales.
+# El menú y el pie siguen usando la etiqueta corta.
+ANCLA = {
+    "4 canales": "Dashcam de 4 canales", "Delantera y trasera": "Dashcam delantera y trasera",
+    "Visión nocturna": "Dashcam con visión nocturna", "Cámara trasera": "Cámara trasera para dashcam",
+    "Modo parking": "Dashcam con modo parking", "Vandalismo": "Dashcam y vandalismo", "Viajes": "Dashcam para viajes",
+    "Dashcam moto": "Dashcam para moto", "Dashcam camión": "Dashcam para camión", "Taxi y VTC": "Dashcam para taxi y VTC",
+    "Furgoneta": "Dashcam para furgoneta", "Autocaravana": "Dashcam para autocaravana", "Autónomos": "Dashcam para autónomos",
+    "Conductor novel": "Dashcam para conductor novel", "Tesla": "Dashcam de Tesla", "BYD": "Dashcam de BYD",
+    "Toyota": "Dashcam de Toyota", "MG": "Dashcam de MG", "Jaecoo y Omoda": "Dashcam de Jaecoo y Omoda",
+    "Viofo": "Dashcams Viofo", "70mai": "Dashcams 70mai", "Garmin": "Garmin Dash Cam", "Nextbase": "Dashcams Nextbase",
+    "Xiaomi": "Dashcam Xiaomi", "Vantrue": "Dashcams Vantrue", "Osmo Dashcam": "Osmo Dashcam Pro",
+    "Tarjeta SD": "Tarjeta SD para dashcam", "Tras un accidente": "Qué hacer tras un accidente grabado",
+    "Grabar audio": "Dashcam y grabación de audio", "Dashcam y seguro": "Dashcam y seguro de coche",
+    "¿Es legal?": "¿Es legal la dashcam en España?", "Mejor dashcam 2027": "Mejor dashcam para coche 2027",
+}
+HUBS = {"coches": "coches-con-dashcam-de-serie"}   # página que agrupa su categoría
+
+
+def ancla(x):
+    return ANCLA.get(x["label"], x["label"])
+
+
+def vecinos(lista, p, n):
+    """Reparte los enlaces: cada página enlaza a las n siguientes (en círculo), no siempre a las primeras."""
+    i = next((k for k, x in enumerate(lista) if x["slug"] == p["slug"]), -1)
+    rot = [x for x in lista[i + 1:] + lista[:i + 1] if x["slug"] != p["slug"]]
+    return rot[:n]
+
 
 def relacionadas(p):
     misma = [x for x in P.values() if x["cat"] == p["cat"] and x["slug"] != p["slug"]]
@@ -215,11 +244,16 @@ def relacionadas(p):
             continue
         cand = [x for x in P.values() if x["cat"] == cid]
         if cand:
-            prio = [x for x in cand if x["estado"] == "ok"] or cand
-            otras.append(prio[0])
+            ok = [x for x in cand if x["estado"] == "ok"]
+            if ok:
+                otras.append(ok[0])
+            elif cid in HUBS:
+                otras.append(P[HUBS[cid]])
+            else:   # sin página completa: rotar para no concentrar el PageRank en la primera
+                otras.append(cand[sum(map(ord, p["slug"])) % len(cand)])
     imp = [P[s] for s in IMPORTANTES if s != p["slug"] and P[s] not in misma + otras]
     lista = misma + otras + imp
-    lis = "".join(f'<li><a href="{url(x["slug"])}">{esc(x["label"])}</a></li>' for x in lista)
+    lis = "".join(f'<li><a href="{url(x["slug"])}">{esc(ancla(x))}</a></li>' for x in lista)
     return f'<section class="relacionadas" aria-labelledby="rel"><div class="envoltura"><h2 id="rel">Sigue la ruta</h2><ul>{lis}</ul></div></section>'
 
 
@@ -248,14 +282,52 @@ def faq_html(faq):
 
 
 def borrador(p):
-    misma = [x for x in P.values() if x["cat"] == p["cat"] and x["slug"] != p["slug"]][:6]
-    enlaces = "".join(f'<li><a href="{url(x["slug"])}">{esc(x["label"])}</a></li>' for x in misma)
+    misma = vecinos([x for x in P.values() if x["cat"] == p["cat"]], p, 6)
+    enlaces = "".join(f'<li><a href="{url(x["slug"])}">{esc(ancla(x))}</a></li>' for x in misma)
     h1 = p["title"].split(" | ")[0].split(":")[0]
     return dict(clase="p-borrador", heroe=f'''<section class="heroe"><div class="envoltura">
 <span class="obras">Página en preparación</span><h1 style="margin-top:14px">{esc(h1)}</h1>
 <p class="entradilla">{esc(p["desc"])}</p></div></section>''',
                 cuerpo=f'''<div class="envoltura contenido"><p>Estamos preparando esta guía con datos verificados. Mientras tanto, te pueden servir:</p>
 <ul>{enlaces}<li><a href="/">Mejor dashcam para coche 2027</a></li></ul></div>''', faq_list=[])
+
+
+PUBLICADO = "2026-12-26"   # fecha de primera publicación de las páginas completas
+LOGO = "/img/logo-mejor-dashcam.png"
+OG_IMG = "/img/og-mejor-dashcam.png"
+TIPO_PAGINA = {"sobre-nosotros": "AboutPage", "contacto": "ContactPage", "blog": "CollectionPage"}
+LEGALES = {"aviso-legal", "privacidad", "cookies", "sobre-nosotros", "contacto"}
+
+
+def texto_plano(h):
+    return html.unescape(re.sub(r"<[^>]+>", "", h)).strip()
+
+
+def grafo(p, heroe, cuerpo, ld_migas):
+    """Datos estructurados schema.org en un solo @graph, enlazados por @id."""
+    u = SITIO + url(p["slug"])
+    org = {"@type": "Organization", "@id": SITIO + "/#organizacion", "name": NOMBRE, "url": SITIO + "/",
+           "logo": {"@type": "ImageObject", "@id": SITIO + "/#logo", "url": SITIO + LOGO, "width": 512, "height": 512}}
+    web = {"@type": "WebSite", "@id": SITIO + "/#web", "url": SITIO + "/", "name": NOMBRE, "inLanguage": "es-ES",
+           "publisher": {"@id": SITIO + "/#organizacion"}}
+    autor = {"@type": "Person", "@id": SITIO + "/#autor", "name": AUTOR, "url": SITIO + "/sobre-nosotros/",
+             "worksFor": {"@id": SITIO + "/#organizacion"}}
+    migas = dict(ld_migas); migas.pop("@context", None); migas["@id"] = u + "#migas"
+    img = re.search(r'<img [^>]*src="(/img/[^"]+)"', heroe + cuerpo)
+    imagen = SITIO + (img.group(1) if img else OG_IMG)
+    pagina = {"@type": TIPO_PAGINA.get(p["slug"], "WebPage"), "@id": u + "#pagina", "url": u, "name": p["title"],
+              "description": p["desc"], "inLanguage": "es-ES", "isPartOf": {"@id": SITIO + "/#web"},
+              "breadcrumb": {"@id": u + "#migas"}, "primaryImageOfPage": {"@type": "ImageObject", "url": imagen}}
+    nodos = [org, web, autor, pagina, migas]
+    if p["estado"] == "ok" and p["slug"] not in LEGALES:
+        h1 = re.search(r"<h1[^>]*>(.*?)</h1>", heroe, re.S)
+        titular = texto_plano(h1.group(1)) if h1 else p["label"]
+        pagina["dateModified"] = HOY
+        nodos.append({"@type": "Article", "@id": u + "#articulo", "headline": titular[:110], "description": p["desc"],
+                      "image": [imagen], "author": {"@id": SITIO + "/#autor"}, "publisher": {"@id": SITIO + "/#organizacion"},
+                      "datePublished": PUBLICADO, "dateModified": HOY, "inLanguage": "es-ES",
+                      "mainEntityOfPage": {"@id": u + "#pagina"}, "isPartOf": {"@id": u + "#pagina"}})
+    return {"@context": "https://schema.org", "@graph": nodos}, imagen
 
 
 def pagina(p):
@@ -267,9 +339,7 @@ def pagina(p):
     noindex = p["estado"] != "ok" or not INDEXAR
     nav, ld_migas = migas(p)
     faqh, ld_faq = faq_html(c.get("faq_list", []))
-    lds = [ld_migas] + ([ld_faq] if ld_faq else [])
-    if c.get("ld"):
-        lds.append(json.loads(c["ld"]))
+    lds = []
     clase = c.get("clase", "").strip() or "p-normal"
     cuerpo = c.get("cuerpo", "").replace("{AMAZON:", "\x00").split("\x00")
     # {AMAZON:consulta|texto}
@@ -280,6 +350,10 @@ def pagina(p):
         out += amazon(q, t or "Ver en Amazon") + resto
     cuerpo = out.replace("{AUTOR}", AUTOR).replace("{HOY}", HOY).replace("{EMAIL}", EMAIL).replace("{DIRECCION}", DIRECCION).replace("{NOMBRE}", NOMBRE).replace("{SITIO}", SITIO)
     heroe = c.get("heroe", "").replace("{AUTOR}", AUTOR).replace("{HOY}", HOY)
+    g, imagen = grafo(p, heroe, cuerpo, ld_migas)
+    lds = [g] + ([ld_faq] if ld_faq else [])
+    if c.get("ld"):
+        lds.append(json.loads(c["ld"]))
     robots = '<meta name="robots" content="noindex,follow">' if noindex else '<meta name="robots" content="index,follow,max-image-preview:large">'
     ld_txt = "\n".join(f'<script type="application/ld+json">{json.dumps(x, ensure_ascii=False)}</script>' for x in lds)
     return f'''<!doctype html>
@@ -294,6 +368,7 @@ def pagina(p):
 <meta property="og:type" content="website"><meta property="og:locale" content="es_ES">
 <meta property="og:title" content="{esc(p["title"])}"><meta property="og:description" content="{esc(p["desc"])}">
 <meta property="og:url" content="{SITIO}{url(p["slug"])}"><meta property="og:site_name" content="{NOMBRE}">
+<meta property="og:image" content="{imagen}"><meta name="twitter:card" content="summary_large_image">
 <link rel="stylesheet" href="/css/site.css">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 {ld_txt}
@@ -327,6 +402,16 @@ def main():
         "".join(f"<url><loc>{SITIO}{url(p['slug'])}</loc><lastmod>{HOY}</lastmod></url>\n" for p in ok) + "</urlset>\n", encoding="utf-8")
     mapa = f"Sitemap: {SITIO}/sitemap.xml\n" if INDEXAR else ""
     (RAIZ / "robots.txt").write_text(f"User-agent: *\nAllow: /\nDisallow: /herramientas/\nDisallow: /contenido/\n{mapa}", encoding="utf-8")
+    # Página 404 (Cloudflare Pages sirve /404.html con estado 404)
+    p404 = dict(slug="404", cat="legal", label="Página no encontrada", title=f"Página no encontrada | {NOMBRE}",
+                desc="Esta dirección no existe en Mejor Dashcam.", estado="legal")
+    t = pagina(p404)
+    t = re.sub(r'<link rel="canonical"[^>]*>\n?', "", t)
+    t = re.sub(r'<meta property="og:url"[^>]*>', "", t)
+    t = re.sub(r'<script type="application/ld\+json">.*?</script>\n?', "", t, flags=re.S)
+    t = re.sub(r'<nav class="migas.*?</nav>', "", t, flags=re.S)
+    t = re.sub(r'<section class="relacionadas".*?</section>', "", t, flags=re.S)
+    (RAIZ / "404.html").write_text(t, encoding="utf-8")
     print(f"{len(P)} páginas generadas, {len(ok) if INDEXAR else 0} indexables" + ("" if INDEXAR else " (INDEXAR = False: todo en noindex)"))
 
 
