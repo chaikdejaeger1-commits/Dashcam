@@ -57,8 +57,6 @@ main>.heroe+.envoltura{padding-top:20px}
 .envoltura.contenido{max-width:var(--ancho)}
 .envoltura.contenido>*{max-width:760px}
 .contenido li{margin-bottom:.4em}
-.resumen{border:3px solid var(--azul);border-radius:var(--r);padding:18px 22px;margin:24px 0;background:#fff}
-.resumen h2{margin-top:0;font-size:22px}
 .tabla{overflow-x:auto;margin:20px 0 26px;border:2px solid var(--azul);border-radius:10px}
 table{border-collapse:collapse;width:100%;min-width:640px;font-size:15px}
 th,td{padding:11px 13px;text-align:left;border-bottom:1px solid var(--linea);vertical-align:top}
@@ -203,3 +201,18 @@ tbody tr:last-child td{border-bottom:0}
 .foto-lateral img{width:100%;height:100%;object-fit:cover}
 .p-quees .dos-col{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:26px;align-items:start}.p-quees .dos-col .foto-lateral{height:380px}
 @media (max-width:760px){.p-quees .dos-col{grid-template-columns:1fr}}
+
+/* Resumen = pantalla de dashcam */
+.resumen{position:relative;background:#0f1424;color:#e9edf7;border:10px solid #1c2340;border-radius:18px;padding:46px 24px 40px;margin:28px 0;box-shadow:0 0 0 3px #3a4466,6px 8px 0 #ffd100;background-image:repeating-linear-gradient(0deg,rgba(255,255,255,.025) 0 1px,transparent 1px 3px)}
+.resumen::before{content:"● REC";position:absolute;top:14px;left:20px;font:700 13px/1 ui-monospace,Menlo,Consolas,monospace;color:#ff4d5e;letter-spacing:.08em;animation:parpadeo 1.2s steps(2,start) infinite}
+.resumen::after{content:attr(data-hud);position:absolute;top:14px;right:20px;font:600 12px/1 ui-monospace,Menlo,Consolas,monospace;color:#9aa6c4;letter-spacing:.05em}
+.resumen h2{margin:0 0 12px;font:700 20px/1.2 ui-monospace,Menlo,Consolas,monospace;color:#ffd100}
+.resumen h2::before{content:"> "}
+.resumen h2::after{content:"_";animation:parpadeo 1s steps(2,start) infinite}
+.resumen ul{margin:0;padding-left:20px}
+.resumen li{margin:8px 0}
+.resumen li::marker{color:#ffd100}
+.resumen strong{color:#fff}
+.resumen a{color:#ffd100}
+.resumen .pie-pantalla{position:absolute;bottom:12px;left:20px;right:20px;display:flex;justify-content:space-between;font:600 12px/1 ui-monospace,Menlo,Consolas,monospace;color:#7fd17f}
+@media (max-width:520px){.resumen{border-width:7px;padding:44px 16px 38px}.resumen::after{font-size:10px;right:14px}.resumen::before{left:14px}.resumen .pie-pantalla span:last-child{display:none}}
