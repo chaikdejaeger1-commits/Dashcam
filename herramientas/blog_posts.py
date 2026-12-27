@@ -15,4 +15,8 @@ POSTS = [
     # dict(slug="ejemplo-de-articulo", label="Texto corto para enlaces", title="Title SEO (máx. ~60 caracteres)",
     #      desc="Meta description (máx. ~155 caracteres).", fecha="2027-01-02",  # actualizado="2027-02-10",
     #      keyword="palabra clave principal", volumen=0),
+    dict(slug="dashcam-itv", label="Dashcam e ITV",
+         title="Dashcam e ITV 2027: ¿te pueden suspender por llevarla?",
+         desc="Qué revisa la ITV en el parabrisas, dónde colocar la dashcam y el cable para pasar sin problemas y qué pasa si te la anotan como defecto.",
+         fecha="2026-12-27", keyword="dashcam ITV", volumen=0),
 ]
