@@ -390,6 +390,8 @@ PUBLICADO = "2026-12-26"   # fecha de primera publicación de las páginas compl
 LOGO = "/img/logo-mejor-dashcam.png"
 OG_IMG = "/img/og-mejor-dashcam.png"
 TIPO_PAGINA = {"sobre-nosotros": "AboutPage", "contacto": "ContactPage", "blog": "CollectionPage"}
+# Páginas institucionales que sí se indexan (señales de confianza: autor y contacto)
+INDEXABLES_LEGALES = {"sobre-nosotros", "contacto"}
 LEGALES = {"aviso-legal", "privacidad", "cookies", "sobre-nosotros", "contacto"}
 
 
@@ -470,7 +472,7 @@ def pagina(p):
         raise SystemExit(f"Falta contenido/{p['slug']}")
     if not c:
         c = borrador(p)
-    noindex = p["estado"] != "ok" or not INDEXAR
+    noindex = (p["estado"] != "ok" and p["slug"] not in INDEXABLES_LEGALES) or not INDEXAR
     nav, ld_migas = migas(p)
     faqh, ld_faq = faq_html(c.get("faq_list", []))
     lds = []
@@ -541,7 +543,7 @@ def main():
         destino = RAIZ / (p["slug"] or "") / "index.html" if p["slug"] else RAIZ / "index.html"
         destino.parent.mkdir(parents=True, exist_ok=True)
         destino.write_text(pagina(p), encoding="utf-8")
-    ok = [p for p in P.values() if p["estado"] == "ok"]
+    ok = [p for p in P.values() if p["estado"] == "ok" or p["slug"] in INDEXABLES_LEGALES]
     (RAIZ / "sitemap.xml").write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +
         "".join(f"<url><loc>{SITIO}{url(p['slug'])}</loc><lastmod>{ACT_POST.get(p['slug'], FECHA_POST.get(p['slug'], HOY))}</lastmod></url>\n" for p in ok) + "</urlset>\n", encoding="utf-8")
     mapa = f"Sitemap: {SITIO}/sitemap.xml\n" if INDEXAR else ""
