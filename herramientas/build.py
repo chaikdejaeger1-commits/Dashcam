@@ -10,7 +10,7 @@ sys.path.insert(0, str(pathlib.Path(__file__).parent))
 RAIZ = pathlib.Path(__file__).resolve().parent.parent
 SITIO = "https://mejor-dashcam.es"
 NOMBRE = "Mejor Dashcam"
-AMAZON_TAG = "mejordashcam-21"                 # ID provisional de Amazon Afiliados
+AMAZON_TAG = ""                                # ID de Amazon Afiliados (vacío hasta el alta: enlaces sin tag)
 AUTOR = "Tanguy De Jaeger"
 EMAIL = os.environ.get("CONTACTO_EMAIL", "contacto@mejor-dashcam.es")   # e-mail de contacto: se lee de la variable CONTACTO_EMAIL
 DIRECCION = "Bélgica"
@@ -229,9 +229,9 @@ ASIN = {
 def amazon(q, texto="Ver en Amazon"):
     from urllib.parse import quote_plus
     if q in ASIN:
-        url = f"https://www.amazon.es/dp/{ASIN[q]}/?tag={AMAZON_TAG}"
+        url = f"https://www.amazon.es/dp/{ASIN[q]}/" + (f"?tag={AMAZON_TAG}" if AMAZON_TAG else "")
     else:
-        url = f"https://www.amazon.es/s?k={quote_plus(q)}&amp;tag={AMAZON_TAG}"
+        url = f"https://www.amazon.es/s?k={quote_plus(q)}" + (f"&amp;tag={AMAZON_TAG}" if AMAZON_TAG else "")
     return (f'<a class="boton" href="{url}" '
             f'rel="sponsored nofollow noopener" target="_blank">{texto}</a>')
 
