@@ -4,14 +4,32 @@ p-texto
 <section class="heroe"><div class="envoltura">
 <span class="cartel">Legal</span>
 <h1>Política de cookies</h1>
-<p class="entradilla">Por qué esta web no te muestra un aviso de cookies.</p>
+<!--SIN_GA4--><p class="entradilla">Por qué esta web no te muestra un aviso de cookies.</p><!--/SIN_GA4-->
+<!--CON_GA4--><p class="entradilla">Qué cookies usa esta web, para qué y cómo aceptarlas, rechazarlas o cambiar de opinión.</p><!--/CON_GA4-->
 </div></section>
 @@cuerpo
 <div class="envoltura contenido">
 <p class="actualizado">Última actualización: {HOY}</p>
 
+<!--SIN_GA4-->
 <h2>No usamos cookies propias</h2>
 <p>{NOMBRE} no instala cookies de analítica, de publicidad ni de redes sociales, y no guarda nada en tu navegador. Por eso no hay banner de consentimiento: no hay nada que aceptar.</p>
+<!--/SIN_GA4-->
+<!--CON_GA4-->
+<h2>Cookies de analítica: solo si aceptas</h2>
+<p>Usamos Google Analytics 4, de Google Ireland Limited, para contar cuántas personas visitan la web, qué páginas leen y desde dónde llegan. Con esos datos agregados decidimos qué guías mejorar. No las usamos para publicidad ni para crear perfiles.</p>
+<p>Estas cookies <strong>no se instalan hasta que pulsas «Aceptar»</strong> en el aviso que aparece en tu primera visita. Si pulsas «Rechazar», Google Analytics no se carga y puedes leer la web igual.</p>
+<div class="tabla"><table>
+<thead><tr><th>Cookie</th><th>De quién</th><th>Para qué</th><th>Duración</th></tr></thead>
+<tbody>
+<tr><td>_ga</td><td>Google Analytics</td><td>Distinguir visitantes de forma anónima</td><td>2 años</td></tr>
+<tr><td>_ga_&lt;ID&gt;</td><td>Google Analytics</td><td>Mantener el estado de la sesión</td><td>2 años</td></tr>
+</tbody></table></div>
+
+<h2 id="ajustes">Cambiar tu elección</h2>
+<p>Puedes cambiar de opinión cuando quieras con el enlace «Configurar cookies» del pie de cada página: vuelve a aparecer el aviso. Si retiras el consentimiento, borramos las cookies de Google Analytics de tu navegador. Tu elección se guarda en tu navegador (almacenamiento técnico, sin datos personales) durante 12 meses; después te lo volvemos a preguntar.</p>
+<p><a href="#ajustes" data-ajustes-cookies>Configurar cookies ahora</a></p>
+<!--/CON_GA4-->
 
 <h2>Cookies técnicas de seguridad</h2>
 <p>Nuestro proveedor de alojamiento, Cloudflare, puede colocar una cookie técnica cuando su protección contra robots está activada, para distinguir a las personas de los programas automáticos y frenar ataques. Es estrictamente necesaria para que la web funcione de forma segura, no sirve para seguirte y está exenta de consentimiento.</p>

@@ -15,6 +15,8 @@ AUTOR = "Tanguy De Jaeger"
 EMAIL = os.environ.get("CONTACTO_EMAIL", "contacto@mejor-dashcam.es")   # e-mail de contacto: se lee de la variable CONTACTO_EMAIL
 DIRECCION = "Bélgica"
 HOY = datetime.date.today().isoformat()
+# Google Analytics 4 (G-XXXXXXXXXX). Vacío = sin GA4 y sin banner de cookies. Ver herramientas/cookies_ga4.py
+GA4_ID = os.environ.get("GA4_ID", "").strip()
 INDEXAR = True                          # False = todo el sitio en noindex (antes del lanzamiento). Pon True para abrirlo a Google.
 
 CATEGORIAS = [
@@ -141,6 +143,7 @@ PAGINAS = [
     ("contacto", "legal", "Contacto", "Contacto | Mejor Dashcam", "Cómo contactar con Mejor Dashcam.", "legal"),
 ]
 
+import cookies_ga4  # noqa: E402  banner de consentimiento y GA4
 from blog_posts import POSTS  # noqa: E402  artículos del blog (categoría «articulo», URL /blog/<slug>/)
 PAGINAS += [(f"blog/{x['slug']}", "articulo", x["label"], x["title"], x["desc"], "ok") for x in POSTS]
 FECHA_POST = {f"blog/{x['slug']}": x["fecha"] for x in POSTS}
@@ -265,6 +268,7 @@ def pie():
         lis = "".join(f'<li><a href="{url(h["slug"])}">{esc(h["label"])}</a></li>' for h in hijos)
         cols.append(f'<div><h2>{nombre}</h2><ul>{lis}</ul></div>')
     leg = " · ".join(f'<a href="{url(s)}">{P[s]["label"]}</a>' for s in ["sobre-nosotros", "aviso-legal", "privacidad", "cookies", "contacto"])
+    leg += cookies_ga4.enlace_pie(GA4_ID)
     return f'''<footer class="pie"><div class="envoltura"><div class="pie-dashi"><img src="/img/dashi.svg" alt="" width="90" height="67" loading="lazy"><p>Dashi vigila la carretera por ti. Tú solo elige bien la cámara: <a href="/simulador-dashcam/">haz el test en 30 segundos</a>.</p></div><div class="pie-rejilla">{"".join(cols)}</div>
 <div class="pie-legal"><p style="margin:0;max-width:640px">En calidad de Afiliado de Amazon, obtengo ingresos por las compras adscritas que cumplen los requisitos aplicables. Los precios y la disponibilidad pueden cambiar.</p>
 <p style="margin:0">{leg} · <a href="/blog/">Guías y blog</a></p></div></div></footer>'''
@@ -483,6 +487,7 @@ def pagina(p):
     if p["slug"] in FECHA_POST:
         comprobar_articulo(p["slug"], c.get("cuerpo", ""))
         c["cuerpo"] = c["cuerpo"].replace("{FECHAS}", fechas_html(p["slug"]))
+    c["cuerpo"] = cookies_ga4.politica(c.get("cuerpo", ""), GA4_ID)
     cuerpo = con_amazon(c.get("cuerpo", "")).replace("{AUTOR}", AUTOR).replace("{HOY}", HOY).replace("{EMAIL}", EMAIL).replace("{DIRECCION}", DIRECCION).replace("{NOMBRE}", NOMBRE).replace("{SITIO}", SITIO).replace("{ARTICULOS}", articulos_html())
     heroe = con_amazon(c.get("heroe", "")).replace("{AUTOR}", AUTOR).replace("{HOY}", HOY)
     g, imagen = grafo(p, heroe, cuerpo, ld_migas)
@@ -526,6 +531,7 @@ def pagina(p):
 {relacionadas(p)}
 {pie()}
 {barra_movil(p)}
+{cookies_ga4.banner(GA4_ID)}
 </body>
 </html>'''
 
