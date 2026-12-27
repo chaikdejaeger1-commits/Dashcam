@@ -1,0 +1,10 @@
+// Configuración del despliegue en Cloudflare (Worker «dashcam» con archivos estáticos).
+{
+  "name": "dashcam",
+  "compatibility_date": "2026-12-01",
+  "assets": {
+    "directory": ".",
+    "not_found_handling": "404-page",
+    "html_handling": "auto-trailing-slash"
+  }
+}
