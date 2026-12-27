@@ -2,6 +2,10 @@
 {
   "name": "dashcam",
   "compatibility_date": "2026-12-01",
+  "routes": [
+    { "pattern": "mejor-dashcam.es", "custom_domain": true },
+    { "pattern": "www.mejor-dashcam.es", "custom_domain": true }
+  ],
   "assets": {
     "directory": ".",
     "not_found_handling": "404-page",
