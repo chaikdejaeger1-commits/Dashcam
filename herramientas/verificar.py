@@ -156,7 +156,7 @@ def amazon():
         print(f"- {q} ({len(busquedas[q])} páginas)")
     print("\n## Precios orientativos del simulador")
     sim = (RAIZ / "contenido" / "simulador-dashcam.html").read_text(encoding="utf-8")
-    tramos = {"bajo": "menos de 100 €", "medio": "de 100 a 200 €", "alto": "más de 200 €"}
+    tramos = {"bajo": "hasta unos 130 €", "medio": "de 130 a 200 €", "alto": "más de 200 €"}
     print("Tramos del test: " + ", ".join(f"{k} = {v}" for k, v in tramos.items()))
     for bloque in re.findall(r'<div class="sim-res" id="r-([a-z0-9]+)">(.*?)</div>', sim, re.S):
         rid, txt = bloque

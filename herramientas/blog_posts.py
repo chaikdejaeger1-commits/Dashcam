@@ -18,5 +18,5 @@ POSTS = [
     dict(slug="dashcam-itv", label="Dashcam e ITV",
          title="Dashcam e ITV 2027: ¿te pueden suspender por llevarla?",
          desc="Qué revisa la ITV en el parabrisas, dónde colocar la dashcam y el cable para pasar sin problemas y qué pasa si te la anotan como defecto.",
-         fecha="2026-12-27", keyword="dashcam ITV", volumen=0),
+         fecha="2026-12-27", actualizado="2026-12-27", keyword="dashcam ITV", volumen=0),
 ]

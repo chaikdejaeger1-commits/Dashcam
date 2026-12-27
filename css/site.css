@@ -615,7 +615,7 @@ input:checked+label .sim-icono{border-color:#fff;background-color:#1d4f9e}
 .sim-espera{display:flex}
 .sim:has(input[name=v]:checked):has(input[name=u]:checked):has(input[name=p]:checked) .sim-espera{display:none}
 .sim:has(#v-coche:checked):has(#u-ciudad:checked):has(#p-bajo:checked) #r-a410{display:block}
-.sim:has(#v-coche:checked):has(#u-ciudad:checked):has(#p-medio:checked) #r-a410set{display:block}
+.sim:has(#v-coche:checked):has(#u-ciudad:checked):has(#p-medio:checked) #r-a810{display:block}
 .sim:has(#v-coche:checked):has(#u-ciudad:checked):has(#p-alto:checked) #r-a2292{display:block}
 .sim:has(#v-coche:checked):has(#u-carretera:checked):has(#p-bajo:checked) #r-a410{display:block}
 .sim:has(#v-coche:checked):has(#u-carretera:checked):has(#p-medio:checked) #r-a810{display:block}
@@ -632,24 +632,24 @@ input:checked+label .sim-icono{border-color:#fff;background-color:#1d4f9e}
 .sim:has(#v-moto:checked):has(#u-aparcado:checked):has(#p-bajo:checked) #r-vsysto{display:block}
 .sim:has(#v-moto:checked):has(#u-aparcado:checked):has(#p-medio:checked) #r-vsysto{display:block}
 .sim:has(#v-moto:checked):has(#u-aparcado:checked):has(#p-alto:checked) #r-k7{display:block}
-.sim:has(#v-furgo:checked):has(#u-ciudad:checked):has(#p-bajo:checked) #r-a410{display:block}
+.sim:has(#v-furgo:checked):has(#u-ciudad:checked):has(#p-bajo:checked) #r-a410f{display:block}
 .sim:has(#v-furgo:checked):has(#u-ciudad:checked):has(#p-medio:checked) #r-a810f{display:block}
 .sim:has(#v-furgo:checked):has(#u-ciudad:checked):has(#p-alto:checked) #r-prow{display:block}
-.sim:has(#v-furgo:checked):has(#u-carretera:checked):has(#p-bajo:checked) #r-a410{display:block}
+.sim:has(#v-furgo:checked):has(#u-carretera:checked):has(#p-bajo:checked) #r-a410f{display:block}
 .sim:has(#v-furgo:checked):has(#u-carretera:checked):has(#p-medio:checked) #r-a810f{display:block}
 .sim:has(#v-furgo:checked):has(#u-carretera:checked):has(#p-alto:checked) #r-prow{display:block}
-.sim:has(#v-furgo:checked):has(#u-aparcado:checked):has(#p-bajo:checked) #r-a410{display:block}
-.sim:has(#v-furgo:checked):has(#u-aparcado:checked):has(#p-medio:checked) #r-a810f{display:block}
+.sim:has(#v-furgo:checked):has(#u-aparcado:checked):has(#p-bajo:checked) #r-a410f{display:block}
+.sim:has(#v-furgo:checked):has(#u-aparcado:checked):has(#p-medio:checked) #r-mini2parkf{display:block}
 .sim:has(#v-furgo:checked):has(#u-aparcado:checked):has(#p-alto:checked) #r-prow{display:block}
 .sim:has(#v-vtc:checked):has(#u-ciudad:checked):has(#p-bajo:checked) #r-a410{display:block}
-.sim:has(#v-vtc:checked):has(#u-ciudad:checked):has(#p-medio:checked) #r-a410set{display:block}
-.sim:has(#v-vtc:checked):has(#u-ciudad:checked):has(#p-alto:checked) #r-n4{display:block}
+.sim:has(#v-vtc:checked):has(#u-ciudad:checked):has(#p-medio:checked) #r-a810{display:block}
+.sim:has(#v-vtc:checked):has(#u-ciudad:checked):has(#p-alto:checked) #r-a2293{display:block}
 .sim:has(#v-vtc:checked):has(#u-carretera:checked):has(#p-bajo:checked) #r-a410{display:block}
-.sim:has(#v-vtc:checked):has(#u-carretera:checked):has(#p-medio:checked) #r-a410set{display:block}
-.sim:has(#v-vtc:checked):has(#u-carretera:checked):has(#p-alto:checked) #r-n4{display:block}
-.sim:has(#v-vtc:checked):has(#u-aparcado:checked):has(#p-bajo:checked) #r-a410{display:block}
-.sim:has(#v-vtc:checked):has(#u-aparcado:checked):has(#p-medio:checked) #r-a410set{display:block}
-.sim:has(#v-vtc:checked):has(#u-aparcado:checked):has(#p-alto:checked) #r-n4{display:block}
+.sim:has(#v-vtc:checked):has(#u-carretera:checked):has(#p-medio:checked) #r-a810{display:block}
+.sim:has(#v-vtc:checked):has(#u-carretera:checked):has(#p-alto:checked) #r-a2293{display:block}
+.sim:has(#v-vtc:checked):has(#u-aparcado:checked):has(#p-bajo:checked) #r-a410park{display:block}
+.sim:has(#v-vtc:checked):has(#u-aparcado:checked):has(#p-medio:checked) #r-mini2park{display:block}
+.sim:has(#v-vtc:checked):has(#u-aparcado:checked):has(#p-alto:checked) #r-a2293{display:block}
 }
 @media (max-width:620px){.sim-placa b{font-size:20px;padding:6px 12px}}
 .sim-vehiculo .sim-opciones{grid-template-columns:repeat(auto-fit,minmax(140px,1fr))}

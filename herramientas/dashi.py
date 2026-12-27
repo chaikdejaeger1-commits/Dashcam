@@ -1,7 +1,7 @@
 # Consejo de Dashi, la mascota: una frase por página, solo sobre el tema de esa página.
 DASHI = {
     "": "Antes de mirar el precio, decide si necesitas cámara trasera: añadirla después suele salir más caro que comprar el kit de dos canales desde el principio.",
-    "dashcam-barata": "En una dashcam barata, lo que no se negocia es el supercondensador: una batería de litio en el parabrisas de agosto es lo primero que se estropea.",
+    "dashcam-barata": "En una dashcam barata, lo que no se negocia es la resolución real de 2K y el GPS; si aparcas al sol en verano, busca además supercondensador.",
     "dashcam-sin-cables": "Si la quieres sin cables por estética, mira primero el cable al fusible: queda escondido igual y graba siempre, cosa que una batería no hace.",
     "dashcam-delantera-y-trasera": "Mide la distancia hasta la luneta antes de comprar: en un SUV o un monovolumen el cable trasero de serie a veces se queda corto.",
     "dashcam-360": "Una lente giratoria mira hacia un lado cada vez; si quieres los cuatro lados a la vez, lo tuyo es una multicámara, no una giratoria.",
@@ -15,7 +15,7 @@ DASHI = {
     "instalar-dashcam": "Ponla detrás del retrovisor y pasa el cable por el techo y el burlete, nunca por delante del airbag del pilar.",
     "dashcam-y-seguro-coche": "Pregunta a tu aseguradora cómo quiere recibir el vídeo antes de necesitarlo: algunas lo piden por correo y otras en su app.",
     "dashcam-accidente": "Después de un golpe, saca la tarjeta o copia el clip ese mismo día: el bucle no espera a que llames al seguro.",
-    "dashcam-modo-parking": "Ajusta el corte de tensión del kit a 12 V o más si haces pocos kilómetros: así el coche arranca siempre.",
+    "dashcam-modo-parking": "Sube el corte de tensión del kit a 12,2 V o más si haces pocos kilómetros: así el coche arranca siempre.",
     "tarjeta-sd-dashcam": "Formatea la tarjeta desde la propia dashcam una vez al mes: alarga su vida y evita clips corruptos.",
     "camara-trasera-coche": "Apunta el modelo exacto de tu dashcam antes de comprar la trasera: entre versiones de la misma marca el conector puede cambiar.",
     "dashcam-4g": "Antes de comprar el kit 4G, mira la cobertura del operador donde aparcas: sin señal, la vigilancia remota no llega al móvil.",
@@ -26,7 +26,7 @@ DASHI = {
     "dashcam-camion": "Antes de enchufar nada, lee la etiqueta del cargador: si no pone 24 V, en un camión no sirve.",
     "dashcam-vandalismo": "Aparca con la cámara mirando a la zona de paso, no a la pared: lo que no está en el encuadre no se graba.",
     "dashcam-autocaravana": "Haz una prueba en casa: deja la autocaravana una noche en modo parking y mira a qué hora se apagó la cámara.",
-    "dashcam-grabar-audio": "Si llevas a alguien que no conoces, di la orden de voz para apagar el micrófono antes de arrancar: así no tienes que acordarte luego.",
+    "dashcam-grabar-audio": "Si llevas a alguien que no conoces, apaga el micrófono con el botón o desde la app antes de arrancar: así no tienes que acordarte luego.",
     "app-dashcam": "Si la app no conecta, mira primero si el móvil ha vuelto a los datos: es la causa de casi todos los cortes.",
     "dashcam-viajes": "Apunta en el móvil el último área de servicio antes de la frontera portuguesa: es el sitio para desenchufar la cámara.",
     "coches/jaecoo-omoda": "En el Omoda 5, si ves «interfaz para DVR» en la ficha, es solo el enchufe: la cámara la pones tú.",
