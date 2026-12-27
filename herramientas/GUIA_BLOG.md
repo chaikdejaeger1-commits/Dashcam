@@ -34,7 +34,7 @@ Structure obligatoire du corps, dans cet ordre (le build s'arrête avec une erre
 4. Les sections `<h2>`, puis l'encadré `autor` et la liste `fuentes`.
 
 Contenu « chunkable » (obligatoire) : chaque section doit pouvoir être lue seule et reprise telle quelle par Google ou une IA. Concrètement :
-- un `<h2>` par sous-question, formulé comme la question que se pose le lecteur quand c'est naturel ;
+- un `<h2>` par sous-question, formulé comme la question que se pose le lecteur quand c'est naturel. La plupart des `<h2>` reprennent le sujet de l'article (mot-clé principal ou une variante proche), jamais le mot-clé principal d'une autre page ; pas d'intertitre vague du type « Lo esencial », « Las tres, analizadas » ou « Según tu caso » sans le sujet ;
 - la réponse dans la première phrase de la section, le détail ensuite ;
 - paragraphes de 2 à 4 phrases maximum ;
 - au moins un tableau (`<div class="envoltura"><div class="tabla"><table>…`) **et** au moins une liste à puces ou numérotée en dehors du résumé ; les étapes toujours en liste numérotée (`<ol>`) ;
