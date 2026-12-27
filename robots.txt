@@ -2,3 +2,4 @@ User-agent: *
 Allow: /
 Disallow: /herramientas/
 Disallow: /contenido/
+Sitemap: https://mejor-dashcam.es/sitemap.xml

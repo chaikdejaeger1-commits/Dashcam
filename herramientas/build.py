@@ -12,10 +12,10 @@ SITIO = "https://mejor-dashcam.es"
 NOMBRE = "Mejor Dashcam"
 AMAZON_TAG = "mejordashcam-21"                 # ID provisional de Amazon Afiliados
 AUTOR = "Tanguy De Jaeger"
-EMAIL = os.environ.get("CONTACTO_EMAIL", "[tu-email]")   # e-mail de contacto: se lee de la variable CONTACTO_EMAIL
+EMAIL = os.environ.get("CONTACTO_EMAIL", "contacto@mejor-dashcam.es")   # e-mail de contacto: se lee de la variable CONTACTO_EMAIL
 DIRECCION = "Bélgica"
 HOY = datetime.date.today().isoformat()
-INDEXAR = False                          # False = todo el sitio en noindex (antes del lanzamiento). Pon True para abrirlo a Google.
+INDEXAR = True                          # False = todo el sitio en noindex (antes del lanzamiento). Pon True para abrirlo a Google.
 
 CATEGORIAS = [
     ("comparativas", "Comparativas"),
