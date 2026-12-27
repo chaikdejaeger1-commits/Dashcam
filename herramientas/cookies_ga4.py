@@ -5,6 +5,7 @@
 - El banner no es modal: no tapa el contenido ni bloquea enlaces o botones, y está oculto
   en el HTML (atributo hidden). Lo muestra el script, así que robots e IA que leen el HTML
   ven la página entera y pueden seguir todos los enlaces.
+- Evento «clic_amazon» (asin, producto, ubicacion, pagina) en cada clic hacia Amazon.
 - Evento «clic_test» (con «ubicacion» y «pagina») en cada clic hacia el simulador, solo con consentimiento.
 - La elección se guarda 12 meses en localStorage (almacenamiento técnico, exento) y se puede
   cambiar con el enlace «Configurar cookies» del pie.
@@ -18,6 +19,10 @@ PLANTILLA = """<div class="aviso-cookies" id="aviso-cookies" role="region" aria-
 <script>
 (function(){var ID="__ID__",K="md_cookies",DIAS=365,b=document.getElementById("aviso-cookies");if(!b)return;
 function cargar(){if(window.gtag)return;window.dataLayer=window.dataLayer||[];window.gtag=function(){dataLayer.push(arguments)};gtag("js",new Date());gtag("config",ID);var s=document.createElement("script");s.async=true;s.src="https://www.googletagmanager.com/gtag/js?id="+ID;document.head.appendChild(s);
+document.addEventListener("click",function(e){var z=e.target.closest&&e.target.closest('a[href*="amazon.es/"]');if(!z)return;
+var m=z.href.match(/\\/dp\\/([A-Z0-9]{10})/),f=z.closest("article.ficha,.ficha"),t=f&&f.querySelector("h3");
+var w=z.closest(".cta-heroe,.heroe")?"cabecera":z.closest("table")?"tabla":f?"ficha":z.closest(".resultado,[id^='r-']")?"simulador":"texto";
+gtag("event","clic_amazon",{asin:m?m[1]:"busqueda",producto:(t?t.textContent:z.textContent).trim().slice(0,80),ubicacion:w,pagina:location.pathname})});
 document.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest('a[href^="/simulador-dashcam/"]');if(!a||location.pathname.indexOf("/simulador-dashcam/")===0)return;
 var u=a.classList.contains("barra-test")?"barra_movil":a.classList.contains("banda-test")?"banda":a.classList.contains("menu-test")?"menu":a.closest(".heroe")?"cabecera":a.closest("footer")?"pie":"texto";
 gtag("event","clic_test",{ubicacion:u,pagina:location.pathname})})}
