@@ -16,7 +16,7 @@ EMAIL = os.environ.get("CONTACTO_EMAIL", "contacto@mejor-dashcam.es")   # e-mail
 DIRECCION = "Bélgica"
 HOY = datetime.date.today().isoformat()
 # Google Analytics 4 (G-XXXXXXXXXX). Vacío = sin GA4 y sin banner de cookies. Ver herramientas/cookies_ga4.py
-GA4_ID = os.environ.get("GA4_ID", "").strip()
+GA4_ID = os.environ.get("GA4_ID", "G-LYV6HEH5N3").strip()
 INDEXAR = True                          # False = todo el sitio en noindex (antes del lanzamiento). Pon True para abrirlo a Google.
 
 CATEGORIAS = [
