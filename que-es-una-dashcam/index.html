@@ -132,7 +132,10 @@
 </div>
 <script>
 (function(){var ID="G-LYV6HEH5N3",K="md_cookies",DIAS=365,b=document.getElementById("aviso-cookies");if(!b)return;
-function cargar(){if(window.gtag)return;window.dataLayer=window.dataLayer||[];window.gtag=function(){dataLayer.push(arguments)};gtag("js",new Date());gtag("config",ID);var s=document.createElement("script");s.async=true;s.src="https://www.googletagmanager.com/gtag/js?id="+ID;document.head.appendChild(s)}
+function cargar(){if(window.gtag)return;window.dataLayer=window.dataLayer||[];window.gtag=function(){dataLayer.push(arguments)};gtag("js",new Date());gtag("config",ID);var s=document.createElement("script");s.async=true;s.src="https://www.googletagmanager.com/gtag/js?id="+ID;document.head.appendChild(s);
+document.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest('a[href^="/simulador-dashcam/"]');if(!a||location.pathname.indexOf("/simulador-dashcam/")===0)return;
+var u=a.classList.contains("barra-test")?"barra_movil":a.classList.contains("banda-test")?"banda":a.classList.contains("menu-test")?"menu":a.closest(".heroe")?"cabecera":a.closest("footer")?"pie":"texto";
+gtag("event","clic_test",{ubicacion:u,pagina:location.pathname})})}
 function borrar(){document.cookie.split(";").forEach(function(c){var n=c.split("=")[0].trim();if(n.indexOf("_ga")===0){["",location.hostname,"."+location.hostname.replace(/^www\./,"")].forEach(function(d){document.cookie=n+"=; Max-Age=0; path=/"+(d?"; domain="+d:"")})}})}
 var v=null;try{v=JSON.parse(localStorage.getItem(K))}catch(e){}
 if(v&&v.t&&(Date.now()-v.t)<DIAS*864e5){if(v.c==="si")cargar()}else{b.hidden=false}
