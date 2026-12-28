@@ -27,6 +27,8 @@ Fichiers à créer ou modifier :
 - `herramientas/blog_posts.py` : ajoute une entrée à la fin de `POSTS` : `slug`, `label` (ancre courte), `title` (≤ 60 caractères, aligné sur l'intention, avec 2027 si pertinent), `desc` (≤ 155 caractères), `fecha` (AAAA-MM-JJ du jour de publication, ne change plus jamais ensuite), `keyword`, `volumen`.
 - `contenido/blog__<slug>.html` : **pars toujours de `herramientas/plantilla_articulo.html`** (copie-la puis remplace le texte). Sections `@@clase` (`p-articulo`), `@@heroe`, `@@cuerpo`, `@@faq`.
 
+**URL (slug) : jamais de date, d'année ni de mois** (ni « 2027 », ni « 2026-12 », ni « enero »…). Le slug reste valable des années ; l'année peut figurer dans le title, pas dans l'URL. Le build refuse un slug daté.
+
 Structure obligatoire du corps, dans cet ordre (le build s'arrête avec une erreur si un élément manque) :
 1. `aviso-afiliado` (si l'article a des liens Amazon).
 2. `{FECHAS}` : la ligne de dates est générée automatiquement. N'écris jamais la date à la main et n'utilise pas `{HOY}` dans un article.

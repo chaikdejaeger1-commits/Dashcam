@@ -180,6 +180,8 @@ def comprobar_articulo(slug, cuerpo):
             fallos.append("«En resumen» debe ir antes de la primera sección")
     if "<table" not in cuerpo and len(re.findall(r"<(?:ul|ol)\b", cuerpo)) < 2:
         fallos.append("contenido poco troceado: hace falta una tabla o al menos una lista además del resumen")
+    if re.search(r"(19|20)\d\d|\d{1,2}-\d{1,2}|enero|febrero|marzo|abril|mayo|junio|julio|agosto|septiembre|octubre|noviembre|diciembre", slug.split("/", 1)[1]):
+        fallos.append("la URL (slug) no puede llevar fecha ni año")
     act = ACT_POST.get(slug)
     if act and act < FECHA_POST[slug]:
         fallos.append("la fecha de actualización es anterior a la de publicación")
