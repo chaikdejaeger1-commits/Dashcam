@@ -37,6 +37,7 @@ DASHI = {
     "coches-con-dashcam-de-serie": "Si tu coche trae dashcam, mira en el manual qué tarjeta o memoria admite: con una más grande de la cuenta, a veces ni graba.",
     "dashcam-autonomos": "Antes de comprar la cámara, pon tu NIF en la cuenta de Amazon: sin él, la factura no te sirve para el IVA.",
     "dashcam-profesional": "Antes de pagar una cámara de 500 €, mira dónde duerme tu coche: si es en garaje, el modo parking caro no lo vas a usar.",
+    "blog/dashcam-no-graba": "Si tu dashcam pita cada mañana, no la cambies todavía: copia los vídeos, formatea la tarjeta en la cámara y prueba un trayecto.",
     "blog/dashcam-itv": "El día antes de la ITV, siéntate al volante y mira al frente: si ves la dashcam por debajo del retrovisor, súbela.",
     "dashcam-conductor-novel": "Con la L, guarda el vídeo de cualquier susto aunque no pase nada: verte desde fuera enseña más que diez trayectos.",
     "marcas/viofo": "En Viofo, registra la cámara en su web nada más comprarla: pasas de 18 a 24 meses de garantía en un minuto.",

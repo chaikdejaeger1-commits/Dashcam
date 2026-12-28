@@ -19,4 +19,8 @@ POSTS = [
          title="Dashcam e ITV 2027: ¿te pueden suspender por llevarla?",
          desc="Qué revisa la ITV en el parabrisas, dónde colocar la dashcam y el cable para pasar sin problemas y qué pasa si te la anotan como defecto.",
          fecha="2026-12-27", actualizado="2026-12-27", keyword="dashcam ITV", volumen=0),
+    dict(slug="dashcam-no-graba", label="Dashcam que no graba",
+         title="Mi dashcam no graba o se apaga sola: causas y solución 2027",
+         desc="Tu dashcam pita, se reinicia o deja de grabar: cómo saber si es la tarjeta, el cable, un ajuste o el calor, y en qué orden probar antes de cambiarla.",
+         fecha="2026-12-28", keyword="mi dashcam no graba", volumen=0),
 ]
