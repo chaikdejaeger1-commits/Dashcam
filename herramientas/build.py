@@ -221,7 +221,8 @@ ASIN = {
     "INNOVV K7": "B0D2HP881P", "VSYSTO D6WL dashcam moto": "B09V28FV7H",
     "SanDisk High Endurance 256GB microSD": "B07P4HBRMV", "SanDisk High Endurance 128GB microSD": "B07NY23WBG",
     "Viofo modulo GPS A229 Pro": "B0CZRBZTK7",
-    "Samsung BAR Plus 256GB USB": "B07CVCSTFT", "Samsung T7 Shield 1TB": "B09SBJJ4JW",
+    # Samsung BAR Plus 256GB USB: B07CVCSTFT ya no aparece en amazon.es (29/12/2026), enlace de búsqueda hasta confirmar la nueva ficha
+    "Samsung T7 Shield 1TB": "B09SBJJ4JW",
     "Blackvue Elite 10 2CH": "B0GCSH37Z5", "Thinkware U3000": "B0BTWKS836",
     "Vantrue E1 Pro": "B0DSKXJV3H", "Nextbase 622GW": "B08CVN4CVD", "Nextbase Piqo 2K": "B0F8W2WT3G",
     "Nextbase iQ 1K": "B0CT934DYB", "Nextbase cámara trasera Serie 2": "B07PV8NSF2",
@@ -329,10 +330,10 @@ def relacionadas(p):
         cand = [x for x in P.values() if x["cat"] == cid]
         if cand:
             ok = [x for x in cand if x["estado"] == "ok"]
-            if ok:
-                otras.append(ok[0])
-            elif cid in HUBS:
+            if cid in HUBS:                # el hub de la categoría, si existe
                 otras.append(P[HUBS[cid]])
+            elif ok:                       # si no, rotar para no concentrar el PageRank en la primera
+                otras.append(ok[sum(map(ord, p["slug"])) % len(ok)])
             else:   # sin página completa: rotar para no concentrar el PageRank en la primera
                 otras.append(cand[sum(map(ord, p["slug"])) % len(cand)])
     imp = [P[s] for s in IMPORTANTES if s != p["slug"] and P[s] not in misma + otras]
