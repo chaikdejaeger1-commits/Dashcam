@@ -23,4 +23,8 @@ POSTS = [
          title="Mi dashcam no graba o se apaga sola: causas y solución 2027",
          desc="Tu dashcam pita, se reinicia o deja de grabar: cómo saber si es la tarjeta, el cable, un ajuste o el calor, y en qué orden probar antes de cambiarla.",
          fecha="2026-12-28", actualizado="2026-12-29", keyword="mi dashcam no graba", volumen=0),
+    dict(slug="cambiar-hora-dashcam", label="Cambiar la hora de la dashcam",
+         title="Cambiar la hora de la dashcam 2027: horario de verano y GPS",
+         desc="Fechas del cambio de hora en 2027, qué zona poner en la Península y en Canarias y por qué tu dashcam va una hora mal aunque tenga GPS.",
+         fecha="2026-12-31", keyword="cambiar la hora de la dashcam", volumen=0),
 ]
