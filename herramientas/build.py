@@ -10,7 +10,7 @@ sys.path.insert(0, str(pathlib.Path(__file__).parent))
 RAIZ = pathlib.Path(__file__).resolve().parent.parent
 SITIO = "https://mejor-dashcam.es"
 NOMBRE = "Mejor Dashcam"
-AMAZON_TAG = ""                                # ID de Amazon Afiliados (vacío hasta el alta: enlaces sin tag)
+AMAZON_TAG = "mejordashca04-21"                              # ID de Amazon Afiliados (amazon.es), alta del 31/12/2026
 AUTOR = "Tanguy De Jaeger"
 EMAIL = os.environ.get("CONTACTO_EMAIL", "contacto@mejor-dashcam.es")   # e-mail de contacto: se lee de la variable CONTACTO_EMAIL
 DIRECCION = "Bélgica"
