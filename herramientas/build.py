@@ -221,7 +221,8 @@ ASIN = {
     "INNOVV K7": "B0D2HP881P", "VSYSTO D6WL dashcam moto": "B09V28FV7H",
     "SanDisk High Endurance 256GB microSD": "B07P4HBRMV", "SanDisk High Endurance 128GB microSD": "B07NY23WBG",
     "Viofo modulo GPS A229 Pro": "B0CZRBZTK7",
-    # Samsung BAR Plus 256GB USB: B07CVCSTFT ya no aparece en amazon.es (29/12/2026), enlace de búsqueda hasta confirmar la nueva ficha
+    "Samsung BAR Plus 256GB USB": "B07CVFL98M",  # ficha confirmada en amazon.es el 01/01/2027 (B07CVCSTFT retirada)
+    "Samsung PRO Endurance 128GB microSD": "B0B1J4BGGX",  # MB-MJ128KA, confirmada el 01/01/2027
     "Samsung T7 Shield 1TB": "B09SBJJ4JW",
     "Blackvue Elite 10 2CH": "B0GCSH37Z5", "Thinkware U3000": "B0BTWKS836",
     "Vantrue E1 Pro": "B0DSKXJV3H", "Nextbase 622GW": "B08CVN4CVD", "Nextbase Piqo 2K": "B0F8W2WT3G",

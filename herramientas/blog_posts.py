@@ -26,5 +26,5 @@ POSTS = [
     dict(slug="cambiar-hora-dashcam", label="Cambiar la hora de la dashcam",
          title="Cambiar la hora de la dashcam 2027: horario de verano y GPS",
          desc="Fechas del cambio de hora en 2027, qué zona poner en la Península y en Canarias y por qué tu dashcam va una hora mal aunque tenga GPS.",
-         fecha="2026-12-31", keyword="cambiar la hora de la dashcam", volumen=0),
+         fecha="2026-12-31", actualizado="2027-01-01", keyword="cambiar la hora de la dashcam", volumen=0),
 ]
